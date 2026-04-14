@@ -17,16 +17,19 @@ def make_web_tools(env: Environment) -> list[Tool]:
         if not key:
             return [{"error": "SERPAPI_API_KEY not set"}]
         q = urllib.parse.urlencode({"q": query, "api_key": key, "num": num_results})
-        raw = env.http_get(f"https://serpapi.com/search.json?{q}")
-        data = json.loads(raw)
-        out = []
-        for item in (data.get("organic_results") or [])[:num_results]:
-            out.append({
-                "title": item.get("title"),
-                "link": item.get("link"),
-                "snippet": item.get("snippet"),
-            })
-        return out
+        try:
+            raw = env.http_get(f"https://serpapi.com/search.json?{q}")
+            data = json.loads(raw)
+            out = []
+            for item in (data.get("organic_results") or [])[:num_results]:
+                out.append({
+                    "title": item.get("title"),
+                    "link": item.get("link"),
+                    "snippet": item.get("snippet"),
+                })
+            return out
+        except Exception as e:
+            return [{"error": f"web_search failed: {type(e).__name__}: {e}"}]
 
     return [
         Tool(
