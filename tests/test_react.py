@@ -62,3 +62,45 @@ def test_react_malformed_json_becomes_observation():
     result = agent.run("task", [_echo_tool()], ctx)
     assert result.final_answer == "done"
     assert "json" in result.steps[0]["observation"].lower()
+
+
+def test_react_tolerates_code_fence():
+    llm = FakeLLM([
+        '```json\n' + json.dumps({"thought": "t", "final": "done"}) + '\n```',
+    ])
+    agent = ReactAgent(llm=llm, max_steps=2)
+    ctx = AgentContext(role_name="t", system_prompt="sys")
+    result = agent.run("task", [_echo_tool()], ctx)
+    assert result.final_answer == "done"
+    assert result.stopped_reason == "final"
+
+
+def test_react_tolerates_leading_prose():
+    llm = FakeLLM([
+        "Sure, here you go:\n" + json.dumps({"thought": "t", "final": "ok"}),
+    ])
+    agent = ReactAgent(llm=llm, max_steps=2)
+    ctx = AgentContext(role_name="t", system_prompt="sys")
+    result = agent.run("task", [_echo_tool()], ctx)
+    assert result.final_answer == "ok"
+
+
+def test_react_records_raw_on_every_step():
+    final_raw = json.dumps({"thought": "t", "final": "x"})
+    llm = FakeLLM([final_raw])
+    agent = ReactAgent(llm=llm, max_steps=2)
+    ctx = AgentContext(role_name="t", system_prompt="sys")
+    result = agent.run("task", [_echo_tool()], ctx)
+    assert result.steps[0]["raw"] == final_raw
+
+
+def test_react_rejects_non_dict_json():
+    llm = FakeLLM([
+        json.dumps(["not", "an", "object"]),
+        json.dumps({"thought": "t", "final": "recover"}),
+    ])
+    agent = ReactAgent(llm=llm, max_steps=3)
+    ctx = AgentContext(role_name="t", system_prompt="sys")
+    result = agent.run("task", [_echo_tool()], ctx)
+    assert result.final_answer == "recover"
+    assert "object" in result.steps[0]["observation"].lower()
