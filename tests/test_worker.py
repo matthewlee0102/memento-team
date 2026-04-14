@@ -6,7 +6,6 @@ from memory.markdown import MarkdownMemory
 from orchestrator.llm import FakeLLM
 from worker.react import ReactAgent
 from worker.role import Role, DEFAULT_ROLE
-from worker.tool import Tool
 from worker.worker import Worker
 
 
