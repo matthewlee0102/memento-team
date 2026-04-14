@@ -34,3 +34,46 @@ def make_fs_tools(env: Environment) -> list[Tool]:
             func=_write_file,
         ),
     ]
+
+
+def make_fs_tools_medium(env: Environment) -> list[Tool]:
+    """Extras for MEDIUM: edit_file, list_dir."""
+
+    def _edit_file(path: str, old: str, new: str) -> str:
+        text = env.fs_read(path)
+        if old not in text:
+            raise ValueError(f"substring not found in {path}")
+        env.fs_write(path, text.replace(old, new, 1))
+        return f"edited {path}"
+
+    def _list_dir(path: str = ".") -> list[str]:
+        r = env.run_shell(f"ls -1 {path}")
+        return r.stdout.splitlines()
+
+    return [
+        Tool(
+            name="edit_file",
+            description="Replace the first occurrence of `old` with `new` in `path`.",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "path": {"type": "string", "description": "File path relative to workspace root."},
+                    "old": {"type": "string", "description": "Substring to replace (must be present exactly once or more)."},
+                    "new": {"type": "string", "description": "Replacement text."},
+                },
+                "required": ["path", "old", "new"],
+                "additionalProperties": False,
+            },
+            func=_edit_file,
+        ),
+        Tool(
+            name="list_dir",
+            description="List entries in a directory relative to workspace root.",
+            input_schema={
+                "type": "object",
+                "properties": {"path": {"type": "string", "description": "Dir path.", "default": "."}},
+                "additionalProperties": False,
+            },
+            func=_list_dir,
+        ),
+    ]
