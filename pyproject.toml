@@ -2,8 +2,10 @@
 name = "memento-teams"
 version = "0.1.0"
 description = "Memento-Teams: Multi-agent orchestrator with TUI"
-requires-python = ">=3.12,<3.13"
+# 3.10: onnxruntime 1.14.x has cp310 wheels; 3.11/3.12 also allowed.
+requires-python = ">=3.10,<3.13"
 dependencies = [
+    "numpy>=1.26,<2",
     "textual",
     "rich",
     "python-dotenv",
@@ -26,6 +28,7 @@ dependencies = [
     "pydantic-settings",
     "sentence-transformers",
     "chromadb",
+    "onnxruntime>=1.14.1,<1.15",
     "rank-bm25",
     "anthropic",
     "openai",
@@ -52,3 +55,13 @@ include = [
     "main.py",
     "tui_app.py",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
