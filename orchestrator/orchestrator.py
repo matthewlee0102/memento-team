@@ -86,14 +86,12 @@ class Orchestrator:
         return default_decompose(self.llm, task)
 
     def _resolve_role(self, name: str | None) -> Role:
-        if name is None:
-            return DEFAULT_ROLE
-        return self.role_registry.get(name, DEFAULT_ROLE)
+        return self.role_registry.get(name or "default", DEFAULT_ROLE)
 
     async def _run_subtask(self, sub: Subtask, sem: asyncio.Semaphore) -> tuple[int, str]:
         role = self._resolve_role(sub.role_name)
-        worker = self.worker_factory(role, self.workboard)
         async with sem:
+            worker = self.worker_factory(role, self.workboard)
             result = await asyncio.to_thread(worker.run, sub.description)
         return sub.index, result.final_answer
 
