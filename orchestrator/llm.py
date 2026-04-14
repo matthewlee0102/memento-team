@@ -20,7 +20,10 @@ class LiteLLM:
     def __init__(self, model: str | None = None):
         import litellm  # lazy
         self._litellm = litellm
-        self.model = model or os.getenv("OPENROUTER_MODEL", "anthropic/claude-sonnet-4-5")
+        raw_model = model or os.getenv("OPENROUTER_MODEL", "anthropic/claude-sonnet-4-5")
+        # litellm needs the `openrouter/` prefix to route through OpenRouter. Users may supply
+        # models with or without it; we normalize to exactly one `openrouter/` prefix.
+        self.model = raw_model if raw_model.startswith("openrouter/") else f"openrouter/{raw_model}"
         self.base_url = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
         self.api_key = os.getenv("OPENROUTER_API_KEY", "")
 
