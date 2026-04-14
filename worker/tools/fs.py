@@ -1,3 +1,5 @@
+import shlex
+
 from env.base import Environment
 from worker.tool import Tool
 
@@ -47,7 +49,7 @@ def make_fs_tools_medium(env: Environment) -> list[Tool]:
         return f"edited {path}"
 
     def _list_dir(path: str = ".") -> list[str]:
-        r = env.run_shell(f"ls -1 {path}")
+        r = env.run_shell(f"ls -1 {shlex.quote(path)}")
         return r.stdout.splitlines()
 
     return [
