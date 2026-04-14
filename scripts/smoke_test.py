@@ -30,6 +30,9 @@ def main() -> None:
     load_dotenv()
     workspace = Path("workspace").resolve()
     workspace.mkdir(exist_ok=True)
+    # Seed a couple of demo files so the counting task has something real to work on.
+    (workspace / "alpha.py").write_text("print('a')\nprint('b')\nprint('c')\n", encoding="utf-8")
+    (workspace / "beta.py").write_text("x = 1\n", encoding="utf-8")
 
     env = LocalEnv(root=workspace)
     workboard = MarkdownMemory(workspace / ".workboard.md")
