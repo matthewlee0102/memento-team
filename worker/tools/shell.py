@@ -14,10 +14,11 @@ def make_shell_tools(env: Environment) -> list[Tool]:
             input_schema={
                 "type": "object",
                 "properties": {
-                    "cmd": {"type": "string"},
-                    "timeout": {"type": "integer", "default": 30},
+                    "cmd": {"type": "string", "description": "Shell command to run in workspace root."},
+                    "timeout": {"type": "integer", "description": "Timeout in seconds (default 30).", "default": 30, "minimum": 1, "maximum": 600},
                 },
                 "required": ["cmd"],
+                "additionalProperties": False,
             },
             func=_run_shell,
         )

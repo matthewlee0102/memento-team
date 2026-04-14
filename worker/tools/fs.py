@@ -16,8 +16,9 @@ def make_fs_tools(env: Environment) -> list[Tool]:
             description="Read a text file relative to workspace root.",
             input_schema={
                 "type": "object",
-                "properties": {"path": {"type": "string"}},
+                "properties": {"path": {"type": "string", "description": "File path relative to workspace root."}},
                 "required": ["path"],
+                "additionalProperties": False,
             },
             func=_read_file,
         ),
@@ -26,8 +27,9 @@ def make_fs_tools(env: Environment) -> list[Tool]:
             description="Overwrite a text file relative to workspace root.",
             input_schema={
                 "type": "object",
-                "properties": {"path": {"type": "string"}, "content": {"type": "string"}},
+                "properties": {"path": {"type": "string", "description": "File path relative to workspace root."}, "content": {"type": "string", "description": "Full file contents (overwrites if exists)."}},
                 "required": ["path", "content"],
+                "additionalProperties": False,
             },
             func=_write_file,
         ),
