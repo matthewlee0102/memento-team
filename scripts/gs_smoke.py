@@ -1,0 +1,31 @@
+"""Manual smoke test for Gaussian Squeeze (milestone 2).
+
+Runs T=3 timesteps with N=3 agents against the real LLM (via .env config).
+Prints per-timestep results and confirms orch_log was written.
+
+Prerequisites:
+  OPENAI_API_KEY (or OPENROUTER_API_KEY) and LLM_MODEL set in .env.
+"""
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+from scenarios.gaussian_squeeze.driver import run_episode
+from scenarios.gaussian_squeeze.game import GameParams
+
+
+def main() -> None:
+    load_dotenv()
+    params = GameParams(mu=15.0, sigma=4.0, n_agents=3)
+    workspace = Path("workspace/gs").resolve()
+    rows = run_episode(params=params, T=3, workspace=workspace)
+    print("=" * 60)
+    for r in rows:
+        print(f"t={r['t']}  actions={r['actions']}  x={r['x']}  reward={r['reward']:.3f}  τ={r['tau']}")
+    print("=" * 60)
+    print(f"orch_log:  {workspace / '.orchestrator-log.md'}")
+    print(f"scratches: {sorted(workspace.glob('.agent-*.md'))}")
+
+
+if __name__ == "__main__":
+    main()
