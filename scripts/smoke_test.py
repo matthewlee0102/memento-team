@@ -39,7 +39,7 @@ def main() -> None:
     orch_log = MarkdownMemory(workspace / ".orchestrator-log.md", persistent=True)
     llm = LiteLLM()
 
-    def worker_factory(role, wb):
+    def worker_factory(role, wb, sub):
         return Worker(
             agent=ReactAgent(llm=LiteLLM(), max_steps=10),
             role=role,

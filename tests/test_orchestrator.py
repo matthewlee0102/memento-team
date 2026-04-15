@@ -27,7 +27,7 @@ def test_orchestrator_end_to_end(tmp_path: Path):
     workboard = MarkdownMemory(tmp_path / "wb.md")
     log = MarkdownMemory(tmp_path / "log.md", persistent=True)
 
-    def factory(role, wb):
+    def factory(role, wb, sub):
         script = scripts.pop(0)
         return Worker(
             agent=ReactAgent(FakeLLM(script), max_steps=3),
@@ -64,7 +64,7 @@ def test_orchestrator_respects_strategy(tmp_path: Path):
     env = LocalEnv(root=tmp_path)
     workboard = MarkdownMemory(tmp_path / "wb.md")
 
-    def factory(role, wb):
+    def factory(role, wb, sub):
         return Worker(
             agent=ReactAgent(FakeLLM(scripts.pop(0)), max_steps=2),
             role=role, tools=_empty_toolset, env=env, workboard=wb,
