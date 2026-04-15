@@ -59,6 +59,24 @@ def default_decompose(llm: LLM, task: str) -> list[Subtask]:
 WorkerFactory = Callable[[Role, MemoryPort, Subtask], Worker]
 
 
+def _annotate_with_round(
+    subtasks: list[Subtask], round_idx: int, n_rounds: int
+) -> list[Subtask]:
+    """When n_rounds > 1, prepend a `[Round r+1/K]` marker to each subtask's description.
+    When n_rounds == 1, returns the list unchanged (byte-for-byte)."""
+    if n_rounds == 1:
+        return subtasks
+    prefix = f"[Round {round_idx + 1}/{n_rounds}]\n"
+    return [
+        Subtask(
+            index=s.index,
+            description=prefix + s.description,
+            role_name=s.role_name,
+        )
+        for s in subtasks
+    ]
+
+
 class Orchestrator:
     def __init__(
         self,
@@ -95,41 +113,53 @@ class Orchestrator:
             result = await asyncio.to_thread(worker.run, sub.description)
         return sub.index, result.final_answer
 
-    async def _arun_pairs(self, task: str) -> list[tuple[int, str]]:
-        """Core async loop: clear memories, decompose, dispatch, aggregate.
-        Returns the sorted list of (subtask_index, final_answer) pairs — the
-        structured result that downstream drivers can consume directly."""
-        # Start-of-task: reset workboard, clear scratch if any
+    async def _arun_rounds(self, task: str, n_rounds: int) -> list[list[tuple[int, str]]]:
+        """Core multi-round loop. Clears memories at start of the timestep, decomposes
+        once (strategy LLM called once regardless of K), then dispatches workers K times
+        with workboard persisting across rounds. Returns K lists of (index, final_answer)
+        sorted by index per round."""
+        if n_rounds < 1:
+            raise ValueError(f"n_rounds must be >= 1, got {n_rounds}")
+
         self.workboard.clear()
         if self.scratch_memory is not None:
             self.scratch_memory.clear()
 
-        subtasks = self._decompose(task)
+        base_subtasks = self._decompose(task)
         sem = asyncio.Semaphore(self.max_parallel)
-        pairs = await asyncio.gather(*[self._run_subtask(s, sem) for s in subtasks])
-        pairs.sort(key=lambda p: p[0])
+        all_rounds: list[list[tuple[int, str]]] = []
 
-        if self.log_memory is not None:
-            ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            summary = task if len(task) <= 80 else task[:77] + "..."
-            aggregated = "\n\n".join(f"### subtask {i}\n{ans}" for i, ans in pairs)
-            body = (
-                f"### Decomposition\n"
-                + "\n".join(f"- subtask_{s.index}: {s.description}" for s in subtasks)
-                + f"\n\n### Final output\n{aggregated}\n\n### Score\nn/a\n"
+        for round_idx in range(n_rounds):
+            round_subtasks = _annotate_with_round(base_subtasks, round_idx, n_rounds)
+            pairs = await asyncio.gather(
+                *[self._run_subtask(s, sem) for s in round_subtasks]
             )
-            self.log_memory.append(f"Task {ts} — \"{summary}\"", body)
+            pairs.sort(key=lambda p: p[0])
+            all_rounds.append(pairs)
 
-        return pairs
+            if self.log_memory is not None:
+                ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                summary = task if len(task) <= 80 else task[:77] + "..."
+                suffix = f" [round {round_idx + 1}/{n_rounds}]" if n_rounds > 1 else ""
+                aggregated = "\n\n".join(f"### subtask {i}\n{ans}" for i, ans in pairs)
+                body = (
+                    f"### Decomposition\n"
+                    + "\n".join(f"- subtask_{s.index}: {s.description}" for s in base_subtasks)
+                    + f"\n\n### Final output\n{aggregated}\n\n### Score\nn/a\n"
+                )
+                self.log_memory.append(f"Task {ts} — \"{summary}\"{suffix}", body)
+
+        return all_rounds
 
     def run(self, task: str) -> str:
-        """Back-compat: returns the aggregated string form (`### subtask N\\n<ans>`
-        joined by blank lines). Existing milestone-1 callers keep working."""
-        pairs = asyncio.run(self._arun_pairs(task))
+        """Back-compat: returns the aggregated string form."""
+        pairs = asyncio.run(self._arun_rounds(task, n_rounds=1))[0]
         return "\n\n".join(f"### subtask {i}\n{ans}" for i, ans in pairs)
 
     def run_pairs(self, task: str) -> list[tuple[int, str]]:
-        """Structured entry point: returns a sorted list of (index, final_answer)
-        pairs. Prefer this over `run()` when the caller wants to avoid re-parsing
-        an aggregated string."""
-        return asyncio.run(self._arun_pairs(task))
+        """Milestone-2 structured single-round entry point."""
+        return asyncio.run(self._arun_rounds(task, n_rounds=1))[0]
+
+    def run_rounds(self, task: str, n_rounds: int = 1) -> list[list[tuple[int, str]]]:
+        """Multi-round entry point. Returns K lists of sorted (index, final_answer) pairs."""
+        return asyncio.run(self._arun_rounds(task, n_rounds=n_rounds))
