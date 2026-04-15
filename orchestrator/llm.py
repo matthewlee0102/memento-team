@@ -88,7 +88,7 @@ class LiteLLM:
         content = ""
         try:
             resp = self._litellm.completion(**kwargs)
-            content = resp["choices"][0]["message"]["content"]
+            content = resp["choices"][0]["message"]["content"] or ""
         except Exception as e:  # noqa: BLE001
             error = f"{type(e).__name__}: {e}"
             raise
