@@ -5,7 +5,9 @@ propose a per-agent allocation tau_vec. The LLM does inference; pure-numeric
 bookkeeping (per-agent bias means) is computed by code and shown as features.
 """
 import json
+import math
 import re
+import sys
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -131,6 +133,17 @@ def _extract_json_object(text: str) -> dict:
     raise ValueError(f"no JSON object in: {text[:200]}")
 
 
+def _safe_float(v: object, fallback: float) -> float:
+    """Coerce to finite float; on NaN, Infinity, or coerce failure, return `fallback`."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return fallback
+    if not math.isfinite(f):
+        return fallback
+    return f
+
+
 def _clamp(v: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, v))
 
@@ -155,16 +168,20 @@ class GSStrategy:
             history_block=_format_history(history),
             bias_block=_format_bias(biases),
         )
-        resp = self.llm.complete([{"role": "user", "content": prompt}])
-        parsed = _extract_json_object(resp.content)
+        try:
+            resp = self.llm.complete([{"role": "user", "content": prompt}])
+            parsed = _extract_json_object(resp.content)
+        except Exception as e:  # noqa: BLE001 — strategy must not crash a timestep on a single bad LLM reply
+            print(f"warning: GSStrategy LLM/parse failed ({type(e).__name__}: {e}); using fallback", file=sys.stderr)
+            parsed = {}
 
-        mu_hat = float(parsed.get("mu_hat", self.params.mu))
+        mu_hat = _safe_float(parsed.get("mu_hat"), self.params.mu)
         tau_raw = parsed.get("tau") or []
         if len(tau_raw) != self.params.n_agents:
             target = mu_hat
             tau_raw = [target / self.params.n_agents] * self.params.n_agents
         tau = [
-            _clamp(float(v), self.params.action_min, self.params.action_max)
+            _clamp(_safe_float(v, mu_hat / self.params.n_agents), self.params.action_min, self.params.action_max)
             for v in tau_raw
         ]
         self.last_tau = list(tau)

@@ -46,6 +46,35 @@ def test_strategy_handles_empty_log_with_default_prompt(tmp_path: Path):
     assert len(subs) == 3
 
 
+def test_strategy_handles_nan_in_llm_output(tmp_path: Path):
+    """LLM emits NaN values — strategy must replace with safe defaults, never produce NaN τ."""
+    log = MarkdownMemory(tmp_path / "log.md", persistent=True)
+    # JSON spec doesn't allow NaN literally, but Python's json.dumps can produce 'NaN'
+    # if allow_nan=True (default). Test with text that yields NaN after parse:
+    raw = '{"mu_hat": NaN, "tau": [NaN, 5.0, Infinity], "reasoning": "broken"}'
+    llm = FakeLLM([raw])
+    strat = GSStrategy(llm=llm, params=GameParams(mu=15.0, sigma=4.0, n_agents=3), log_memory=log)
+    subs = strat.decompose("t", OrchContext(task="t"))
+    assert len(subs) == 3
+    # last_tau values must all be finite floats in [0, 9]
+    import math as _m
+    for v in strat.last_tau:
+        assert _m.isfinite(v)
+        assert 0.0 <= v <= 9.0
+
+
+def test_strategy_handles_unparseable_llm_output(tmp_path: Path):
+    """LLM emits garbage — strategy must fall back to params.mu + even split, not raise."""
+    log = MarkdownMemory(tmp_path / "log.md", persistent=True)
+    llm = FakeLLM(["this is not json at all"])
+    strat = GSStrategy(llm=llm, params=GameParams(mu=21.0, sigma=5.0, n_agents=3), log_memory=log)
+    subs = strat.decompose("t", OrchContext(task="t"))
+    assert len(subs) == 3
+    # Fallback: even split of params.mu = 21.0 / 3 = 7.0 each (within [0, 9])
+    for v in strat.last_tau:
+        assert abs(v - 7.0) < 1e-6
+
+
 def test_history_parses_orch_log_entries(tmp_path: Path):
     log = MarkdownMemory(tmp_path / "log.md", persistent=True)
     log.append(
