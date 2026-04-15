@@ -67,6 +67,12 @@ class LiteLLM:
         self.temperature = _float_env("LLM_TEMPERATURE")
         self.timeout = _float_env("LLM_TIMEOUT")
 
+        # Pass-through for vLLM / provider-specific kwargs. Common use:
+        #   LLM_EXTRA_BODY='{"chat_template_kwargs":{"thinking":false}}'
+        # to disable thinking mode on Kimi / MiniMax / other reasoning models.
+        self.extra_body = _json_env("LLM_EXTRA_BODY")
+        self.extra_headers = _json_env("LLM_EXTRA_HEADERS")
+
         # I/O trace: one JSON object per call appended to this file.
         # Set via constructor or LLM_TRACE_LOG env var. None = no logging.
         trace = trace_path if trace_path is not None else os.getenv("LLM_TRACE_LOG")
@@ -88,6 +94,10 @@ class LiteLLM:
             kwargs["temperature"] = self.temperature
         if self.timeout is not None:
             kwargs["timeout"] = self.timeout
+        if self.extra_body is not None:
+            kwargs["extra_body"] = self.extra_body
+        if self.extra_headers is not None:
+            kwargs["extra_headers"] = self.extra_headers
 
         t0 = time.perf_counter()
         error = None
@@ -132,6 +142,15 @@ def _int_env(name: str) -> int | None:
 def _float_env(name: str) -> float | None:
     v = os.getenv(name)
     return float(v) if v not in (None, "") else None
+
+
+def _json_env(name: str) -> dict | None:
+    """Parse a JSON-formatted env var. Returns None if unset; raises ValueError on
+    malformed JSON (better to fail loudly than silently drop per-provider kwargs)."""
+    v = os.getenv(name)
+    if v in (None, ""):
+        return None
+    return json.loads(v)
 
 
 class FakeLLM:
