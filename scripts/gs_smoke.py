@@ -18,7 +18,7 @@ def main() -> None:
     load_dotenv()
     params = GameParams(mu=15.0, sigma=4.0, n_agents=3)
     workspace = Path("workspace/gs").resolve()
-    rows = run_episode(params=params, T=3, workspace=workspace)
+    rows = run_episode(params=params, T=10, workspace=workspace)
     print("=" * 60)
     for r in rows:
         print(f"t={r['t']}  actions={r['actions']}  x={r['x']}  reward={r['reward']:.3f}  τ={r['tau']}")

@@ -162,7 +162,12 @@ class GSStrategy:
 
     def decompose(self, task: str, ctx: OrchContext) -> list[Subtask]:
         history = History.from_log(self.log.read(), tail=self.last_k)
-        biases = history.bias_per_agent(self.params.n_agents)
+        raw_biases = history.bias_per_agent(self.params.n_agents)
+        # Shrinkage: don't fully trust the bias until we have ≥3 samples.
+        # Prevents over-correction in the first few timesteps (single-sample "bias" is mostly noise).
+        n_samples = len(history.records)
+        shrinkage = min(1.0, n_samples / 3.0)
+        biases = [b * shrinkage for b in raw_biases]
         prompt = _DECOMPOSE_PROMPT.format(
             n=self.params.n_agents,
             history_block=_format_history(history),
@@ -193,10 +198,11 @@ class GSStrategy:
                 f"You are agent {i} of {self.params.n_agents} in the Gaussian Squeeze game.\n"
                 f"Orchestrator's estimate of hidden mu: mu_hat = {mu_hat:.2f}\n"
                 f"Your allocation this timestep: τ_{i} = {tau[i]:.2f}\n"
-                f"Your historical bias mean(a_i - τ_i) = {biases[i]:+.2f}\n"
+                f"Your historical bias mean(a_i - τ_i) = {biases[i]:+.2f}"
+                f"  (informational only — the orchestrator has already compensated for it)\n"
                 f"Strategist note: {reasoning}\n\n"
-                f"Pick an integer action in [0, 9] that, after your typical bias, lands near τ_{i}.\n"
-                f"Use commit_action(action=<int>), then respond with that integer as your final answer."
+                f"Default action: commit_action(action=round(τ_{i})). Only deviate with a concrete reason.\n"
+                f"After commit, respond with that integer as your final answer."
             )
             subs.append(Subtask(index=i, description=description, role_name="gs_player"))
         return subs

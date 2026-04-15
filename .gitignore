@@ -8,3 +8,6 @@ Memento-S/workspace/*
 Memento-S-old
 eval/outputs/
 eval/reports/
+
+# Smoke-test artifacts (milestone 1 + 2)
+workspace/
