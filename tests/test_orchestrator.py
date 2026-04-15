@@ -79,3 +79,24 @@ def test_orchestrator_respects_strategy(tmp_path: Path):
     )
     out = orch.run("task")
     assert "done" in out
+
+
+def test_orchestrator_run_pairs_returns_structured(tmp_path: Path):
+    """run_pairs skips aggregated-string assembly and returns structured tuples."""
+    orch_llm = FakeLLM([json.dumps([{"description": "A"}, {"description": "B"}])])
+    scripts = [
+        [json.dumps({"thought": "t", "final": "5"})],
+        [json.dumps({"thought": "t", "final": "7"})],
+    ]
+    env = LocalEnv(root=tmp_path)
+    workboard = MarkdownMemory(tmp_path / "wb.md")
+
+    def factory(role, wb, sub):
+        return Worker(
+            agent=ReactAgent(FakeLLM(scripts.pop(0)), max_steps=3),
+            role=role, tools=_empty_toolset, env=env, workboard=wb,
+        )
+
+    orch = Orchestrator(llm=orch_llm, worker_factory=factory, workboard=workboard)
+    pairs = orch.run_pairs("task")
+    assert pairs == [(0, "5"), (1, "7")]

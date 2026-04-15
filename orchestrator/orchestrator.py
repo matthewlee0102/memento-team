@@ -95,7 +95,10 @@ class Orchestrator:
             result = await asyncio.to_thread(worker.run, sub.description)
         return sub.index, result.final_answer
 
-    async def _arun(self, task: str) -> str:
+    async def _arun_pairs(self, task: str) -> list[tuple[int, str]]:
+        """Core async loop: clear memories, decompose, dispatch, aggregate.
+        Returns the sorted list of (subtask_index, final_answer) pairs — the
+        structured result that downstream drivers can consume directly."""
         # Start-of-task: reset workboard, clear scratch if any
         self.workboard.clear()
         if self.scratch_memory is not None:
@@ -105,12 +108,11 @@ class Orchestrator:
         sem = asyncio.Semaphore(self.max_parallel)
         pairs = await asyncio.gather(*[self._run_subtask(s, sem) for s in subtasks])
         pairs.sort(key=lambda p: p[0])
-        sections = [f"### subtask {i}\n{ans}" for i, ans in pairs]
-        aggregated = "\n\n".join(sections)
 
         if self.log_memory is not None:
             ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
             summary = task if len(task) <= 80 else task[:77] + "..."
+            aggregated = "\n\n".join(f"### subtask {i}\n{ans}" for i, ans in pairs)
             body = (
                 f"### Decomposition\n"
                 + "\n".join(f"- subtask_{s.index}: {s.description}" for s in subtasks)
@@ -118,7 +120,16 @@ class Orchestrator:
             )
             self.log_memory.append(f"Task {ts} — \"{summary}\"", body)
 
-        return aggregated
+        return pairs
 
     def run(self, task: str) -> str:
-        return asyncio.run(self._arun(task))
+        """Back-compat: returns the aggregated string form (`### subtask N\\n<ans>`
+        joined by blank lines). Existing milestone-1 callers keep working."""
+        pairs = asyncio.run(self._arun_pairs(task))
+        return "\n\n".join(f"### subtask {i}\n{ans}" for i, ans in pairs)
+
+    def run_pairs(self, task: str) -> list[tuple[int, str]]:
+        """Structured entry point: returns a sorted list of (index, final_answer)
+        pairs. Prefer this over `run()` when the caller wants to avoid re-parsing
+        an aggregated string."""
+        return asyncio.run(self._arun_pairs(task))

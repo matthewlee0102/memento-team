@@ -4,7 +4,6 @@ Two entry points:
   - `run_episode_with_llms(...)` — fully parameterized, used in tests with FakeLLMs.
   - `run_episode(params, T)` — convenience wrapper that uses LiteLLM, used in smoke script.
 """
-import re
 import sys
 from pathlib import Path
 from typing import Callable
@@ -79,9 +78,9 @@ def run_episode_with_llms(
 
     rows: list[dict] = []
     for t in range(T):
-        aggregated = orch.run(f"timestep {t}")
-        actions = _parse_actions_from_aggregated(
-            aggregated, params.n_agents,
+        pairs = orch.run_pairs(f"timestep {t}")
+        actions = _pairs_to_actions(
+            pairs, params.n_agents,
             lo=params.action_min, hi=params.action_max,
         )
         x = sum(actions)
@@ -96,25 +95,25 @@ def run_episode_with_llms(
     return rows
 
 
-def _parse_actions_from_aggregated(aggregated: str, n: int, lo: int, hi: int) -> list[int]:
-    """Aggregated output is `### subtask 0\\n<final_answer>\\n\\n### subtask 1\\n...`.
-    Each per-subtask block's final_answer is the agent's int as a string (per role prompt).
+def _pairs_to_actions(pairs: list[tuple[int, str]], n: int, lo: int, hi: int) -> list[int]:
+    """Convert Orchestrator.run_pairs() output to an ordered action vector.
+
+    `pairs` is a sorted list of (subtask_index, final_answer_string). Each string
+    is expected to contain the agent's integer action (per GS_PLAYER role prompt).
+    `parse_action` tolerates whitespace / quotes / floats and clamps to [lo, hi].
     """
     actions = [0] * n
-    parts = re.split(r"### subtask (\d+)\n", aggregated)
-    # parts is like ['', '0', '<body0>\n\n', '1', '<body1>\n\n', ...]
-    for j in range(1, len(parts), 2):
-        idx = int(parts[j])
-        body = parts[j + 1] if j + 1 < len(parts) else ""
+    for idx, body in pairs:
+        if not (0 <= idx < n):
+            continue
         a = parse_action(body, lo=lo, hi=hi)
-        if 0 <= idx < n:
-            if a is None:
-                print(
-                    f"warning: could not parse action from subtask {idx} body={body[:80]!r}",
-                    file=sys.stderr,
-                )
-            else:
-                actions[idx] = a
+        if a is None:
+            print(
+                f"warning: could not parse action from subtask {idx} body={body[:80]!r}",
+                file=sys.stderr,
+            )
+        else:
+            actions[idx] = a
     return actions
 
 
@@ -137,12 +136,18 @@ def run_episode(
     if trace_path.exists():
         trace_path.unlink()
 
+    # Cache one LiteLLM per agent-id across the whole episode.
+    # LiteLLM holds no per-call state, so reuse is safe and avoids re-importing
+    # litellm + re-reading env vars N*T times.
+    worker_llms: dict[int, LiteLLM] = {}
     counter = {"n": 0}
 
-    def _next_worker_llm():
+    def _next_worker_llm() -> LiteLLM:
         i = counter["n"] % params.n_agents
         counter["n"] += 1
-        return LiteLLM(trace_path=trace_path, tag=f"worker_{i}")
+        if i not in worker_llms:
+            worker_llms[i] = LiteLLM(trace_path=trace_path, tag=f"worker_{i}")
+        return worker_llms[i]
 
     return run_episode_with_llms(
         params=params,

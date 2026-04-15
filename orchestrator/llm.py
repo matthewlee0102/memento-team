@@ -40,6 +40,12 @@ class LiteLLM:
 
     def __init__(self, model: str | None = None, trace_path: str | Path | None = None, tag: str = ""):
         import litellm  # lazy
+        # Silence litellm's "Provider List:" banner and debug-info spam.
+        # This is a module-level setting; doing it idempotently on every init is fine.
+        try:
+            litellm.suppress_debug_info = True
+        except Exception:  # noqa: BLE001 — attribute may move in future litellm versions
+            pass
         self._litellm = litellm
 
         raw_model = model or os.getenv("LLM_MODEL") or os.getenv("OPENROUTER_MODEL") or "anthropic/claude-sonnet-4-5"
