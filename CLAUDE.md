@@ -128,3 +128,15 @@ Manual smoke: `uv run python scripts/gs_smoke.py` (N=3, T=3, requires LLM API ac
 Spec + plan:
 - `docs/superpowers/specs/2026-04-15-bilevel-coordination-gaussian-squeeze-design.md`
 - `docs/superpowers/plans/2026-04-15-bilevel-coordination-gaussian-squeeze.md`
+
+### Milestone 3 infrastructure: multi-round + hook composition
+
+Two backward-compatible extensions land on top of milestones 1 + 2:
+
+- **`ReactAgent(pre_step_hooks=[...], post_step_hooks=[...])`** — lists of hooks run in order; pipeline semantics for pre-hooks (each sees the previous one's modified messages). Singular and plural forms on the same side are mutually exclusive (raises `ValueError`).
+- **`Orchestrator.run_rounds(task, n_rounds=K)`** — dispatches workers K times per timestep. The workboard persists across rounds (agents see peers' prior-round commits); strategy LLM is still called once per timestep. `[Round r+1/K]` prefix is added to subtask descriptions only when K > 1. orch_log appends one entry per round. Default `n_rounds=1` = milestone-2 behavior byte-for-byte.
+- **GS driver**: `run_episode(..., n_rounds=K)`. `scripts/gs_smoke.py` has a top-of-file `N_ROUNDS` constant (default 1) for experiments.
+
+Spec + plan:
+- `docs/superpowers/specs/2026-04-15-multi-round-and-hook-composition-design.md`
+- `docs/superpowers/plans/2026-04-15-multi-round-and-hook-composition.md`
