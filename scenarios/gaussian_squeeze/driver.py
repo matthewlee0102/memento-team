@@ -28,11 +28,13 @@ def run_episode_with_llms(
     workspace: Path,
     orch_llm: LLM,
     make_worker_llm: Callable[[], LLM],
+    n_rounds: int = 1,
     log_filename: str = ".orchestrator-log.md",
     workboard_filename: str = ".workboard.md",
     scratch_prefix: str = ".agent-",
 ) -> list[dict]:
-    """Run T timesteps. Returns a list of {t, actions, x, reward, tau} dicts."""
+    """Run T timesteps, each with n_rounds rounds. Returns a list of per-timestep
+    {t, actions, x, reward, tau} dicts where `actions` is the FINAL-round commit vector."""
     workspace = Path(workspace)
     workspace.mkdir(parents=True, exist_ok=True)
 
@@ -71,26 +73,39 @@ def run_episode_with_llms(
         worker_factory=worker_factory,
         workboard=workboard,
         decompose_strategy=strategy,
-        log_memory=None,  # we write a custom GS log entry below
+        log_memory=None,  # we write custom GS log entries below
         max_parallel=params.n_agents,
         role_registry={"gs_player": GS_PLAYER},
     )
 
     rows: list[dict] = []
     for t in range(T):
-        pairs = orch.run_pairs(f"timestep {t}")
-        actions = _pairs_to_actions(
-            pairs, params.n_agents,
+        rounds = orch.run_rounds(f"timestep {t}", n_rounds=n_rounds)
+
+        # Log each round's actions to orch_log for full trace.
+        # The last round is authoritative for reward calculation.
+        tau = list(strategy.last_tau) if strategy.last_tau else [0.0] * params.n_agents
+        final_actions = _pairs_to_actions(
+            rounds[-1], params.n_agents,
             lo=params.action_min, hi=params.action_max,
         )
-        x = sum(actions)
+        x = sum(final_actions)
         reward = G(x, params)
-        tau = list(strategy.last_tau) if strategy.last_tau else [0.0] * params.n_agents
-        orch_log.append(
-            f"GS t={t}",
-            f"x={x} reward={reward:.3f} tau={tau} actions={actions}",
-        )
-        rows.append({"t": t, "actions": actions, "x": x, "reward": reward, "tau": tau})
+
+        for round_idx, pairs in enumerate(rounds):
+            round_actions = _pairs_to_actions(
+                pairs, params.n_agents,
+                lo=params.action_min, hi=params.action_max,
+            )
+            round_x = sum(round_actions)
+            round_reward = G(round_x, params)
+            suffix = f" round={round_idx}" if n_rounds > 1 else ""
+            orch_log.append(
+                f"GS t={t}{suffix}",
+                f"x={round_x} reward={round_reward:.3f} tau={tau} actions={round_actions}",
+            )
+
+        rows.append({"t": t, "actions": final_actions, "x": x, "reward": reward, "tau": tau})
 
     return rows
 
@@ -122,6 +137,7 @@ def run_episode(
     T: int,
     workspace: Path | str = "workspace/gs",
     trace_path: Path | str | None = None,
+    n_rounds: int = 1,
 ) -> list[dict]:
     """LiteLLM-backed convenience wrapper.
 
@@ -136,9 +152,6 @@ def run_episode(
     if trace_path.exists():
         trace_path.unlink()
 
-    # Cache one LiteLLM per agent-id across the whole episode.
-    # LiteLLM holds no per-call state, so reuse is safe and avoids re-importing
-    # litellm + re-reading env vars N*T times.
     worker_llms: dict[int, LiteLLM] = {}
     counter = {"n": 0}
 
@@ -155,4 +168,5 @@ def run_episode(
         workspace=workspace,
         orch_llm=LiteLLM(trace_path=trace_path, tag="orchestrator"),
         make_worker_llm=_next_worker_llm,
+        n_rounds=n_rounds,
     )
