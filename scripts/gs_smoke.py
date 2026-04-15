@@ -13,12 +13,18 @@ from dotenv import load_dotenv
 from scenarios.gaussian_squeeze.driver import run_episode
 from scenarios.gaussian_squeeze.game import GameParams
 
+# Multi-round dispatch hyper-parameter. Set to 1 for the single-round baseline
+# (milestone 2 behavior). Set to 2-3 to see whether in-timestep negotiation
+# changes convergence on GS (spoiler: GS rarely benefits since the orchestrator
+# already solves the allocation — this is for infrastructure validation).
+N_ROUNDS = 1
+
 
 def main() -> None:
     load_dotenv()
     params = GameParams(mu=15.0, sigma=4.0, n_agents=3)
     workspace = Path("workspace/gs").resolve()
-    rows = run_episode(params=params, T=10, workspace=workspace)
+    rows = run_episode(params=params, T=10, workspace=workspace, n_rounds=N_ROUNDS)
     print("=" * 60)
     for r in rows:
         print(f"t={r['t']}  actions={r['actions']}  x={r['x']}  reward={r['reward']:.3f}  τ={r['tau']}")
