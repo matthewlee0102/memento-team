@@ -123,3 +123,34 @@ def test_round_marker_only_when_k_gt_1(tmp_path: Path):
     assert len(received_descriptions) == 2
     assert received_descriptions[0].startswith("[Round 1/2]")
     assert received_descriptions[1].startswith("[Round 2/2]")
+
+
+def test_annotate_with_round_is_identity_when_k_equals_1():
+    """When n_rounds == 1, the helper must return the input list object itself —
+    not a copy — so the zero-round-overhead contract is visible."""
+    from orchestrator.orchestrator import Subtask, _annotate_with_round
+
+    xs = [Subtask(index=0, description="x", role_name=None)]
+    assert _annotate_with_round(xs, 0, 1) is xs
+
+
+def test_run_rounds_k1_log_has_no_round_suffix(tmp_path: Path):
+    """Back-compat: n_rounds=1 log entry title must NOT contain '[round 1/1]'."""
+    orch_llm = FakeLLM([json.dumps([{"description": "A"}])])
+    scripts = [[json.dumps({"thought": "t", "final": "done"})]]
+    env = LocalEnv(root=tmp_path)
+    workboard = MarkdownMemory(tmp_path / "wb.md")
+    log = MarkdownMemory(tmp_path / "log.md", persistent=True)
+
+    def factory(role, wb, sub):
+        return Worker(
+            agent=ReactAgent(FakeLLM(scripts.pop(0)), max_steps=2),
+            role=role, tools=_empty_toolset, env=env, workboard=wb,
+        )
+
+    orch = Orchestrator(llm=orch_llm, worker_factory=factory, workboard=workboard, log_memory=log)
+    orch.run_rounds("task", n_rounds=1)
+
+    text = log.read()
+    assert text.count("## Task ") == 1
+    assert "[round" not in text  # no suffix at all when K=1
