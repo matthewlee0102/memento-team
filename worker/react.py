@@ -3,6 +3,10 @@ from typing import Any
 
 from orchestrator.llm import LLM
 from worker.base import AgentContext, AgentResult
+from worker.hooks import (
+    PreStepHook, PostStepHook, StepInfo,
+    safe_call_pre_hook, safe_call_post_hook,
+)
 from worker.tool import Tool
 
 
@@ -90,9 +94,17 @@ def _safe_json_loads(text: str) -> tuple[Any, str | None]:
 
 
 class ReactAgent:
-    def __init__(self, llm: LLM, max_steps: int = 20):
+    def __init__(
+        self,
+        llm: LLM,
+        max_steps: int = 20,
+        pre_step_hook: PreStepHook | None = None,
+        post_step_hook: PostStepHook | None = None,
+    ):
         self.llm = llm
         self.max_steps = max_steps
+        self.pre_step_hook = pre_step_hook
+        self.post_step_hook = post_step_hook
 
     def run(self, task: str, tools: list[Tool], ctx: AgentContext) -> AgentResult:
         tool_map = {t.name: t for t in tools}
@@ -106,7 +118,10 @@ class ReactAgent:
         ]
         steps: list[dict] = []
 
-        for _ in range(self.max_steps):
+        for step in range(self.max_steps):
+            pre_info = StepInfo(step_idx=step)
+            messages = safe_call_pre_hook(self.pre_step_hook, messages, pre_info)
+
             resp = self.llm.complete(messages)
             raw = resp.content.strip()
             parsed, err = _safe_json_loads(raw)
@@ -116,6 +131,10 @@ class ReactAgent:
                 steps.append({"thought": None, "action": None, "observation": observation, "raw": raw})
                 messages.append({"role": "assistant", "content": raw})
                 messages.append({"role": "user", "content": observation})
+                safe_call_post_hook(self.post_step_hook, StepInfo(
+                    step_idx=step, raw_response=raw,
+                    parsed_action=None, observation=observation,
+                ))
                 continue
 
             # Fix 3: guard against non-dict top-level JSON
@@ -124,6 +143,10 @@ class ReactAgent:
                 steps.append({"thought": None, "action": None, "observation": observation, "raw": raw})
                 messages.append({"role": "assistant", "content": raw})
                 messages.append({"role": "user", "content": observation})
+                safe_call_post_hook(self.post_step_hook, StepInfo(
+                    step_idx=step, raw_response=raw,
+                    parsed_action=None, observation=observation,
+                ))
                 continue
 
             thought = parsed.get("thought")
@@ -131,6 +154,10 @@ class ReactAgent:
             if "final" in parsed:
                 # Fix 2: include raw on final step
                 steps.append({"thought": thought, "action": None, "observation": None, "final": parsed["final"], "raw": raw})
+                safe_call_post_hook(self.post_step_hook, StepInfo(
+                    step_idx=step, raw_response=raw,
+                    parsed_action=None, observation=None,
+                ))
                 return AgentResult(final_answer=str(parsed["final"]), steps=steps, stopped_reason="final")
 
             action = parsed.get("action") or {}
@@ -150,6 +177,10 @@ class ReactAgent:
             steps.append({"thought": thought, "action": action, "observation": observation, "raw": raw})
             messages.append({"role": "assistant", "content": raw})
             messages.append({"role": "user", "content": f"Observation: {observation}"})
+            safe_call_post_hook(self.post_step_hook, StepInfo(
+                step_idx=step, raw_response=raw,
+                parsed_action=action, observation=observation,
+            ))
 
         return AgentResult(
             final_answer="",
