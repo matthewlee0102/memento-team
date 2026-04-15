@@ -5,7 +5,7 @@ import asyncio
 import json
 import re
 from pathlib import Path
-from typing import Any, AsyncGenerator, Final
+from typing import Any, AsyncGenerator, Awaitable, Callable, Final
 
 from core.config import g_settings
 from core.config.logging import get_logger
@@ -27,6 +27,9 @@ from .utils import skill_call_to_openai_payload
 from ..skills.provider.delta_skills.bootstrap import create_app_context
 
 logger = get_logger(__name__)
+
+# Optional orchestrator hook: transform messages immediately before each LLM call (ReAct step).
+BeforeLLMStepHook = Callable[[list[dict[str, Any]], int], Awaitable[list[dict[str, Any]]]]
 
 MEMENTO_S_FINAL_TAG: Final[str] = "memento_s_final"
 
@@ -127,9 +130,11 @@ class MementoSAgent:
         skill_manager: SkillManager | None = None,
         session_manager: SessionManager | None = None,
         model: str | None = None,
+        before_llm_step: BeforeLLMStepHook | None = None,
     ) -> None:
         self.workspace = Path(workspace).expanduser().resolve()
         self.llm = llm if llm is not None else LLM()
+        self._before_llm_step = before_llm_step
 
         # Only create a fresh AppContext when no skill_manager is injected.
         # When callers (e.g. the orchestrator worker pool) pre-load a shared
@@ -303,6 +308,8 @@ class MementoSAgent:
 
         for step in range(1, max_iter + 1):
             logger.info("ReAct step %d/%d", step, max_iter)
+            if self._before_llm_step is not None:
+                messages = await self._before_llm_step(messages, step)
             response = await self._llm_step(messages, tool_schemas)
 
             if response.tool_calls:
@@ -438,6 +445,9 @@ class MementoSAgent:
             for step in range(1, max_iter + 1):
                 logger.info("ReAct stream step %d/%d", step, max_iter)
                 yield {"type": "status", "message": f"Thinking (step {step})..."}
+
+                if self._before_llm_step is not None:
+                    messages = await self._before_llm_step(messages, step)
 
                 content_parts: list[str] = []
                 tool_calls_raw: dict[int, dict[str, Any]] = {}

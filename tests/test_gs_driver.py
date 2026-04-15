@@ -40,3 +40,34 @@ def test_driver_two_timesteps_two_agents(tmp_path: Path):
     log = (tmp_path / ".orchestrator-log.md").read_text(encoding="utf-8")
     assert "GS t=0" in log
     assert "GS t=1" in log
+
+
+def test_driver_log_entries_parse_back_via_history(tmp_path: Path):
+    """Verify driver-emitted orch_log entries are recoverable by GSStrategy.History."""
+    from memory.markdown import MarkdownMemory
+    from scenarios.gaussian_squeeze.strategy import History
+
+    params = GameParams(mu=10.0, sigma=3.0, n_agents=2)
+    orch_llm = FakeLLM([
+        json.dumps({"mu_hat": 10.0, "tau": [5.0, 5.0], "reasoning": "even"}),
+    ])
+
+    def worker_script(action: int) -> list[str]:
+        return [
+            json.dumps({"thought": "commit", "action": {"tool": "commit_action", "args": {"action": action}}}),
+            json.dumps({"thought": "final", "final": str(action)}),
+        ]
+    worker_scripts = [worker_script(4), worker_script(6)]
+    it = iter(worker_scripts)
+
+    run_episode_with_llms(
+        params=params, T=1, workspace=tmp_path,
+        orch_llm=orch_llm, make_worker_llm=lambda: FakeLLM(next(it)),
+    )
+
+    log_text = (tmp_path / ".orchestrator-log.md").read_text(encoding="utf-8")
+    h = History.from_log(log_text, tail=5)
+    assert len(h.records) == 1
+    assert h.records[0]["actions"] == [4, 6]
+    assert h.records[0]["x"] == 10
+    assert h.records[0]["tau"] == [5.0, 5.0]

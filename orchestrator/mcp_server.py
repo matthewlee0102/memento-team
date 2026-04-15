@@ -73,15 +73,20 @@ if os.getenv("OPENROUTER_API_KEY") and not os.getenv("LLM_API"):
     os.environ["LLM_API"] = "openrouter"
     os.environ["LLM_MODEL"] = os.getenv("OPENROUTER_MODEL", "anthropic/claude-sonnet-4.5")
 
-# Set up imports from Memento-S directory
-_MEMENTO_S_DIR = str(Path(__file__).resolve().parent.parent / "Memento-S")
+# Set up imports from Memento-S directory (first) and repo root (for orchestrator.*)
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+_MEMENTO_S_DIR = str(Path(_REPO_ROOT) / "Memento-S")
 sys.path.insert(0, _MEMENTO_S_DIR)
+if _REPO_ROOT not in sys.path:
+    sys.path.append(_REPO_ROOT)
 os.chdir(_MEMENTO_S_DIR)
 
 from fastmcp import FastMCP
 
 from core.agent.memento_s_agent import MementoSAgent
 from core.agent.session_manager import generate_session_id
+
+from orchestrator.parallel_blackboard import make_before_llm_step_hook
 from core.tools.builtins import configure_workboard
 
 import logging
@@ -134,10 +139,11 @@ def _create_worker_agent(workspace: Path) -> MementoSAgent:
     If the shared context is available, we inject its components
     into the agent to avoid redundant heavy initialization.
     """
+    before_llm = make_before_llm_step_hook()
     ctx = _get_shared_app_context()
     if ctx is None:
         # Fallback: let the agent do its own init
-        return MementoSAgent(workspace=workspace)
+        return MementoSAgent(workspace=workspace, before_llm_step=before_llm)
 
     from core.llm import LLM
     from core.skills.skill_manager import SkillManager
@@ -152,6 +158,7 @@ def _create_worker_agent(workspace: Path) -> MementoSAgent:
         workspace=workspace,
         llm=llm,
         skill_manager=skill_manager,
+        before_llm_step=before_llm,
     )
     # Point builtin tools at the shared library/catalog so route_skill etc. work
     configure_builtin_tools(
@@ -401,7 +408,8 @@ CAPABILITIES:
 - Workers automatically select the best skill for each subtask via semantic routing
 - Workers can dynamically acquire new skills on demand for specialized tasks
 - Each worker handles complex tasks iteratively through multi-round execution
-- Workers are STATELESS and ISOLATED — cannot see other workers' results
+- Workers are STATELESS and ISOLATED — they do not share chat history; coordination is via the shared workboard file
+- Env `MEMENTO_WORKBOARD_INJECT` (default on): each LLM call includes a **parsed workboard snapshot** from disk so workers see others' tag updates as the run progresses
 
 SUBTASK DESIGN RULES:
 1. SELF-CONTAINED: Each subtask must be fully independent with complete context
@@ -436,7 +444,6 @@ TRAJECTORY_LOG_DIR = Path(os.getenv(
     str(Path(__file__).resolve().parent.parent / "logs"),
 ))
 _TRAJECTORY_FILE_LOCK = threading.Lock()
-
 
 def _append_live_trajectory_event(path: Path, event: dict) -> None:
     """Append one JSON event to a live worker trajectory file."""
@@ -589,7 +596,6 @@ async def execute_subtasks(subtasks: List[str], workboard: str = "") -> dict:
             start_time = time.perf_counter()
             live_traj_path = _create_live_trajectory(idx, subtask)
             trajectory: list[dict[str, Any]] = []
-
             def record(event: str, **fields: Any) -> None:
                 e = _trajectory_event(event, worker_index=idx, **fields)
                 trajectory.append(e)
@@ -598,123 +604,125 @@ async def execute_subtasks(subtasks: List[str], workboard: str = "") -> dict:
 
             record("worker_start", subtask=subtask)
 
-            for attempt in range(max_retries):
-                try:
-                    async with _semaphore:
-                        subtask_id = f"t{idx + 1}"
-                        worker_input = f"[Subtask ID: {subtask_id}]\n{subtask}"
-                        record("worker_attempt_start", attempt=attempt + 1, subtask_id=subtask_id)
+            try:
+                for attempt in range(max_retries):
+                    try:
+                        async with _semaphore:
+                            subtask_id = f"t{idx + 1}"
+                            worker_input = f"[Subtask ID: {subtask_id}]\n{subtask}"
+                            record("worker_attempt_start", attempt=attempt + 1, subtask_id=subtask_id)
 
-                        # Build execution prompt with workboard context
-                        execution_text = worker_input
-                        board_content = _workboard_read()
-                        if board_content and board_content != "(no workboard exists)":
-                            record("workboard_snapshot_read", bytes=len(board_content.encode("utf-8")))
-                            tag_prefix = f"{subtask_id}_"
-                            execution_text = (
-                                f"{worker_input}\n\n"
-                                "## Workboard — MANDATORY OUTPUT\n"
-                                "You MUST write your results to the workboard using `edit_workboard`. "
-                                "Your text reply alone is NOT delivered to the user — only workboard content is used.\n"
-                                f"Your subtask ID is `{subtask_id}`. Write results to `{tag_prefix}result` tag.\n"
-                                "Read the board first, then write your findings into your result tag.\n"
-                                f"**IMPORTANT**: When calling `edit_workboard(\"{tag_prefix}result\", content)`, "
-                                "the `content` must be ONLY your data rows (e.g. a markdown table). "
-                                "Do NOT include the full workboard template, other workers' tags, or section headers.\n\n"
-                                "## Skill Discovery — IMPORTANT\n"
-                                "Use `route_skill(\"your sub-task description\")` to find the best skill for this task.\n"
-                                "Then use `read_skill(\"skill-name\")` to learn how to use it.\n"
-                                "Do NOT guess skill names or import paths — always route first.\n\n"
-                                "## Execution Strategy (follow this order)\n"
-                                "Step 1 — PLAN: List every sub-category mentioned in your subtask as a checklist.\n"
-                                "Step 2 — SEARCH EACH ONE: For each sub-category, do a separate search query. "
-                                "Do NOT rely on a single summary page — it will miss variants.\n"
-                                "Step 3 — CROSS-CHECK: Use at least 2 different sources to verify completeness.\n"
-                                "Step 4 — COMPILE: Merge all findings into the required format and write to workboard.\n\n"
-                                "## CRITICAL RULES\n"
-                                "- You MUST write results to workboard using `edit_workboard` — your text reply is NOT delivered.\n"
-                                "- You have a MAXIMUM of 30 tool calls. Write to workboard BEFORE you run out.\n"
-                                "- NEVER repeat the same search/fetch more than twice. If it fails, skip that item and move on.\n"
-                                "- Incomplete results written to workboard are BETTER than perfect results that never get written.\n\n"
-                                f"```markdown\n{board_content}\n```"
+                            # Build execution prompt with workboard context
+                            execution_text = worker_input
+                            board_content = _workboard_read()
+                            if board_content and board_content != "(no workboard exists)":
+                                record("workboard_snapshot_read", bytes=len(board_content.encode("utf-8")))
+                                tag_prefix = f"{subtask_id}_"
+                                execution_text = (
+                                    f"{worker_input}\n\n"
+                                    "## Workboard — MANDATORY OUTPUT\n"
+                                    "You MUST write your results to the workboard using `edit_workboard`. "
+                                    "Your text reply alone is NOT delivered to the user — only workboard content is used.\n"
+                                    f"Your subtask ID is `{subtask_id}`. Write results to `{tag_prefix}result` tag.\n"
+                                    "Read the board first, then write your findings into your result tag.\n"
+                                    f"**IMPORTANT**: When calling `edit_workboard(\"{tag_prefix}result\", content)`, "
+                                    "the `content` must be ONLY your data rows (e.g. a markdown table). "
+                                    "Do NOT include the full workboard template, other workers' tags, or section headers.\n\n"
+                                    "## Skill Discovery — IMPORTANT\n"
+                                    "Use `route_skill(\"your sub-task description\")` to find the best skill for this task.\n"
+                                    "Then use `read_skill(\"skill-name\")` to learn how to use it.\n"
+                                    "Do NOT guess skill names or import paths — always route first.\n\n"
+                                    "## Execution Strategy (follow this order)\n"
+                                    "Step 1 — PLAN: List every sub-category mentioned in your subtask as a checklist.\n"
+                                    "Step 2 — SEARCH EACH ONE: For each sub-category, do a separate search query. "
+                                    "Do NOT rely on a single summary page — it will miss variants.\n"
+                                    "Step 3 — CROSS-CHECK: Use at least 2 different sources to verify completeness.\n"
+                                    "Step 4 — COMPILE: Merge all findings into the required format and write to workboard.\n\n"
+                                    "## CRITICAL RULES\n"
+                                    "- You MUST write results to workboard using `edit_workboard` — your text reply is NOT delivered.\n"
+                                    "- You have a MAXIMUM of 30 tool calls. Write to workboard BEFORE you run out.\n"
+                                    "- NEVER repeat the same search/fetch more than twice. If it fails, skip that item and move on.\n"
+                                    "- Incomplete results written to workboard are BETTER than perfect results that never get written.\n\n"
+                                    f"```markdown\n{board_content}\n```"
+                                )
+                            record("worker_prompt_built", subtask_id=subtask_id, prompt_preview=execution_text[:500])
+
+                            # Create a worker agent reusing the shared AppContext
+                            agent = _create_worker_agent(WORKSPACE_DIR)
+                            configure_workboard(WORKBOARD_PATH)
+                            session_id = generate_session_id()
+
+                            record("worker_agent_invoke_start", subtask_id=subtask_id)
+                            result = await agent.reply(session_id, execution_text)
+                            result = result.strip()
+                            record("worker_agent_invoke_end", subtask_id=subtask_id, result_preview=result[:500])
+
+                            # Extract tool_call events from session for trajectory/webpages
+                            tc_events = _extract_tool_call_events(
+                                agent.session_manager, session_id, idx, subtask_id,
                             )
-                        record("worker_prompt_built", subtask_id=subtask_id, prompt_preview=execution_text[:500])
+                            for ev in tc_events:
+                                trajectory.append(ev)
+                                if live_traj_path is not None:
+                                    _append_live_trajectory_event(live_traj_path, ev)
 
-                        # Create a worker agent reusing the shared AppContext
-                        agent = _create_worker_agent(WORKSPACE_DIR)
-                        configure_workboard(WORKBOARD_PATH)
-                        session_id = generate_session_id()
-
-                        record("worker_agent_invoke_start", subtask_id=subtask_id)
-                        result = await agent.reply(session_id, execution_text)
-                        result = result.strip()
-                        record("worker_agent_invoke_end", subtask_id=subtask_id, result_preview=result[:500])
-
-                        # Extract tool_call events from session for trajectory/webpages
-                        tc_events = _extract_tool_call_events(
-                            agent.session_manager, session_id, idx, subtask_id,
-                        )
-                        for ev in tc_events:
-                            trajectory.append(ev)
-                            if live_traj_path is not None:
-                                _append_live_trajectory_event(live_traj_path, ev)
-
-                    elapsed = round(time.perf_counter() - start_time, 2)
-                    logger.info(
-                        f"[MementoSWorkerPool] Subtask [{idx}] completed in {elapsed}s"
-                    )
-                    if workboard and workboard.strip():
-                        _workboard_check_off_item(idx + 1)
-                        record("workboard_checkbox_update", subtask_id=subtask_id, item=idx + 1, status="checked")
-                        if not _workboard_uses_tag_protocol():
-                            summary = result.strip().split("\n")[0][:200] if result.strip() else "completed"
-                            _workboard_append_result(idx + 1, summary)
-                            record("workboard_result_append", subtask_id=subtask_id, item=idx + 1, summary=summary)
-                    record("worker_end", subtask_id=subtask_id, duration_seconds=elapsed, status="ok")
-                    _print_trajectory(idx, trajectory)
-                    traj_path = _save_trajectory(
-                        idx,
-                        subtask,
-                        trajectory,
-                        result,
-                        elapsed,
-                        status="finished",
-                        path=live_traj_path,
-                    )
-                    if traj_path:
-                        _stderr_print(f"  [Worker {idx + 1}] Trajectory saved → {traj_path}")
-                    return {
-                        "subtask_index": idx,
-                        "subtask": subtask[:200],
-                        "result": result[:500] if result else "",
-                        "time_taken_seconds": elapsed,
-                    }
-                except Exception as e:
-                    elapsed = round(time.perf_counter() - start_time, 2)
-                    record("worker_attempt_error", attempt=attempt + 1, error=f"{type(e).__name__}: {e}")
-                    if attempt < max_retries - 1:
+                        elapsed = round(time.perf_counter() - start_time, 2)
                         logger.info(
-                            f"[MementoSWorkerPool] Subtask [{idx}] attempt {attempt + 1}/{max_retries} "
-                            f"failed after {elapsed}s: {type(e).__name__}: {str(e)[:200]}"
+                            f"[MementoSWorkerPool] Subtask [{idx}] completed in {elapsed}s"
                         )
-                        await asyncio.sleep(1)
-                    else:
-                        error_msg = f"{type(e).__name__}: {e}"
-                        logger.error(
-                            f"[MementoSWorkerPool] Subtask [{idx}] failed after {max_retries} attempts ({elapsed}s): {error_msg}"
-                        )
-                        record("worker_end", duration_seconds=elapsed, status="failed", error=error_msg)
-                        _save_trajectory(
+                        if workboard and workboard.strip():
+                            _workboard_check_off_item(idx + 1)
+                            record("workboard_checkbox_update", subtask_id=subtask_id, item=idx + 1, status="checked")
+                            if not _workboard_uses_tag_protocol():
+                                summary = result.strip().split("\n")[0][:200] if result.strip() else "completed"
+                                _workboard_append_result(idx + 1, summary)
+                                record("workboard_result_append", subtask_id=subtask_id, item=idx + 1, summary=summary)
+                        record("worker_end", subtask_id=subtask_id, duration_seconds=elapsed, status="ok")
+                        _print_trajectory(idx, trajectory)
+                        traj_path = _save_trajectory(
                             idx,
                             subtask,
-                            [],
-                            error_msg,
+                            trajectory,
+                            result,
                             elapsed,
-                            status="failed",
+                            status="finished",
                             path=live_traj_path,
                         )
-                        raise RuntimeError(error_msg) from e
-
+                        if traj_path:
+                            _stderr_print(f"  [Worker {idx + 1}] Trajectory saved → {traj_path}")
+                        return {
+                            "subtask_index": idx,
+                            "subtask": subtask[:200],
+                            "result": result[:500] if result else "",
+                            "time_taken_seconds": elapsed,
+                        }
+                    except Exception as e:
+                        elapsed = round(time.perf_counter() - start_time, 2)
+                        record("worker_attempt_error", attempt=attempt + 1, error=f"{type(e).__name__}: {e}")
+                        if attempt < max_retries - 1:
+                            logger.info(
+                                f"[MementoSWorkerPool] Subtask [{idx}] attempt {attempt + 1}/{max_retries} "
+                                f"failed after {elapsed}s: {type(e).__name__}: {str(e)[:200]}"
+                            )
+                            await asyncio.sleep(1)
+                        else:
+                            error_msg = f"{type(e).__name__}: {e}"
+                            logger.error(
+                                f"[MementoSWorkerPool] Subtask [{idx}] failed after {max_retries} attempts ({elapsed}s): {error_msg}"
+                            )
+                            record("worker_end", duration_seconds=elapsed, status="failed", error=error_msg)
+                            _save_trajectory(
+                                idx,
+                                subtask,
+                                [],
+                                error_msg,
+                                elapsed,
+                                status="failed",
+                                path=live_traj_path,
+                            )
+                            raise RuntimeError(error_msg) from e
+            finally:
+                pass
         tasks = [run_one(st, i) for i, st in enumerate(subtasks)]
         results = await asyncio.gather(*tasks, return_exceptions=True)
 

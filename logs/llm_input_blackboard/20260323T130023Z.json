@@ -1,0 +1,18 @@
+{
+  "run_id": "20260323T130023Z",
+  "format": "blackboard[worker_index][turn_index] -> {turn, messages}",
+  "subtasks": [
+    "(t1) Identify the Top 5 universities for 'Arts & Humanities' in QS World University Rankings by Subject 2025. For these 5, find: 1. QS Subject Rank 2025, 2. QS World Rank 2025, 3. THE World Rank 2025, 4. Home Page, 5. 2025 Postgrad Application Deadline, 6. Application Fee. Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Use full English names and Arabic numerals.",
+    "(t2) Identify the Top 5 universities for 'Engineering & Technology' in QS World University Rankings by Subject 2025. For these 5, find: 1. QS Subject Rank 2025, 2. QS World Rank 2025, 3. THE World Rank 2025, 4. Home Page, 5. 2025 Postgrad Application Deadline, 6. Application Fee. Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Use full English names and Arabic numerals.",
+    "(t3) Identify the Top 5 universities for 'Life Sciences & Medicine' in QS World University Rankings by Subject 2025. For these 5, find: 1. QS Subject Rank 2025, 2. QS World Rank 2025, 3. THE World Rank 2025, 4. Home Page, 5. 2025 Postgrad Application Deadline, 6. Application Fee. Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Use full English names and Arabic numerals.",
+    "(t4) Identify the Top 5 universities for 'Natural Sciences' in QS World University Rankings by Subject 2025. For these 5, find: 1. QS Subject Rank 2025, 2. QS World Rank 2025, 3. THE World Rank 2025, 4. Home Page, 5. 2025 Postgrad Application Deadline, 6. Application Fee. Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Use full English names and Arabic numerals.",
+    "(t5) Identify the Top 5 universities for 'Social Sciences & Management' in QS World University Rankings by Subject 2025. For these 5, find: 1. QS Subject Rank 2025, 2. QS World Rank 2025, 3. THE World Rank 2025, 4. Home Page, 5. 2025 Postgrad Application Deadline, 6. Application Fee. Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Use full English names and Arabic numerals."
+  ],
+  "blackboard": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": []
+  }
+}

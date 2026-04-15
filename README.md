@@ -194,6 +194,7 @@ All configuration is centralized in [Memento-S/core/config.py](Memento-S/core/co
 | `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | LLM API base URL |
 | `SERPAPI_API_KEY` | — | API key for web search skill |
 | `MAX_WORKERS` | `10` | Max parallel workers per task |
+| `MEMENTO_WORKBOARD_INJECT` | on (when unset) | If enabled (default), orchestrator MCP workers get a `before_llm_step` hook that re-reads `.workboard.md` and splices a parsed snapshot into every LLM call (`orchestrator/parallel_blackboard.py`). Set to `0` / `false` / `off` to disable |
 | `SEMANTIC_ROUTER_ENABLED` | `true` | Enable semantic skill pre-filtering |
 | `SEMANTIC_ROUTER_TOP_K` | `4` | Number of candidate skills for LLM routing |
 | `SKILL_DYNAMIC_FETCH_ENABLED` | `true` | Auto-fetch missing skills from catalog |

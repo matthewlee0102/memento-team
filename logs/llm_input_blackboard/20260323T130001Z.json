@@ -1,0 +1,18 @@
+{
+  "run_id": "20260323T130001Z",
+  "format": "blackboard[worker_index][turn_index] -> {turn, messages}",
+  "subtasks": [
+    "(t1) Identify the Top 5 universities for the broad subject 'Arts & Humanities' in the QS World University Rankings by Subject 2025. For these 5 universities, retrieve: 1. QS Subject Rank 2025, 2. QS World University Rank 2025, 3. THE World University Rank 2025, 4. Official Home Page URL, 5. Standard Application Deadline (Regular Decision for 2025 postgrad), 6. Application Fee (no waiver). Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Example: Arts & Humanities | University of Oxford | 1 | 3 | 1 | https://www.ox.ac.uk/ | Jan 2025 | £75. Use full English names and Arabic numerals for ranks.",
+    "(t2) Identify the Top 5 universities for the broad subject 'Engineering & Technology' in the QS World University Rankings by Subject 2025. For these 5 universities, retrieve: 1. QS Subject Rank 2025, 2. QS World University Rank 2025, 3. THE World University Rank 2025, 4. Official Home Page URL, 5. Standard Application Deadline (Regular Decision for 2025 postgrad), 6. Application Fee (no waiver). Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Example: Engineering & Technology | MIT | 1 | 1 | 2 | https://www.mit.edu/ | Dec 2024 | $75. Use full English names and Arabic numerals for ranks.",
+    "(t3) Identify the Top 5 universities for the broad subject 'Life Sciences & Medicine' in the QS World University Rankings by Subject 2025. For these 5 universities, retrieve: 1. QS Subject Rank 2025, 2. QS World University Rank 2025, 3. THE World University Rank 2025, 4. Official Home Page URL, 5. Standard Application Deadline (Regular Decision for 2025 postgrad), 6. Application Fee (no waiver). Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Example: Life Sciences & Medicine | Harvard University | 1 | 4 | 4 | https://www.harvard.edu/ | Jan 2025 | $105. Use full English names and Arabic numerals for ranks.",
+    "(t4) Identify the Top 5 universities for the broad subject 'Natural Sciences' in the QS World University Rankings by Subject 2025. For these 5 universities, retrieve: 1. QS Subject Rank 2025, 2. QS World University Rank 2025, 3. THE World University Rank 2025, 4. Official Home Page URL, 5. Standard Application Deadline (Regular Decision for 2025 postgrad), 6. Application Fee (no waiver). Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Example: Natural Sciences | Harvard University | 1 | 4 | 4 | https://www.harvard.edu/ | Jan 2025 | $105. Use full English names and Arabic numerals for ranks.",
+    "(t5) Identify the Top 5 universities for the broad subject 'Social Sciences & Management' in the QS World University Rankings by Subject 2025. For these 5 universities, retrieve: 1. QS Subject Rank 2025, 2. QS World University Rank 2025, 3. THE World University Rank 2025, 4. Official Home Page URL, 5. Standard Application Deadline (Regular Decision for 2025 postgrad), 6. Application Fee (no waiver). Format: Subject | University | QS Subject Rank | QS World Rank | THE World Rank | Home Page | Deadline | Fee. Example: Social Sciences & Management | Harvard University | 1 | 4 | 4 | https://www.harvard.edu/ | Jan 2025 | $105. Use full English names and Arabic numerals for ranks."
+  ],
+  "blackboard": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": []
+  }
+}

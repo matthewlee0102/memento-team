@@ -5,6 +5,7 @@ Two entry points:
   - `run_episode(params, T)` — convenience wrapper that uses LiteLLM, used in smoke script.
 """
 import re
+import sys
 from pathlib import Path
 from typing import Callable
 
@@ -106,8 +107,14 @@ def _parse_actions_from_aggregated(aggregated: str, n: int, lo: int, hi: int) ->
         idx = int(parts[j])
         body = parts[j + 1] if j + 1 < len(parts) else ""
         a = parse_action(body, lo=lo, hi=hi)
-        if a is not None and 0 <= idx < n:
-            actions[idx] = a
+        if 0 <= idx < n:
+            if a is None:
+                print(
+                    f"warning: could not parse action from subtask {idx} body={body[:80]!r}",
+                    file=sys.stderr,
+                )
+            else:
+                actions[idx] = a
     return actions
 
 
