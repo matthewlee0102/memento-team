@@ -37,11 +37,17 @@ def main() -> None:
     env = LocalEnv(root=workspace)
     workboard = MarkdownMemory(workspace / ".workboard.md")
     orch_log = MarkdownMemory(workspace / ".orchestrator-log.md", persistent=True)
-    llm = LiteLLM()
+    trace_path = workspace / "llm_trace.jsonl"
+    if trace_path.exists():
+        trace_path.unlink()
+    llm = LiteLLM(trace_path=trace_path, tag="orchestrator")
 
     def worker_factory(role, wb, sub):
         return Worker(
-            agent=ReactAgent(llm=LiteLLM(), max_steps=10),
+            agent=ReactAgent(
+                llm=LiteLLM(trace_path=trace_path, tag=f"worker_{sub.index}"),
+                max_steps=10,
+            ),
             role=role,
             tools=MINIMAL,
             env=env,
@@ -66,8 +72,16 @@ def main() -> None:
     print("FINAL OUTPUT:")
     print(output)
     print("=" * 60)
-    print(f"workboard: {workspace / '.workboard.md'}")
-    print(f"orch_log:  {workspace / '.orchestrator-log.md'}")
+    print(f"workboard:  {workspace / '.workboard.md'}")
+    print(f"orch_log:   {workspace / '.orchestrator-log.md'}")
+    print(f"llm_trace:  {trace_path}  ({_count_lines(trace_path)} calls)")
+
+
+def _count_lines(p: Path) -> int:
+    if not p.exists():
+        return 0
+    with p.open(encoding="utf-8") as f:
+        return sum(1 for _ in f)
 
 
 if __name__ == "__main__":

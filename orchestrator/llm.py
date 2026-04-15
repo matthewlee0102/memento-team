@@ -1,5 +1,10 @@
+import json
 import os
+import threading
+import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 
@@ -33,7 +38,7 @@ class LiteLLM:
     (OpenRouter, Azure, local proxies) once `api_base` is set.
     """
 
-    def __init__(self, model: str | None = None):
+    def __init__(self, model: str | None = None, trace_path: str | Path | None = None, tag: str = ""):
         import litellm  # lazy
         self._litellm = litellm
 
@@ -56,6 +61,14 @@ class LiteLLM:
         self.temperature = _float_env("LLM_TEMPERATURE")
         self.timeout = _float_env("LLM_TIMEOUT")
 
+        # I/O trace: one JSON object per call appended to this file.
+        # Set via constructor or LLM_TRACE_LOG env var. None = no logging.
+        trace = trace_path if trace_path is not None else os.getenv("LLM_TRACE_LOG")
+        self.trace_path = Path(trace) if trace else None
+        if self.trace_path is not None:
+            self.trace_path.parent.mkdir(parents=True, exist_ok=True)
+        self.tag = tag
+
     def complete(self, messages: list[dict]) -> LLMResponse:
         kwargs = {
             "model": self.model,
@@ -70,9 +83,39 @@ class LiteLLM:
         if self.timeout is not None:
             kwargs["timeout"] = self.timeout
 
-        resp = self._litellm.completion(**kwargs)
-        content = resp["choices"][0]["message"]["content"]
+        t0 = time.perf_counter()
+        error = None
+        content = ""
+        try:
+            resp = self._litellm.completion(**kwargs)
+            content = resp["choices"][0]["message"]["content"]
+        except Exception as e:  # noqa: BLE001
+            error = f"{type(e).__name__}: {e}"
+            raise
+        finally:
+            if self.trace_path is not None:
+                _trace_append(self.trace_path, {
+                    "ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+                    "tag": self.tag,
+                    "model": self.model,
+                    "latency_ms": int((time.perf_counter() - t0) * 1000),
+                    "messages": messages,
+                    "response": content,
+                    "error": error,
+                })
         return LLMResponse(content=content)
+
+
+_TRACE_LOCK = threading.Lock()
+
+
+def _trace_append(path: Path, record: dict) -> None:
+    """Append one JSON record per line. Process-thread-safe via a module lock
+    (file appends across processes still rely on OS atomicity for short writes)."""
+    line = json.dumps(record, ensure_ascii=False, default=str)
+    with _TRACE_LOCK:
+        with path.open("a", encoding="utf-8") as f:
+            f.write(line + "\n")
 
 
 def _int_env(name: str) -> int | None:

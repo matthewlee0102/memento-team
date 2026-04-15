@@ -23,8 +23,11 @@ def main() -> None:
     for r in rows:
         print(f"t={r['t']}  actions={r['actions']}  x={r['x']}  reward={r['reward']:.3f}  τ={r['tau']}")
     print("=" * 60)
-    print(f"orch_log:  {workspace / '.orchestrator-log.md'}")
-    print(f"scratches: {sorted(workspace.glob('.agent-*.md'))}")
+    trace_path = workspace / "llm_trace.jsonl"
+    n_calls = sum(1 for _ in trace_path.open(encoding="utf-8")) if trace_path.exists() else 0
+    print(f"orch_log:   {workspace / '.orchestrator-log.md'}")
+    print(f"llm_trace:  {trace_path}  ({n_calls} calls)")
+    print(f"scratches:  {sorted(workspace.glob('.agent-*.md'))}")
 
 
 if __name__ == "__main__":

@@ -118,12 +118,36 @@ def _parse_actions_from_aggregated(aggregated: str, n: int, lo: int, hi: int) ->
     return actions
 
 
-def run_episode(params: GameParams, T: int, workspace: Path | str = "workspace/gs") -> list[dict]:
-    """LiteLLM-backed convenience wrapper."""
+def run_episode(
+    params: GameParams,
+    T: int,
+    workspace: Path | str = "workspace/gs",
+    trace_path: Path | str | None = None,
+) -> list[dict]:
+    """LiteLLM-backed convenience wrapper.
+
+    If `trace_path` is provided (or the default `<workspace>/llm_trace.jsonl` is
+    used), every LLM call is appended as a JSON line tagged with role
+    (orchestrator / worker_<i>) for debugging.
+    """
+    workspace = Path(workspace)
+    if trace_path is None:
+        trace_path = workspace / "llm_trace.jsonl"
+    trace_path = Path(trace_path)
+    if trace_path.exists():
+        trace_path.unlink()
+
+    counter = {"n": 0}
+
+    def _next_worker_llm():
+        i = counter["n"] % params.n_agents
+        counter["n"] += 1
+        return LiteLLM(trace_path=trace_path, tag=f"worker_{i}")
+
     return run_episode_with_llms(
         params=params,
         T=T,
-        workspace=Path(workspace),
-        orch_llm=LiteLLM(),
-        make_worker_llm=lambda: LiteLLM(),
+        workspace=workspace,
+        orch_llm=LiteLLM(trace_path=trace_path, tag="orchestrator"),
+        make_worker_llm=_next_worker_llm,
     )
