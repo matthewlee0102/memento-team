@@ -109,3 +109,22 @@ Milestone-1 smoke test: `uv run python scripts/smoke_test.py` (requires `OPENROU
 Spec + plan:
 - `docs/superpowers/specs/2026-04-14-bilevel-simplification-design.md`
 - `docs/superpowers/plans/2026-04-14-bilevel-simplification.md`
+
+### Milestone 2: Gaussian Squeeze coordination scenario
+
+`scenarios/gaussian_squeeze/` exercises the bilevel architecture for real:
+
+- **Upper level**: `GSStrategy` (a `DecomposeStrategy`) reads `orch_log` history, asks the LLM to estimate hidden μ and propose per-agent allocation τ.
+- **Lower level**: each Worker_i sees `τ_i` + its own `agent_scratch[i]`, optionally peeks at the `workboard`, then `commit_action` + emits final integer.
+- **Three memory tiers**: `orch_log` (cross-episode strategy), `workboard` (per-timestep coordination), `agent_scratch[i]` (per-agent self-model, persistent).
+
+New worker-stack additions used here:
+- `Worker(agent_memory=...)` auto-injects `read_scratch` / `write_scratch` tools.
+- `ReactAgent(pre_step_hook=..., post_step_hook=...)` lets users splice arbitrary read/write algorithms around each LLM call (with safe-fail wrappers). Three reference hooks live in `worker/hooks.py` (on_start, every_step, record_step_to_scratch).
+- `WorkerFactory` signature is `(role, workboard, subtask) -> Worker` — `subtask.index` lets the factory pick the right scratch.
+
+Manual smoke: `uv run python scripts/gs_smoke.py` (N=3, T=3, requires LLM API access).
+
+Spec + plan:
+- `docs/superpowers/specs/2026-04-15-bilevel-coordination-gaussian-squeeze-design.md`
+- `docs/superpowers/plans/2026-04-15-bilevel-coordination-gaussian-squeeze.md`
