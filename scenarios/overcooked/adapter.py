@@ -145,12 +145,11 @@ class OvercookedAdapter:
         for i in range(self.config.n_agents):
             action = Action(actions.get(i, Action.STAY))
             if action == Action.INTERACT:
+                pos = self._get_agent_pos(i)
+
                 # Agent dropped onion (inv went from onion → empty) → placed in pot
                 if inv_before[i] == _INV_ONION and inv_after[i] == _INV_EMPTY:
-                    # Find which pot the agent was facing
-                    pos = self._get_agent_pos(i)  # position after step (didn't move during interact)
                     for pi, pp in enumerate(self._pot_positions):
-                        # Check if pot is adjacent (±1 in x or y, not diagonal)
                         if abs(pos.x - pp.x) + abs(pos.y - pp.y) == 1:
                             if self._pot_ingredients[pi] < self.config.recipe_size and not self._pot_cooked[pi]:
                                 self._pot_ingredients[pi] += 1
