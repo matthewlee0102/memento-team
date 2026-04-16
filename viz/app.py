@@ -286,63 +286,144 @@ def load_game_log(path: Path) -> pd.DataFrame:
     return pd.DataFrame(records)
 
 
-_CELL_EMOJI = {
-    0: "  ",    # EMPTY
-    1: "██",    # WALL
-    2: "🎯",   # GOAL
-    3: "🍲",   # POT
-    4: "🍽️",   # PLATE_PILE
-    5: "🧅",   # INGREDIENT_PILE
+_CELL_VISUAL = {
+    0: ("  ", "#1a1a2e"),    # EMPTY - dark floor
+    1: ("", "#4a4a5a"),       # WALL - grey
+    2: ("🎯", "#2d5a27"),    # GOAL - green
+    3: ("🍲", "#8b4513"),    # POT - brown
+    4: ("🍽", "#6a5acd"),    # PLATE_PILE - purple
+    5: ("🧅", "#daa520"),    # INGREDIENT_PILE - gold
 }
 
+_AGENT_EMOJI = {0: "🧑", 1: "👩", 2: "🧔", 3: "👧"}
+_HOLD_EMOJI = {"ingredient_0": "🧅", "plate": "🍽", "dish": "🍛", "": ""}
+_DIR_SYMBOL = {"→": "→", "←": "←", "↑": "↑", "↓": "↓"}
 
-def _render_oc_frame(frame: dict) -> str:
-    """Render one game_log frame as an ASCII/emoji kitchen grid."""
-    agents = {(a["x"], a["y"]): a for a in frame.get("agents", [])}
-    lines = []
-    # We don't have grid data in game_log; show agent positions + pots textually
-    agent_lines = []
+
+def _render_oc_grid_html(frame: dict) -> str:
+    """Render the kitchen as an HTML table with colored cells and emoji."""
+    grid = frame.get("grid", [])
+    width = frame.get("width", 0)
+    height = frame.get("height", 0)
+    if not grid or not width:
+        return ""
+
+    agent_map = {(a["x"], a["y"]): a for a in frame.get("agents", [])}
+    pot_map = {(p["x"], p["y"]): p for p in frame.get("pots", [])}
+
+    cell_size = 56
+    html = f'<table style="border-collapse:collapse;margin:auto;font-size:20px;">\n'
+    for y in range(height):
+        html += "<tr>"
+        for x in range(width):
+            cell_type = grid[y][x] if y < len(grid) and x < len(grid[y]) else 1
+            emoji, bg = _CELL_VISUAL.get(cell_type, ("?", "#333"))
+            content = emoji
+            title = ""
+
+            # Agent overlay
+            if (x, y) in agent_map:
+                a = agent_map[(x, y)]
+                ae = _AGENT_EMOJI.get(a["id"], "👤")
+                d = a.get("dir", "")
+                hold = a.get("holding", "")
+                he = _HOLD_EMOJI.get(hold, "")
+                content = f"{ae}{d}"
+                title = f'Agent {a["id"]}: holding={hold or "empty"}'
+                bg = "#2a4a7f" if a["id"] == 0 else "#7f2a4a"
+
+            # Pot state overlay
+            if (x, y) in pot_map:
+                p = pot_map[(x, y)]
+                if p.get("cooked"):
+                    content = "🍲✅"
+                    title = "Pot: READY"
+                elif p.get("cooking_timer", -1) > 0:
+                    content = f"🍲{p['cooking_timer']}"
+                    title = f"Pot: cooking {p['cooking_timer']}"
+                elif p.get("ingredients", 0) > 0:
+                    content = f"🍲{p['ingredients']}"
+                    title = f"Pot: {p['ingredients']}/3"
+                else:
+                    content = "🍲"
+                    title = "Pot: empty"
+
+            html += (
+                f'<td style="width:{cell_size}px;height:{cell_size}px;'
+                f'background:{bg};text-align:center;border:1px solid #555;'
+                f'color:white;font-size:18px;" title="{title}">{content}</td>'
+            )
+        html += "</tr>\n"
+    html += "</table>"
+    return html
+
+
+def _render_oc_status(frame: dict) -> str:
+    """Text status below the grid."""
+    lines = [f"**Step {frame.get('step', '?')} / Score {frame.get('score', 0)}**"]
+
     for a in frame.get("agents", []):
         hold = a.get("holding") or "empty"
         d = a.get("dir", "?")
-        emoji = "🧑" if a["id"] == 0 else "👩"
-        agent_lines.append(f"  {emoji} Agent {a['id']}: ({a['x']},{a['y']}){d} holding={hold}")
+        ae = _AGENT_EMOJI.get(a["id"], "👤")
+        lines.append(f"  {ae} Agent {a['id']}: ({a['x']},{a['y']}){d} holding=**{hold}**")
 
-    pot_lines = []
     for i, p in enumerate(frame.get("pots", [])):
         if p.get("cooked"):
-            pot_lines.append(f"  🍲 Pot {i}: READY")
+            lines.append(f"  🍲 Pot {i}: **READY** (pick up with plate!)")
         elif p.get("cooking_timer", -1) > 0:
-            pot_lines.append(f"  🍲 Pot {i}: cooking ({p['cooking_timer']} left)")
+            lines.append(f"  🍲 Pot {i}: cooking (**{p['cooking_timer']}** steps left)")
         elif p.get("ingredients", 0) > 0:
-            pot_lines.append(f"  🍲 Pot {i}: {p['ingredients']}/3 ingredients")
+            lines.append(f"  🍲 Pot {i}: **{p['ingredients']}/3** ingredients")
         else:
-            pot_lines.append(f"  🍲 Pot {i}: empty")
+            lines.append(f"  🍲 Pot {i}: empty")
 
     event = frame.get("event", "")
-    event_line = f"  Event: {event}" if event else ""
-    return "\n".join([
-        f"Step {frame.get('step', '?')}  Score {frame.get('score', 0)}",
-    ] + agent_lines + pot_lines + ([event_line] if event_line else []))
+    if event:
+        lines.append(f"  ⚡ Event: **{event}**")
+    return "\n".join(lines)
 
 
 def section_overcooked_replay(game_log: pd.DataFrame):
-    st.subheader("Kitchen Replay")
+    st.subheader("🍳 Kitchen Replay")
     if game_log.empty:
-        st.info("No game_log.jsonl found. Run the Overcooked smoke to generate it.")
+        st.info("No game_log.jsonl found. Run `uv run python scripts/oc_smoke.py` to generate it.")
         return
 
-    frame_idx = st.slider("Frame", 0, len(game_log) - 1, 0)
+    frame_idx = st.slider("Frame", 0, len(game_log) - 1, 0, key="oc_frame")
     frame = game_log.iloc[frame_idx].to_dict()
-    st.code(_render_oc_frame(frame), language=None)
 
-    # Score over time
+    c1, c2 = st.columns([2, 1])
+    with c1:
+        # Render the visual kitchen grid
+        grid_html = _render_oc_grid_html(frame)
+        if grid_html:
+            st.markdown(grid_html, unsafe_allow_html=True)
+        else:
+            st.caption("(no grid data in this frame — re-run smoke to regenerate)")
+    with c2:
+        st.markdown(_render_oc_status(frame))
+
+    # Score + events timeline
     if "score" in game_log.columns and "step" in game_log.columns:
         fig = go.Figure()
-        fig.add_trace(go.Scatter(x=game_log["step"], y=game_log["score"],
-                                 mode="lines+markers", name="score"))
-        fig.update_layout(xaxis_title="game step", yaxis_title="score",
-                          height=250, margin=dict(l=40, r=40, t=20, b=40))
+        fig.add_trace(go.Scatter(x=list(range(len(game_log))), y=game_log["score"],
+                                 mode="lines+markers", name="score", line=dict(width=2)))
+        # Mark replan events
+        events = game_log[game_log["event"].astype(str).str.len() > 0]
+        if not events.empty:
+            fig.add_trace(go.Scatter(
+                x=events.index.tolist(), y=events["score"],
+                mode="markers", name="events",
+                marker=dict(size=10, symbol="star", color="red"),
+                text=events["event"],
+                hovertemplate="%{text}<br>score=%{y}",
+            ))
+        fig.update_layout(
+            xaxis_title="macro round", yaxis_title="score",
+            height=250, margin=dict(l=40, r=40, t=20, b=40),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02),
+        )
         st.plotly_chart(fig, use_container_width=True)
 
 

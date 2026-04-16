@@ -77,12 +77,16 @@ def render_grid_visual(state: GameState) -> str:
 
 
 def log_game_state(path: Path, state: GameState, event: str = "", worker_actions: dict | None = None):
-    """Append one JSON line per macro round for Streamlit replay."""
+    """Append one JSON line per macro round for Streamlit replay.
+    Includes full grid layout so the viz can draw the kitchen."""
     record = {
         "step": state.step,
         "score": state.score,
         "done": state.done,
         "event": event,
+        "width": state.width,
+        "height": state.height,
+        "grid": [[int(c) for c in row] for row in state.grid],
         "agents": [
             {"id": a.agent_id, "x": a.pos.x, "y": a.pos.y,
              "dir": _DIR_ARROWS.get(a.direction, "?"), "holding": a.holding}
@@ -93,6 +97,9 @@ def log_game_state(path: Path, state: GameState, event: str = "", worker_actions
              "cooking_timer": p.cooking_timer, "cooked": p.cooked}
             for p in state.pots
         ],
+        "ingredient_positions": [{"x": p.x, "y": p.y} for p in state.ingredient_positions],
+        "plate_positions": [{"x": p.x, "y": p.y} for p in state.plate_pile_positions],
+        "goal_positions": [{"x": p.x, "y": p.y} for p in state.goal_positions],
         "worker_actions": worker_actions or {},
     }
     with path.open("a", encoding="utf-8") as f:
