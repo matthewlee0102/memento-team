@@ -471,46 +471,87 @@ def section_overcooked_replay(game_log: pd.DataFrame, trace: pd.DataFrame = None
 
 
 def _render_frame_block(frame: dict, trace, game_log, frame_idx: int):
-    """Render one frame: kitchen grid + orchestrator plan side by side + score chart."""
-    grid_col, plan_col = st.columns([3, 2])
-    with grid_col:
+    """Render: left=status, center=grid+chart, right=orch(top)+workers(bottom)."""
+    left, center, right = st.columns([1.5, 3, 2.5])
+
+    # ── Left: Status panel ──
+    with left:
+        score = frame.get("score", 0)
+        step = frame.get("step", "?")
+        st.markdown(f"### 🏆 {score}")
+        st.markdown(f"**⏱ Step {step}**")
+        st.markdown("---")
+        for a in frame.get("agents", []):
+            hold = a.get("holding") or "empty"
+            ae = _AGENT_EMOJI.get(a["id"], "👤")
+            he = _HOLD_EMOJI.get(hold, "")
+            st.markdown(
+                f"{ae} **Agent {a['id']}**  \n"
+                f"({a['x']},{a['y']}){a.get('dir','')}  \n"
+                f"{he} {hold}"
+            )
+        st.markdown("---")
+        for i, p in enumerate(frame.get("pots", [])):
+            if p.get("cooked"):
+                st.markdown(f"🍲 Pot {i}: **✅ READY**")
+            elif p.get("cooking_timer", -1) > 0:
+                pct = max(0.0, 1.0 - p["cooking_timer"] / 20.0)
+                st.markdown(f"🍲 Pot {i}: cooking")
+                st.progress(pct)
+            elif p.get("ingredients", 0) > 0:
+                st.markdown(f"🍲 Pot {i}: **{p['ingredients']}/3** 🧅")
+            else:
+                st.markdown(f"🍲 Pot {i}: empty")
+        event = frame.get("event", "")
+        if event:
+            st.warning(f"⚡ {event}")
+
+    # ── Center: Kitchen grid + score chart ──
+    with center:
         grid_html = _render_oc_grid_html(frame)
         if grid_html:
             st.markdown(grid_html, unsafe_allow_html=True)
         else:
             st.caption("(no grid data)")
-        st.markdown(_render_oc_status(frame))
-    with plan_col:
+        st.caption("🧅 onion · 🍲 pot · 🍽 plates · 🎯 goal")
+        if game_log is not None and "score" in game_log.columns:
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(
+                x=list(range(len(game_log))), y=game_log["score"],
+                mode="lines", name="score", line=dict(width=2, color="#4CAF50"),
+            ))
+            fig.add_trace(go.Scatter(
+                x=[frame_idx], y=[frame.get("score", 0)],
+                mode="markers", showlegend=False,
+                marker=dict(size=12, color="red", symbol="circle"),
+            ))
+            events_df = game_log[game_log["event"].astype(str).str.len() > 0]
+            if not events_df.empty:
+                fig.add_trace(go.Scatter(
+                    x=events_df.index.tolist(), y=events_df["score"],
+                    mode="markers", name="events",
+                    marker=dict(size=8, symbol="star", color="orange"),
+                    text=events_df["event"], hovertemplate="%{text}",
+                ))
+            fig.update_layout(
+                xaxis_title="frame", yaxis_title="score",
+                height=140, margin=dict(l=30, r=10, t=5, b=25),
+            )
+            st.plotly_chart(fig, use_container_width=True)
+
+    # ── Right: Orchestrator (top) + Worker actions (bottom) ──
+    with right:
+        st.markdown("**📋 Orchestrator**")
         if trace is not None and not trace.empty:
             _inline_orch_plan(trace, frame.get("step", 0))
         else:
-            st.caption("Waiting for orchestrator...")
-
-    # Score timeline with playhead
-    if game_log is not None and "score" in game_log.columns:
-        fig = go.Figure()
-        fig.add_trace(go.Scatter(
-            x=list(range(len(game_log))), y=game_log["score"],
-            mode="lines", name="score", line=dict(width=2, color="#4CAF50"),
-        ))
-        fig.add_trace(go.Scatter(
-            x=[frame_idx], y=[frame.get("score", 0)],
-            mode="markers", showlegend=False,
-            marker=dict(size=12, color="red", symbol="circle"),
-        ))
-        events = game_log[game_log["event"].astype(str).str.len() > 0]
-        if not events.empty:
-            fig.add_trace(go.Scatter(
-                x=events.index.tolist(), y=events["score"],
-                mode="markers", name="events",
-                marker=dict(size=8, symbol="star", color="orange"),
-                text=events["event"], hovertemplate="%{text}",
-            ))
-        fig.update_layout(
-            xaxis_title="frame", yaxis_title="score",
-            height=180, margin=dict(l=40, r=20, t=10, b=30),
-        )
-        st.plotly_chart(fig, use_container_width=True)
+            st.caption("No plan yet.")
+        st.markdown("---")
+        st.markdown("**🔧 Workers**")
+        if trace is not None and not trace.empty:
+            _inline_worker_actions(trace, frame.get("step", 0))
+        else:
+            st.caption("No actions yet.")
 
 
 def _run_experiment_realtime(trace):
@@ -686,6 +727,37 @@ def _inline_orch_plan(trace: pd.DataFrame, current_step: int):
         st.code(resp[:200], language=None)
 
     st.caption(f"Plan #{best_idx + 1} of {len(orch_calls)}")
+
+
+def _inline_worker_actions(trace: pd.DataFrame, current_step: int):
+    """Show the most recent worker actions near the current game step."""
+    worker_calls = trace[trace["tag"].str.startswith("worker_", na=False)].reset_index(drop=True)
+    if worker_calls.empty:
+        st.caption("No worker actions yet.")
+        return
+
+    # Show latest 2-3 actions per agent
+    for tag in sorted(worker_calls["tag"].unique()):
+        agent_calls = worker_calls[worker_calls["tag"] == tag].tail(3)
+        ae = _AGENT_EMOJI.get(int(tag.split("_")[-1]), "👤")
+        for _, row in agent_calls.iterrows():
+            resp = row.get("response", "")
+            parsed = _try_extract_json(resp)
+            if not parsed:
+                continue
+            thought = (parsed.get("thought") or "")[:60]
+            if "action" in parsed and parsed["action"]:
+                tool = parsed["action"].get("tool", "?")
+                args = parsed["action"].get("args", {})
+                cmd = args.get("cmd", "")
+                if cmd:
+                    st.markdown(f"{ae} `{tool}` → **{cmd}**")
+                else:
+                    st.markdown(f"{ae} `{tool}`")
+            elif "final" in parsed:
+                st.markdown(f"{ae} ✅ final: {parsed['final']}")
+            if thought:
+                st.caption(f"💭 {thought}...")
 
 
 def _sidebar_orch_plan(trace: pd.DataFrame):
