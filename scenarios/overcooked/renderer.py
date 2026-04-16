@@ -125,11 +125,12 @@ def render_global(state: GameState) -> str:
         if p.is_ready:
             status = "READY"
         elif p.is_cooking:
-            status = f"cooking {p.cooking_timer}"
+            status = f"COOKING ({p.cooking_timer} steps left)"
         elif p.ingredients > 0:
-            status = f"[{p.ingredients} items] idle"
+            need = 3 - p.ingredients
+            status = f"{p.ingredients}/3 onions (NEED {need} MORE to start cooking!)"
         else:
-            status = "empty"
+            status = "EMPTY (needs 3 onions)"
         pot_parts.append(f"P{i}({p.pos.x},{p.pos.y}) {status}")
     lines.append("Pots: " + " | ".join(pot_parts))
 
@@ -160,13 +161,14 @@ def render_agent_view(state: GameState, agent_id: int) -> str:
     nearby = []
     for i, p in enumerate(state.pots):
         if p.is_ready:
-            nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) READY")
+            nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) ✅READY — pick up with plate!")
         elif p.is_cooking:
-            nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) cooking {p.cooking_timer}")
+            nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) COOKING ({p.cooking_timer} steps left)")
         elif p.ingredients > 0:
-            nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) [{p.ingredients} items]")
+            need = 3 - p.ingredients
+            nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) {p.ingredients}/3 onions — NEED {need} MORE!")
         else:
-            nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) empty")
+            nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) EMPTY — needs 3 onions")
     for p in state.ingredient_positions:
         nearby.append(f"ingredient@({p.x},{p.y})")
     for p in state.plate_pile_positions:

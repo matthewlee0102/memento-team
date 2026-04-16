@@ -29,7 +29,10 @@ COOK_WORKER = Role(
         "- Do NOT pick up a plate while already holding something.\n"
         "- Do NOT go to pot with plate if pot is still cooking. Wait for READY.\n"
         "- Do NOT add more onions if pot already has 3 (it's cooking/done).\n"
-        "- ALWAYS observe after each do_plan to see what happened.\n\n"
+        "- Do NOT stand next to the pot if you have nothing to do there — you BLOCK your teammate!\n"
+        "  After placing an onion, IMMEDIATELY go get the next onion. Don't linger.\n"
+        "- ALWAYS observe after each do_plan to see what happened.\n"
+        "- If observe shows pot has X/3 onions and X < 3, you MUST keep adding onions!\n\n"
 
         "=== TOOLS ===\n"
         "  observe             see your position, held item, nearby objects\n"
