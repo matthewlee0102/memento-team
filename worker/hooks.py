@@ -97,3 +97,26 @@ def safe_call_post_hook(hook: PostStepHook | None, info: StepInfo) -> None:
         hook(info)
     except Exception as e:  # noqa: BLE001
         print(f"warning: post_step_hook raised {type(e).__name__}: {e}", file=sys.stderr)
+
+
+# ── Retrieval helpers ────────────────────────────────────────────────────
+
+import re as _re
+
+
+def _split_md_sections(text: str) -> list[str]:
+    """Split a markdown text on H2 headers (`## <name>`), returning each section
+    as a single string INCLUDING its header. Empty sections are skipped."""
+    parts = _re.split(r"(?m)^(?=## )", text)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _default_query_fn(messages: list[dict], info: "StepInfo") -> str:
+    """Return the content of the last user message, or falling back to the last
+    message of any role. Used as the default query for retrieval hooks."""
+    for m in reversed(messages):
+        if m.get("role") == "user":
+            return m.get("content", "")
+    if messages:
+        return messages[-1].get("content", "")
+    return ""
