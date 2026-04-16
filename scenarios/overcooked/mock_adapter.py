@@ -23,9 +23,9 @@ _MOCK_HEIGHT = 5
 
 _MOCK_GRID = [
     [CellType.WALL] * _MOCK_WIDTH,
-    [CellType.WALL, CellType.EMPTY, CellType.EMPTY, CellType.POT, CellType.WALL],
+    [CellType.WALL, CellType.EMPTY, CellType.INGREDIENT_PILE, CellType.POT, CellType.WALL],
     [CellType.WALL, CellType.EMPTY, CellType.EMPTY, CellType.GOAL, CellType.WALL],
-    [CellType.WALL, CellType.EMPTY, CellType.EMPTY, CellType.EMPTY, CellType.WALL],
+    [CellType.WALL, CellType.EMPTY, CellType.EMPTY, CellType.PLATE_PILE, CellType.WALL],
     [CellType.WALL] * _MOCK_WIDTH,
 ]
 
@@ -73,11 +73,13 @@ class MockAdapter:
             if action in DIRECTION_DELTAS:
                 dx, dy = DIRECTION_DELTAS[action]
                 nx, ny = a.pos.x + dx, a.pos.y + dy
-                if 0 <= nx < _MOCK_WIDTH and 0 <= ny < _MOCK_HEIGHT:
-                    if _MOCK_GRID[ny][nx] != CellType.WALL:
-                        a.pos = Position(nx, ny)
+                # Update facing direction regardless of whether movement succeeds
                 if action != Action.STAY:
                     a.direction = action
+                # Only move into EMPTY or GOAL cells (pots, piles, walls block movement)
+                if 0 <= nx < _MOCK_WIDTH and 0 <= ny < _MOCK_HEIGHT:
+                    if _MOCK_GRID[ny][nx] in (CellType.EMPTY, CellType.GOAL):
+                        a.pos = Position(nx, ny)
 
             # Interact
             if action == Action.INTERACT:
