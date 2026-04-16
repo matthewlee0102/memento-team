@@ -77,6 +77,11 @@ class OvercookedAdapter:
         self._state = None
         self._cumulative_score: float = 0.0
         self._position_history: dict[int, list[Position]] = {}
+        # Track pot state ourselves — v1 stores ingredients on adjacent counter cells,
+        # not on the pot cell itself, so reading maze_map at pot position is unreliable.
+        self._pot_ingredients: list[int] = [0] * len(self._pot_positions)
+        self._pot_cooking_timer: list[int] = [-1] * len(self._pot_positions)
+        self._pot_cooked: list[bool] = [False] * len(self._pot_positions)
 
         # Parse fixed positions from layout
         w = int(self._layout["width"])
@@ -116,9 +121,15 @@ class OvercookedAdapter:
         _, self._state = self._env.reset(subkey)
         self._cumulative_score = 0.0
         self._position_history = {i: [] for i in range(self.config.n_agents)}
+        self._pot_ingredients = [0] * len(self._pot_positions)
+        self._pot_cooking_timer = [-1] * len(self._pot_positions)
+        self._pot_cooked = [False] * len(self._pot_positions)
         return self.get_state()
 
     def step(self, actions: dict[int, int]) -> tuple[GameState, StepEvents]:
+        # Snapshot inventories BEFORE step to detect changes
+        inv_before = [int(np.array(self._state.agent_inv)[i]) for i in range(self.config.n_agents)]
+
         self._key, subkey = jax.random.split(self._key)
         v1_actions = {
             f"agent_{i}": jnp.int32(_OUR_TO_V1.get(Action(a), 4))
@@ -128,11 +139,47 @@ class OvercookedAdapter:
             subkey, self._state, v1_actions,
         )
 
+        # Infer pot state from inventory changes
+        inv_after = [int(np.array(self._state.agent_inv)[i]) for i in range(self.config.n_agents)]
+        for i in range(self.config.n_agents):
+            action = Action(actions.get(i, Action.STAY))
+            if action == Action.INTERACT:
+                # Agent dropped onion (inv went from onion → empty) → placed in pot
+                if inv_before[i] == _INV_ONION and inv_after[i] == _INV_EMPTY:
+                    # Find which pot the agent was facing
+                    pos = self._get_agent_pos(i)  # position after step (didn't move during interact)
+                    for pi, pp in enumerate(self._pot_positions):
+                        # Check if pot is adjacent (±1 in x or y, not diagonal)
+                        if abs(pos.x - pp.x) + abs(pos.y - pp.y) == 1:
+                            if self._pot_ingredients[pi] < self.config.recipe_size and not self._pot_cooked[pi]:
+                                self._pot_ingredients[pi] += 1
+                                if self._pot_ingredients[pi] >= self.config.recipe_size:
+                                    self._pot_cooking_timer[pi] = self.config.cook_time
+                                break
+
+                # Agent picked up dish (inv went from plate → dish) → pot emptied
+                if inv_before[i] == _INV_PLATE and inv_after[i] == _INV_DISH:
+                    for pi, pp in enumerate(self._pot_positions):
+                        if abs(pos.x - pp.x) + abs(pos.y - pp.y) == 1:
+                            if self._pot_cooked[pi]:
+                                self._pot_ingredients[pi] = 0
+                                self._pot_cooked[pi] = False
+                                self._pot_cooking_timer[pi] = -1
+                                break
+
+        # Tick cooking timers
+        for pi in range(len(self._pot_positions)):
+            if self._pot_cooking_timer[pi] > 0:
+                self._pot_cooking_timer[pi] -= 1
+                if self._pot_cooking_timer[pi] <= 0:
+                    self._pot_cooked[pi] = True
+                    self._pot_cooking_timer[pi] = 0
+
         events = StepEvents()
         total_reward = sum(float(r) for r in rewards.values())
         if total_reward > 0:
             events.delivery = True
-            events.score_delta = total_reward / self.config.n_agents  # shared reward per agent
+            events.score_delta = total_reward / self.config.n_agents
             self._cumulative_score += events.score_delta
 
         # Track positions
@@ -164,10 +211,16 @@ class OvercookedAdapter:
             holding = _inv_to_str(inv_val)
             agents.append(AgentState(agent_id=i, pos=pos, direction=direction, holding=holding))
 
-        # Pot state — approximate from maze_map at pot-adjacent cells
-        # (v1 stores ingredients on counter cells around the pot, not on the pot itself)
-        # For now, report pots as "unknown" — LLM observes via agent view
-        pots = [PotState(pos=p) for p in self._pot_positions]
+        # Pot state tracked by us (inferred from inventory changes in step())
+        pots = [
+            PotState(
+                pos=self._pot_positions[pi],
+                ingredients=self._pot_ingredients[pi],
+                cooking_timer=self._pot_cooking_timer[pi],
+                cooked=self._pot_cooked[pi],
+            )
+            for pi in range(len(self._pot_positions))
+        ]
 
         return GameState(
             width=self._width,
