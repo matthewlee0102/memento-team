@@ -77,13 +77,8 @@ class OvercookedAdapter:
         self._state = None
         self._cumulative_score: float = 0.0
         self._position_history: dict[int, list[Position]] = {}
-        # Track pot state ourselves — v1 stores ingredients on adjacent counter cells,
-        # not on the pot cell itself, so reading maze_map at pot position is unreliable.
-        self._pot_ingredients: list[int] = [0] * len(self._pot_positions)
-        self._pot_cooking_timer: list[int] = [-1] * len(self._pot_positions)
-        self._pot_cooked: list[bool] = [False] * len(self._pot_positions)
 
-        # Parse fixed positions from layout
+        # Parse fixed positions from layout (must be before pot tracking init)
         w = int(self._layout["width"])
         self._width = w
         self._height = int(self._layout["height"])
@@ -115,6 +110,12 @@ class OvercookedAdapter:
                 else:
                     row.append(CellType.EMPTY)
             self._grid.append(row)
+
+        # Track pot state ourselves — v1 stores ingredients on adjacent counter cells,
+        # not on the pot cell itself, so reading maze_map at pot position is unreliable.
+        self._pot_ingredients: list[int] = [0] * len(self._pot_positions)
+        self._pot_cooking_timer: list[int] = [-1] * len(self._pot_positions)
+        self._pot_cooked: list[bool] = [False] * len(self._pot_positions)
 
     def reset(self) -> GameState:
         self._key, subkey = jax.random.split(self._key)
