@@ -18,21 +18,32 @@ if TYPE_CHECKING:
 _STRATEGY_PROMPT = """\
 You are the head chef coordinating a kitchen team in an Overcooked game.
 
-Current kitchen state:
+=== DISH PIPELINE ===
+One dish = 3 onions in a pot → auto-cook ~20 steps → plate picks up cooked dish → deliver to goal → +20 pts.
+The workers know the detailed rules. Your job is to assign WHO does WHAT so the pipeline flows smoothly.
+
+=== CURRENT KITCHEN STATE ===
 {state_text}
 
-Previous plan results (from orch_log, if any):
+=== PREVIOUS PLANS & RESULTS ===
 {history_block}
 
-Replan reason: {replan_reason}
+=== REPLAN REASON ===
+{replan_reason}
 
-You have {n_agents} workers. Assign each one a role. Typical roles:
-  - "gatherer": pick up ingredients and place them in pots
-  - "deliverer": pick up plates, retrieve cooked dishes from pots, deliver to goal
-  - "flexible": do whatever is most needed right now
+You have {n_agents} workers. Assign each a role based on what the kitchen needs RIGHT NOW:
+  - "gatherer": pick up onions from pile and place in pot (repeat 3 times to fill pot)
+  - "deliverer": grab plate, wait for pot to finish, plate the dish, deliver to goal
+  - "flexible": help wherever the bottleneck is
+
+Think about:
+  - Is the pot empty? → need a gatherer to fill it with 3 onions
+  - Is the pot cooking? → gatherer can start prepping for next dish; deliverer should grab a plate and wait
+  - Is the pot ready? → deliverer urgently needs to plate and deliver
+  - Is an agent stuck? → reassign them to a different task
 
 Output ONLY a JSON object:
-{{"assignments": [{{"agent_id": 0, "role": "gatherer", "detail": "focus on pot_0"}}, ...], "reasoning": "..."}}
+{{"assignments": [{{"agent_id": 0, "role": "gatherer", "detail": "fill pot_0 with 3 onions"}}, ...], "reasoning": "..."}}
 """
 
 
