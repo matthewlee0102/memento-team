@@ -795,6 +795,10 @@ def _detect_scenario(workspace: Path) -> str:
     """Auto-detect whether workspace is GS or Overcooked."""
     if (workspace / "game_log.jsonl").exists():
         return "overcooked"
+    # Check path name hint
+    ws_name = workspace.name.lower()
+    if "overcooked" in ws_name or "oc" in ws_name:
+        return "overcooked"
     orch_log = workspace / ".orchestrator-log.md"
     if orch_log.exists():
         text = orch_log.read_text(encoding="utf-8")[:500]
