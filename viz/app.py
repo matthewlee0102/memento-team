@@ -390,7 +390,25 @@ def section_overcooked_replay(game_log: pd.DataFrame):
         st.info("No game_log.jsonl found. Run `uv run python scripts/oc_smoke.py` to generate it.")
         return
 
-    default_frame = len(game_log) - 1 if st.session_state.get("_live_mode") else 0
+    # Playback controls
+    ctrl_cols = st.columns([1, 1, 1, 4])
+    with ctrl_cols[0]:
+        playing = st.toggle("▶ Play", value=False, key="oc_playing")
+    with ctrl_cols[1]:
+        speed = st.selectbox("Speed", [0.5, 1.0, 2.0, 4.0], index=1, key="oc_speed")
+    with ctrl_cols[2]:
+        if st.button("⏮ Reset"):
+            st.session_state["oc_frame"] = 0
+            st.rerun()
+
+    if st.session_state.get("_live_mode"):
+        default_frame = len(game_log) - 1
+    elif playing:
+        prev = st.session_state.get("oc_frame", 0)
+        default_frame = min(prev + 1, len(game_log) - 1)
+    else:
+        default_frame = st.session_state.get("oc_frame", 0)
+
     frame_idx = st.slider("Frame", 0, len(game_log) - 1, default_frame, key="oc_frame")
     frame = game_log.iloc[frame_idx].to_dict()
 
@@ -426,6 +444,12 @@ def section_overcooked_replay(game_log: pd.DataFrame):
             legend=dict(orientation="h", yanchor="bottom", y=1.02),
         )
         st.plotly_chart(fig, use_container_width=True)
+
+    # Auto-play: advance frame after delay
+    if playing and frame_idx < len(game_log) - 1:
+        import time as _time
+        _time.sleep(1.0 / speed)
+        st.rerun()
 
 
 def section_oc_orchestrator(trace: pd.DataFrame):
