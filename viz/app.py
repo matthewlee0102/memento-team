@@ -398,30 +398,38 @@ def section_overcooked_replay(game_log: pd.DataFrame):
         speed = st.selectbox("Speed", [0.5, 1.0, 2.0, 4.0], index=1, key="oc_speed")
     with ctrl_cols[2]:
         if st.button("⏮ Reset"):
-            st.session_state["oc_frame"] = 0
+            st.session_state["_oc_pos"] = 0
             st.rerun()
 
-    if st.session_state.get("_live_mode"):
-        default_frame = len(game_log) - 1
-    elif playing:
-        prev = st.session_state.get("oc_frame", 0)
-        default_frame = min(prev + 1, len(game_log) - 1)
-    else:
-        default_frame = st.session_state.get("oc_frame", 0)
+    # Auto-play: advance position in session state BEFORE rendering the slider
+    max_frame = len(game_log) - 1
+    if "_oc_pos" not in st.session_state:
+        st.session_state["_oc_pos"] = 0
 
-    frame_idx = st.slider("Frame", 0, len(game_log) - 1, default_frame, key="oc_frame")
+    if playing and st.session_state["_oc_pos"] < max_frame:
+        st.session_state["_oc_pos"] = st.session_state["_oc_pos"] + 1
+    elif st.session_state.get("_live_mode"):
+        st.session_state["_oc_pos"] = max_frame
+
+    frame_idx = st.slider(
+        "Frame", 0, max_frame,
+        value=st.session_state["_oc_pos"],
+        key="oc_frame_slider",
+    )
+    st.session_state["_oc_pos"] = frame_idx  # sync manual slider drag back
     frame = game_log.iloc[frame_idx].to_dict()
 
-    c1, c2 = st.columns([2, 1])
-    with c1:
-        # Render the visual kitchen grid
+    # ── Kitchen grid (left) + Orchestrator plan (right) in one block ──
+    grid_col, plan_col = st.columns([3, 2])
+    with grid_col:
         grid_html = _render_oc_grid_html(frame)
         if grid_html:
             st.markdown(grid_html, unsafe_allow_html=True)
         else:
-            st.caption("(no grid data in this frame — re-run smoke to regenerate)")
-    with c2:
+            st.caption("(no grid data — re-run smoke)")
         st.markdown(_render_oc_status(frame))
+    with plan_col:
+        _inline_orch_plan(trace, frame.get("step", 0))
 
     # Score + events timeline
     if "score" in game_log.columns and "step" in game_log.columns:
@@ -445,10 +453,10 @@ def section_overcooked_replay(game_log: pd.DataFrame):
         )
         st.plotly_chart(fig, use_container_width=True)
 
-    # Auto-play: advance frame after delay
+    # Auto-play: schedule next frame
     if playing and frame_idx < len(game_log) - 1:
         import time as _time
-        _time.sleep(1.0 / speed)
+        _time.sleep(max(0.1, 1.0 / speed))
         st.rerun()
 
 
@@ -525,6 +533,46 @@ def section_oc_worker_actions(trace: pd.DataFrame):
 
 
 # ── Main ─────────────────────────────────────────────────────────────────
+
+
+def _inline_orch_plan(trace: pd.DataFrame, current_step: int):
+    """Show the orchestrator plan that's active at the current game step."""
+    st.markdown("**Orchestrator Plan**")
+    if trace.empty:
+        st.caption("No plan data yet.")
+        return
+    orch_calls = trace[trace["tag"] == "orchestrator"].reset_index(drop=True)
+    if orch_calls.empty:
+        st.caption("No orchestrator calls.")
+        return
+
+    # Find the latest plan that was issued before current_step
+    # We infer plan step from the input state text (look for "step N/M")
+    import re as _re
+    best_idx = 0
+    for i, row in orch_calls.iterrows():
+        msgs = row.get("messages", [])
+        for m in msgs:
+            if m.get("role") == "user":
+                match = _re.search(r"step (\d+)/", m.get("content", ""))
+                if match and int(match.group(1)) <= current_step:
+                    best_idx = i
+
+    row = orch_calls.iloc[best_idx]
+    resp = row.get("response", "")
+    parsed = _try_extract_json(resp)
+
+    if parsed and "assignments" in parsed:
+        for a in parsed["assignments"]:
+            emoji = _AGENT_EMOJI.get(a.get("agent_id", 0), "👤")
+            st.markdown(f"{emoji} **{a.get('role', '?')}**")
+            st.caption(a.get("detail", ""))
+        if parsed.get("reasoning"):
+            st.info(f"💭 {parsed['reasoning']}")
+    else:
+        st.code(resp[:200], language=None)
+
+    st.caption(f"Plan #{best_idx + 1} of {len(orch_calls)}")
 
 
 def _sidebar_orch_plan(trace: pd.DataFrame):

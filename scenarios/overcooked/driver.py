@@ -130,7 +130,7 @@ def run_episode_with_llms(
                 if state.done:
                     break
                 worker_llm = make_worker_llm()
-                oc_tools = make_overcooked_tools(adapter, agent_id, planner)
+                oc_tools = make_overcooked_tools(adapter, agent_id, planner, game_log_path=game_log_path)
 
                 worker = Worker(
                     agent=ReactAgent(
@@ -166,10 +166,6 @@ def run_episode_with_llms(
                     if len(set((p.x, p.y) for p in recent)) == 1:
                         replan_reason = f"agent {aid} stuck"
                         break
-
-            # Log state after this macro round
-            log_game_state(game_log_path, state,
-                           event=replan_reason if replan_reason else "")
 
             macro_rounds += 1
 

@@ -1,11 +1,17 @@
 """Overcooked-specific worker tools: observe, do_plan, get_status."""
 from __future__ import annotations
 
+from pathlib import Path
+from typing import Callable
+
 from worker.tool import Tool
-from scenarios.overcooked.renderer import render_agent_view, render_global
+from scenarios.overcooked.renderer import render_agent_view, render_global, log_game_state
 
 
-def make_overcooked_tools(adapter, agent_id: int, planner) -> list[Tool]:
+def make_overcooked_tools(
+    adapter, agent_id: int, planner,
+    game_log_path: Path | None = None,
+) -> list[Tool]:
     """Create tools for one worker in the Overcooked scenario.
 
     - observe(): returns the agent's local view as text
@@ -30,6 +36,14 @@ def make_overcooked_tools(adapter, agent_id: int, planner) -> list[Tool]:
             actions = {i: Action.STAY for i in range(n_agents)}
             actions[agent_id] = action_int
             _, last_events = adapter.step(actions)
+            # Log every game step for per-step replay
+            if game_log_path is not None:
+                _st = adapter.get_state()
+                ev = ""
+                if last_events and last_events.delivery:
+                    ev = "delivery!"
+                log_game_state(game_log_path, _st, event=ev,
+                               worker_actions={str(agent_id): cmd})
             if adapter.get_state().done:
                 break
         state = adapter.get_state()
