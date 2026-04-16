@@ -15,7 +15,7 @@ from worker.worker import Worker
 
 from scenarios.overcooked.common import Action, StepEvents
 from scenarios.overcooked.config import OvercookedConfig
-from scenarios.overcooked.renderer import render_global, render_agent_view
+from scenarios.overcooked.renderer import render_global, render_agent_view, log_game_state
 from scenarios.overcooked.role import COOK_WORKER
 from scenarios.overcooked.strategy import OvercookedStrategy
 from scenarios.overcooked.tools import make_overcooked_tools
@@ -50,6 +50,10 @@ def run_episode_with_llms(
         for i in range(config.n_agents)
     ]
 
+    game_log_path = workspace / "game_log.jsonl"
+    if game_log_path.exists():
+        game_log_path.unlink()
+
     strategy = OvercookedStrategy(
         llm=orch_llm, n_agents=config.n_agents, log_memory=orch_log,
     )
@@ -75,6 +79,9 @@ def run_episode_with_llms(
             f"OC step={state.step} replan={replan_reason}",
             f"state: {state_text}\nassignments: {json.dumps([s.description[:100] for s in subtasks])}",
         )
+
+        # Log initial state for this planning window
+        log_game_state(game_log_path, state, event=f"replan: {replan_reason}")
 
         # Workers execute macro actions in a loop until next replan event
         replan_reason = ""
@@ -125,6 +132,10 @@ def run_episode_with_llms(
                     if len(set((p.x, p.y) for p in recent)) == 1:
                         replan_reason = f"agent {aid} stuck"
                         break
+
+            # Log state after this macro round
+            log_game_state(game_log_path, state,
+                           event=replan_reason if replan_reason else "")
 
             macro_rounds += 1
 

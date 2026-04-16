@@ -267,11 +267,176 @@ def section_agent_scratches(workspace: Path):
                 st.caption("(empty)")
 
 
+# ── Overcooked-specific sections ─────────────────────────────────────────
+
+
+@st.cache_data(show_spinner=False)
+def load_game_log(path: Path) -> pd.DataFrame:
+    if not path.exists():
+        return pd.DataFrame()
+    records = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            records.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return pd.DataFrame(records)
+
+
+_CELL_EMOJI = {
+    0: "  ",    # EMPTY
+    1: "██",    # WALL
+    2: "🎯",   # GOAL
+    3: "🍲",   # POT
+    4: "🍽️",   # PLATE_PILE
+    5: "🧅",   # INGREDIENT_PILE
+}
+
+
+def _render_oc_frame(frame: dict) -> str:
+    """Render one game_log frame as an ASCII/emoji kitchen grid."""
+    agents = {(a["x"], a["y"]): a for a in frame.get("agents", [])}
+    lines = []
+    # We don't have grid data in game_log; show agent positions + pots textually
+    agent_lines = []
+    for a in frame.get("agents", []):
+        hold = a.get("holding") or "empty"
+        d = a.get("dir", "?")
+        emoji = "🧑" if a["id"] == 0 else "👩"
+        agent_lines.append(f"  {emoji} Agent {a['id']}: ({a['x']},{a['y']}){d} holding={hold}")
+
+    pot_lines = []
+    for i, p in enumerate(frame.get("pots", [])):
+        if p.get("cooked"):
+            pot_lines.append(f"  🍲 Pot {i}: READY")
+        elif p.get("cooking_timer", -1) > 0:
+            pot_lines.append(f"  🍲 Pot {i}: cooking ({p['cooking_timer']} left)")
+        elif p.get("ingredients", 0) > 0:
+            pot_lines.append(f"  🍲 Pot {i}: {p['ingredients']}/3 ingredients")
+        else:
+            pot_lines.append(f"  🍲 Pot {i}: empty")
+
+    event = frame.get("event", "")
+    event_line = f"  Event: {event}" if event else ""
+    return "\n".join([
+        f"Step {frame.get('step', '?')}  Score {frame.get('score', 0)}",
+    ] + agent_lines + pot_lines + ([event_line] if event_line else []))
+
+
+def section_overcooked_replay(game_log: pd.DataFrame):
+    st.subheader("Kitchen Replay")
+    if game_log.empty:
+        st.info("No game_log.jsonl found. Run the Overcooked smoke to generate it.")
+        return
+
+    frame_idx = st.slider("Frame", 0, len(game_log) - 1, 0)
+    frame = game_log.iloc[frame_idx].to_dict()
+    st.code(_render_oc_frame(frame), language=None)
+
+    # Score over time
+    if "score" in game_log.columns and "step" in game_log.columns:
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=game_log["step"], y=game_log["score"],
+                                 mode="lines+markers", name="score"))
+        fig.update_layout(xaxis_title="game step", yaxis_title="score",
+                          height=250, margin=dict(l=40, r=40, t=20, b=40))
+        st.plotly_chart(fig, use_container_width=True)
+
+
+def section_oc_orchestrator(trace: pd.DataFrame):
+    st.subheader("Orchestrator Decisions")
+    if trace.empty:
+        return
+    orch_calls = trace[trace["tag"] == "orchestrator"].reset_index(drop=True)
+    if orch_calls.empty:
+        st.info("No orchestrator calls in trace.")
+        return
+    for i, row in orch_calls.iterrows():
+        resp = row.get("response", "")
+        parsed = _try_extract_json(resp)
+        with st.expander(f"Plan #{i} ({row.get('latency_ms', '?')}ms)"):
+            if parsed and "assignments" in parsed:
+                for a in parsed["assignments"]:
+                    st.markdown(f"- **Agent {a.get('agent_id', '?')}**: {a.get('role', '?')} — {a.get('detail', '')}")
+                if parsed.get("reasoning"):
+                    st.caption(f"Reasoning: {parsed['reasoning']}")
+            else:
+                st.code(resp[:500], language=None)
+
+            # Show input (state text sent to orchestrator)
+            msgs = row.get("messages", [])
+            if msgs:
+                last_user = [m for m in msgs if m.get("role") == "user"]
+                if last_user:
+                    with st.container():
+                        st.caption("Input state:")
+                        st.code(last_user[-1].get("content", "")[:800], language=None)
+
+
+def section_oc_worker_actions(trace: pd.DataFrame):
+    st.subheader("Worker Actions")
+    if trace.empty:
+        return
+    worker_calls = trace[trace["tag"].str.startswith("worker_", na=False)].reset_index(drop=True)
+    if worker_calls.empty:
+        st.info("No worker calls.")
+        return
+
+    tags = sorted(worker_calls["tag"].unique())
+    selected = st.multiselect("Filter workers", tags, default=tags)
+    filtered = worker_calls[worker_calls["tag"].isin(selected)]
+
+    max_show = st.slider("Show last N worker calls", 5, min(len(filtered), 100), min(20, len(filtered)))
+    for _, row in filtered.tail(max_show).iterrows():
+        resp = row.get("response", "")
+        parsed = _try_extract_json(resp)
+        action_desc = ""
+        if parsed:
+            if "action" in parsed:
+                tool = parsed["action"].get("tool", "?")
+                args = parsed["action"].get("args", {})
+                action_desc = f"→ {tool}({json.dumps(args)})"
+            elif "final" in parsed:
+                action_desc = f"→ FINAL: {parsed['final']}"
+            thought = parsed.get("thought", "")[:100]
+        else:
+            thought = resp[:100]
+
+        header = f"[{row['tag']}] {row.get('latency_ms', '?')}ms  {action_desc}"
+        with st.expander(header):
+            if thought:
+                st.caption(f"Thought: {thought}")
+            st.markdown("**Response:**")
+            st.code(resp[:500], language=None)
+            # Input
+            msgs = row.get("messages", [])
+            if msgs and len(msgs) >= 2:
+                st.markdown("**Task brief:**")
+                st.code(msgs[1].get("content", "")[:500], language=None)
+
+
 # ── Main ─────────────────────────────────────────────────────────────────
 
 
+def _detect_scenario(workspace: Path) -> str:
+    """Auto-detect whether workspace is GS or Overcooked."""
+    if (workspace / "game_log.jsonl").exists():
+        return "overcooked"
+    orch_log = workspace / ".orchestrator-log.md"
+    if orch_log.exists():
+        text = orch_log.read_text(encoding="utf-8")[:500]
+        if "GS t=" in text:
+            return "gs"
+        if "OC step=" in text:
+            return "overcooked"
+    return "gs"
+
+
 def main() -> None:
-    st.set_page_config(page_title="GS Episode Viz", layout="wide")
+    st.set_page_config(page_title="Bilevel Viz", layout="wide")
     workspace_default = _parse_cli_args()
 
     st.sidebar.header("Workspace")
@@ -281,23 +446,35 @@ def main() -> None:
         st.cache_data.clear()
         st.rerun()
 
-    orch = load_orch_log(workspace / ".orchestrator-log.md")
+    scenario = _detect_scenario(workspace)
     trace = load_trace(workspace / "llm_trace.jsonl")
 
-    st.title("Gaussian Squeeze — Episode Visualization")
-    st.caption(f"Reading from `{workspace}`")
+    if scenario == "overcooked":
+        st.title("Overcooked — Episode Visualization")
+        st.caption(f"Reading from `{workspace}`")
 
-    section_overview(orch)
-    c1, c2 = st.columns(2)
-    with c1:
-        section_reward_curve(orch)
-    with c2:
-        section_per_agent_actions(orch)
+        game_log = load_game_log(workspace / "game_log.jsonl")
+        section_overcooked_replay(game_log)
+        section_oc_orchestrator(trace)
+        section_oc_worker_actions(trace)
+        section_agent_scratches(workspace)
+        section_llm_trace(trace)
+    else:
+        st.title("Gaussian Squeeze — Episode Visualization")
+        st.caption(f"Reading from `{workspace}`")
 
-    section_timestep_table(orch)
-    section_orchestrator_decisions(trace)
-    section_agent_scratches(workspace)
-    section_llm_trace(trace)
+        orch = load_orch_log(workspace / ".orchestrator-log.md")
+        section_overview(orch)
+        c1, c2 = st.columns(2)
+        with c1:
+            section_reward_curve(orch)
+        with c2:
+            section_per_agent_actions(orch)
+
+        section_timestep_table(orch)
+        section_orchestrator_decisions(trace)
+        section_agent_scratches(workspace)
+        section_llm_trace(trace)
 
 
 if __name__ == "__main__":
