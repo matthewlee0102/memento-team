@@ -359,28 +359,48 @@ def _render_oc_grid_html(frame: dict) -> str:
 
 
 def _render_oc_status(frame: dict) -> str:
-    """Text status below the grid."""
-    lines = [f"**Step {frame.get('step', '?')} / Score {frame.get('score', 0)}**"]
+    """Text status below the grid. Each item on its own line (markdown)."""
+    step = frame.get("step", "?")
+    max_steps = frame.get("max_steps", "?")
+    score = frame.get("score", 0)
 
+    lines = [
+        f"### 🏆 Score: {score}  ⏱ Step {step}",
+        "",
+    ]
+
+    # Legend
+    lines.append("**Legend:** 🧅 ingredient pile · 🍲 pot · 🍽 plate pile · 🎯 serving goal")
+    lines.append("")
+
+    # Agents
+    lines.append("**Agents:**")
     for a in frame.get("agents", []):
         hold = a.get("holding") or "empty"
         d = a.get("dir", "?")
         ae = _AGENT_EMOJI.get(a["id"], "👤")
-        lines.append(f"  {ae} Agent {a['id']}: ({a['x']},{a['y']}){d} holding=**{hold}**")
+        hold_icon = _HOLD_EMOJI.get(hold, "")
+        lines.append(f"- {ae} **Agent {a['id']}** ({a['x']},{a['y']}){d}  holding: **{hold}** {hold_icon}")
 
+    lines.append("")
+
+    # Pots
+    lines.append("**Pots:**")
     for i, p in enumerate(frame.get("pots", [])):
         if p.get("cooked"):
-            lines.append(f"  🍲 Pot {i}: **READY** (pick up with plate!)")
+            lines.append(f"- 🍲 Pot {i}: **✅ READY** — pick up with plate!")
         elif p.get("cooking_timer", -1) > 0:
-            lines.append(f"  🍲 Pot {i}: cooking (**{p['cooking_timer']}** steps left)")
+            lines.append(f"- 🍲 Pot {i}: cooking (**{p['cooking_timer']}** steps left)")
         elif p.get("ingredients", 0) > 0:
-            lines.append(f"  🍲 Pot {i}: **{p['ingredients']}/3** ingredients")
+            lines.append(f"- 🍲 Pot {i}: **{p['ingredients']}/3** ingredients")
         else:
-            lines.append(f"  🍲 Pot {i}: empty")
+            lines.append(f"- 🍲 Pot {i}: empty")
 
     event = frame.get("event", "")
     if event:
-        lines.append(f"  ⚡ Event: **{event}**")
+        lines.append("")
+        lines.append(f"⚡ **Event: {event}**")
+
     return "\n".join(lines)
 
 
