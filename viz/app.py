@@ -384,7 +384,7 @@ def _render_oc_status(frame: dict) -> str:
     return "\n".join(lines)
 
 
-def section_overcooked_replay(game_log: pd.DataFrame):
+def section_overcooked_replay(game_log: pd.DataFrame, trace: pd.DataFrame = None):
     st.subheader("🍳 Kitchen Replay")
     if game_log.empty:
         st.info("No game_log.jsonl found. Run `uv run python scripts/oc_smoke.py` to generate it.")
@@ -429,7 +429,10 @@ def section_overcooked_replay(game_log: pd.DataFrame):
             st.caption("(no grid data — re-run smoke)")
         st.markdown(_render_oc_status(frame))
     with plan_col:
-        _inline_orch_plan(trace, frame.get("step", 0))
+        if trace is not None and not trace.empty:
+            _inline_orch_plan(trace, frame.get("step", 0))
+        else:
+            st.caption("No orchestrator trace yet.")
 
     # Score + events timeline
     if "score" in game_log.columns and "step" in game_log.columns:
@@ -646,7 +649,7 @@ def main() -> None:
         # Sidebar: orchestrator plan summary
         _sidebar_orch_plan(trace)
 
-        section_overcooked_replay(game_log)
+        section_overcooked_replay(game_log, trace)
         section_oc_orchestrator(trace)
         section_oc_worker_actions(trace)
         section_agent_scratches(workspace)
