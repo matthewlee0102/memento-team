@@ -124,11 +124,15 @@ def run_episode_with_llms(
         replan_reason = ""
         macro_rounds = 0
         max_macro_rounds = 50
+        last_macro_cmd: dict[int, str] = {}  # track each agent's last macro for stuck detection
 
         while not state.done and not replan_reason and macro_rounds < max_macro_rounds:
             for agent_id in range(config.n_agents):
                 if state.done:
                     break
+
+                pos_before = state.agents[agent_id].pos if agent_id < len(state.agents) else None
+
                 worker_llm = make_worker_llm()
                 oc_tools = make_overcooked_tools(adapter, agent_id, planner, game_log_path=game_log_path)
 
@@ -145,26 +149,35 @@ def run_episode_with_llms(
                 )
 
                 sub = subtasks[agent_id] if agent_id < len(subtasks) else subtasks[-1]
-                worker.run(sub.description)
+                result = worker.run(sub.description)
 
-                # Check state after this worker's action
+                # Extract the last do_plan cmd from worker's steps
+                for step in reversed(result.steps):
+                    action = step.get("action") or {}
+                    if action.get("tool") == "do_plan":
+                        last_macro_cmd[agent_id] = (action.get("args") or {}).get("cmd", "")
+                        break
+
                 state = adapter.get_state()
 
             # After all workers acted, check events
-            # We re-check state for delivery and stuck.
             state = adapter.get_state()
             if state.score > n_deliveries * config.delivery_reward:
                 new_deliveries = int(state.score / config.delivery_reward) - n_deliveries
                 n_deliveries += new_deliveries
                 replan_reason = f"delivery completed (total: {n_deliveries})"
 
-            # Stuck detection: check if any agent hasn't moved
+            # Smart stuck detection:
+            # Position unchanged for N steps AND last macro was NOT a deliberate wait
             for aid in range(config.n_agents):
                 hist = adapter._position_history.get(aid, []) if hasattr(adapter, '_position_history') else []
                 if len(hist) >= config.stuck_threshold:
                     recent = hist[-config.stuck_threshold:]
                     if len(set((p.x, p.y) for p in recent)) == 1:
-                        replan_reason = f"agent {aid} stuck"
+                        last_cmd = last_macro_cmd.get(aid, "")
+                        if last_cmd.startswith("wait"):
+                            continue  # deliberate wait, not stuck
+                        replan_reason = f"agent {aid} stuck (last cmd: {last_cmd})"
                         break
 
             macro_rounds += 1
