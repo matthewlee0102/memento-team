@@ -8,24 +8,6 @@ from worker.tool import Tool
 from scenarios.overcooked.renderer import render_agent_view, render_global, log_game_state
 
 
-def _find_retreat_action(adapter, agent_id: int):
-    """After placing in pot, find a direction to step away so we don't block the pot cell."""
-    from scenarios.overcooked.common import Action, DIRECTION_DELTAS, CellType
-    state = adapter.get_state()
-    a = state.agents[agent_id]
-    # Try each direction; pick the first one that leads to an EMPTY cell
-    for action in [Action.DOWN, Action.RIGHT, Action.LEFT, Action.UP]:
-        dx, dy = DIRECTION_DELTAS[action]
-        nx, ny = a.pos.x + dx, a.pos.y + dy
-        if 0 <= ny < state.height and 0 <= nx < state.width:
-            if state.grid[ny][nx] in (CellType.EMPTY, CellType.GOAL):
-                # Don't retreat into another agent
-                occupied = {(o.pos.x, o.pos.y) for o in state.agents if o.agent_id != agent_id}
-                if (nx, ny) not in occupied:
-                    return int(action)
-    return None
-
-
 def make_overcooked_tools(
     adapter, agent_id: int, planner,
     game_log_path: Path | None = None,
@@ -45,17 +27,9 @@ def make_overcooked_tools(
     def _do_plan(cmd: str) -> str:
         """Execute a macro command. The planner converts it to a sequence of low-level
         actions. The adapter steps once per action, with the other agents doing STAY.
-        After place_in commands, auto-steps away from the pot so the agent doesn't block.
         Returns the observation after all actions are executed."""
-        from scenarios.overcooked.common import Action, DIRECTION_DELTAS, CellType
+        from scenarios.overcooked.common import Action
         action_seq = planner.plan(agent_id, cmd)
-
-        # After placing something, auto-retreat: step backward to free the pot-adjacent cell
-        if cmd.strip().startswith("place_in"):
-            retreat = _find_retreat_action(adapter, agent_id)
-            if retreat is not None:
-                action_seq.append(retreat)
-
         n_agents = adapter.config.n_agents
         last_events = None
         for action_int in action_seq:
