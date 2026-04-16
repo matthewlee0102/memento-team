@@ -438,41 +438,56 @@ def section_overcooked_replay(game_log: pd.DataFrame, trace: pd.DataFrame = None
         st.info("No data yet. Click **Run Experiment** or select a history trajectory.")
         return
 
-    # ── Playback controls ──
+    # ── Playback controls + slider (always visible) ──
     max_frame = len(game_log) - 1
-    ctrl_cols = st.columns([1, 1, 1, 3])
+
+    if "_oc_playing" not in st.session_state:
+        st.session_state["_oc_playing"] = False
+
+    ctrl_cols = st.columns([1, 1, 1, 1, 3])
     with ctrl_cols[0]:
-        play_clicked = st.button("▶ Play")
+        if st.button("▶" if not st.session_state["_oc_playing"] else "⏸"):
+            st.session_state["_oc_playing"] = not st.session_state["_oc_playing"]
+            st.rerun()
     with ctrl_cols[1]:
         speed = st.selectbox("Speed", [0.5, 1.0, 2.0, 4.0], index=1, key="oc_speed")
     with ctrl_cols[2]:
+        if st.button("⏮"):
+            st.session_state["_oc_playing"] = False
+            st.session_state["_oc_pos"] = 0
+            st.rerun()
+    with ctrl_cols[3]:
         st.caption(f"{max_frame + 1} frames")
 
-    # ── Animated playback (smooth, no st.rerun jank) ──
-    if play_clicked:
-        import time as _time
-        frame_ph = st.empty()
-        progress_ph = st.empty()
-        for i in range(max_frame + 1):
-            frame = game_log.iloc[i].to_dict()
-            with frame_ph.container():
-                _render_frame_block(frame, trace, game_log, i)
-            with progress_ph.container():
-                st.progress(i / max(max_frame, 1))
-            _time.sleep(max(0.05, 1.0 / speed))
-        frame_ph.empty()
-        progress_ph.empty()
-        st.success(f"Playback complete — {max_frame + 1} frames.")
-        # Fall through to slider so user can scrub after playback
+    # Slider always present — user can drag anytime
+    if "_oc_pos" not in st.session_state:
+        st.session_state["_oc_pos"] = 0
 
-    # ── Manual slider mode ──
     if max_frame == 0:
         frame_idx = 0
         st.caption("Only 1 frame available.")
     else:
-        frame_idx = st.slider("Frame", 0, max_frame, max_frame if play_clicked else 0, key="oc_frame_manual")
+        frame_idx = st.slider(
+            "Frame", 0, max_frame,
+            value=st.session_state["_oc_pos"],
+            key="oc_slider",
+        )
+        # If user dragged slider, update pos and stop playing
+        if frame_idx != st.session_state["_oc_pos"]:
+            st.session_state["_oc_pos"] = frame_idx
+            st.session_state["_oc_playing"] = False
+
     frame = game_log.iloc[frame_idx].to_dict()
     _render_frame_block(frame, trace, game_log, frame_idx)
+
+    # Auto-advance when playing
+    if st.session_state["_oc_playing"] and frame_idx < max_frame:
+        import time as _time
+        _time.sleep(max(0.1, 1.0 / speed))
+        st.session_state["_oc_pos"] = frame_idx + 1
+        st.rerun()
+    elif st.session_state["_oc_playing"] and frame_idx >= max_frame:
+        st.session_state["_oc_playing"] = False
 
 
 def _render_frame_block(frame: dict, trace, game_log, frame_idx: int):
