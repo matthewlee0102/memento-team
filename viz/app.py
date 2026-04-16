@@ -461,7 +461,11 @@ def section_overcooked_replay(game_log: pd.DataFrame, trace: pd.DataFrame = None
         return
 
     # ── Manual slider mode ──
-    frame_idx = st.slider("Frame", 0, max_frame, 0, key="oc_frame_manual")
+    if max_frame == 0:
+        frame_idx = 0
+        st.caption("Only 1 frame available.")
+    else:
+        frame_idx = st.slider("Frame", 0, max_frame, 0, key="oc_frame_manual")
     frame = game_log.iloc[frame_idx].to_dict()
     _render_frame_block(frame, trace, game_log, frame_idx)
 
