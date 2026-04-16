@@ -452,20 +452,25 @@ def section_overcooked_replay(game_log: pd.DataFrame, trace: pd.DataFrame = None
     if play_clicked:
         import time as _time
         frame_ph = st.empty()
+        progress_ph = st.empty()
         for i in range(max_frame + 1):
             frame = game_log.iloc[i].to_dict()
             with frame_ph.container():
                 _render_frame_block(frame, trace, game_log, i)
+            with progress_ph.container():
+                st.progress(i / max(max_frame, 1))
             _time.sleep(max(0.05, 1.0 / speed))
+        frame_ph.empty()
+        progress_ph.empty()
         st.success(f"Playback complete — {max_frame + 1} frames.")
-        return
+        # Fall through to slider so user can scrub after playback
 
     # ── Manual slider mode ──
     if max_frame == 0:
         frame_idx = 0
         st.caption("Only 1 frame available.")
     else:
-        frame_idx = st.slider("Frame", 0, max_frame, 0, key="oc_frame_manual")
+        frame_idx = st.slider("Frame", 0, max_frame, max_frame if play_clicked else 0, key="oc_frame_manual")
     frame = game_log.iloc[frame_idx].to_dict()
     _render_frame_block(frame, trace, game_log, frame_idx)
 
