@@ -162,3 +162,19 @@ To add a new retrieval algorithm: implement `Retriever.retrieve(query, corpus, k
 
 Spec: `docs/superpowers/specs/2026-04-15-memory-retrieval-platform-design.md`
 Plan: `docs/superpowers/plans/2026-04-16-memory-retrieval-platform.md`
+
+### Milestone 5: Overcooked V2 integration
+
+`scenarios/overcooked/` integrates JaxMARL's Overcooked V2 — the first environment with genuine multi-agent coordination (shared pots, spatial bottlenecks, task pipelines):
+
+- **Macro actions**: workers output high-level commands (`pickup ingredient_0`, `place_in pot_0`, `deliver`); a `MacroPlanner` (BFS pathfinding) converts to low-level navigation sequences.
+- **Event-driven replan**: orchestrator re-assigns roles on delivery completed or agent stuck.
+- **Simultaneous planning**: workers plan from the same state snapshot; collision handled by game physics.
+- **MockAdapter** (5×5 grid, no JAX dep) for unit tests; **OvercookedAdapter** (wraps jaxmarl) for real runs.
+- **State → text renderer**: ~120 tokens global view for orchestrator, ~80 tokens per-agent view for workers.
+
+Manual smoke: `uv run python scripts/oc_smoke.py` (100 steps, 2 agents; requires LLM API).
+Real JAX env: `uv sync --group overcooked` first.
+
+Spec: `docs/superpowers/specs/2026-04-16-overcooked-integration-design.md`
+Plan: `docs/superpowers/plans/2026-04-16-overcooked-integration.md`
