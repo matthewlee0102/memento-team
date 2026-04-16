@@ -140,3 +140,25 @@ Two backward-compatible extensions land on top of milestones 1 + 2:
 Spec + plan:
 - `docs/superpowers/specs/2026-04-15-multi-round-and-hook-composition-design.md`
 - `docs/superpowers/plans/2026-04-15-multi-round-and-hook-composition.md`
+
+### Milestone 4: Memory retrieval platform
+
+`worker/retrieval.py` provides swappable retrieval for memory-aware hooks:
+
+- **`Encoder` Protocol** — `encode(texts) → (N, D) L2-normalized matrix`. Implementations: `SentenceTransformerEncoder` (default: BAAI/bge-m3, lazy-loaded, content-hash cached) and `FakeEncoder` (deterministic SHA-256 hash-based, for tests).
+- **`Retriever` Protocol** — `retrieve(query, corpus, k) → [(index, score)]`. Implementation: `CosineRetriever(encoder)` — cosine-similarity baseline.
+- **Two hook factories** in `worker/hooks.py`: `inject_workboard_top_k(wb, retriever, k)` and `inject_scratch_top_k(scratch, retriever, k)`. Both split markdown by H2 section, retrieve top-K relevant to the current task, and inject into the system message.
+
+Usage:
+```python
+from worker.retrieval import CosineRetriever, SentenceTransformerEncoder
+from worker.hooks import inject_workboard_top_k
+
+retriever = CosineRetriever(encoder=SentenceTransformerEncoder())
+Worker(agent=ReactAgent(pre_step_hooks=[inject_workboard_top_k(wb, retriever, k=5)]), ...)
+```
+
+To add a new retrieval algorithm: implement `Retriever.retrieve(query, corpus, k)` and pass your instance to the hook factory. No other code changes needed.
+
+Spec: `docs/superpowers/specs/2026-04-15-memory-retrieval-platform-design.md`
+Plan: `docs/superpowers/plans/2026-04-16-memory-retrieval-platform.md`
