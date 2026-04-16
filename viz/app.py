@@ -385,82 +385,168 @@ def _render_oc_status(frame: dict) -> str:
 
 
 def section_overcooked_replay(game_log: pd.DataFrame, trace: pd.DataFrame = None):
-    st.subheader("🍳 Kitchen Replay")
+    st.subheader("🍳 Kitchen")
+
+    # ── Top bar: Run experiment + Load history ──
+    run_col, hist_col = st.columns([1, 2])
+    with run_col:
+        run_clicked = st.button("🚀 Run Experiment", type="primary")
+    with hist_col:
+        workspace = Path(st.session_state.get("_workspace", "workspace/overcooked"))
+        workspace_root = workspace.parent
+        history_dirs = sorted(
+            [d.parent for d in workspace_root.glob("*/game_log.jsonl")],
+            reverse=True,
+        )
+        if history_dirs:
+            options = [str(d) for d in history_dirs]
+            current = str(workspace)
+            idx = options.index(current) if current in options else 0
+            sel = st.selectbox("Load trajectory", options, index=idx, key="oc_hist")
+            if sel != str(workspace):
+                st.session_state["_workspace"] = sel
+                st.cache_data.clear()
+                st.rerun()
+
+    # ── Run experiment with real-time display ──
+    if run_clicked:
+        _run_experiment_realtime(trace)
+        st.cache_data.clear()
+        st.rerun()
+
     if game_log.empty:
-        st.info("No game_log.jsonl found. Run `uv run python scripts/oc_smoke.py` to generate it.")
+        st.info("No data yet. Click **Run Experiment** or select a history trajectory.")
         return
 
-    # Playback controls
-    ctrl_cols = st.columns([1, 1, 1, 4])
+    # ── Playback controls ──
+    max_frame = len(game_log) - 1
+    ctrl_cols = st.columns([1, 1, 1, 3])
     with ctrl_cols[0]:
-        playing = st.toggle("▶ Play", value=False, key="oc_playing")
+        play_clicked = st.button("▶ Play")
     with ctrl_cols[1]:
         speed = st.selectbox("Speed", [0.5, 1.0, 2.0, 4.0], index=1, key="oc_speed")
     with ctrl_cols[2]:
-        if st.button("⏮ Reset"):
-            st.session_state["_oc_pos"] = 0
-            st.rerun()
+        st.caption(f"{max_frame + 1} frames")
 
-    # Auto-play: advance position in session state BEFORE rendering the slider
-    max_frame = len(game_log) - 1
-    if "_oc_pos" not in st.session_state:
-        st.session_state["_oc_pos"] = 0
+    # ── Animated playback (smooth, no st.rerun jank) ──
+    if play_clicked:
+        import time as _time
+        frame_ph = st.empty()
+        for i in range(max_frame + 1):
+            frame = game_log.iloc[i].to_dict()
+            with frame_ph.container():
+                _render_frame_block(frame, trace, game_log, i)
+            _time.sleep(max(0.05, 1.0 / speed))
+        st.success(f"Playback complete — {max_frame + 1} frames.")
+        return
 
-    if playing and st.session_state["_oc_pos"] < max_frame:
-        st.session_state["_oc_pos"] = st.session_state["_oc_pos"] + 1
-    elif st.session_state.get("_live_mode"):
-        st.session_state["_oc_pos"] = max_frame
-
-    frame_idx = st.slider(
-        "Frame", 0, max_frame,
-        value=st.session_state["_oc_pos"],
-        key="oc_frame_slider",
-    )
-    st.session_state["_oc_pos"] = frame_idx  # sync manual slider drag back
+    # ── Manual slider mode ──
+    frame_idx = st.slider("Frame", 0, max_frame, 0, key="oc_frame_manual")
     frame = game_log.iloc[frame_idx].to_dict()
+    _render_frame_block(frame, trace, game_log, frame_idx)
 
-    # ── Kitchen grid (left) + Orchestrator plan (right) in one block ──
+
+def _render_frame_block(frame: dict, trace, game_log, frame_idx: int):
+    """Render one frame: kitchen grid + orchestrator plan side by side + score chart."""
     grid_col, plan_col = st.columns([3, 2])
     with grid_col:
         grid_html = _render_oc_grid_html(frame)
         if grid_html:
             st.markdown(grid_html, unsafe_allow_html=True)
         else:
-            st.caption("(no grid data — re-run smoke)")
+            st.caption("(no grid data)")
         st.markdown(_render_oc_status(frame))
     with plan_col:
         if trace is not None and not trace.empty:
             _inline_orch_plan(trace, frame.get("step", 0))
         else:
-            st.caption("No orchestrator trace yet.")
+            st.caption("Waiting for orchestrator...")
 
-    # Score + events timeline
-    if "score" in game_log.columns and "step" in game_log.columns:
+    # Score timeline with playhead
+    if game_log is not None and "score" in game_log.columns:
         fig = go.Figure()
-        fig.add_trace(go.Scatter(x=list(range(len(game_log))), y=game_log["score"],
-                                 mode="lines+markers", name="score", line=dict(width=2)))
-        # Mark replan events
+        fig.add_trace(go.Scatter(
+            x=list(range(len(game_log))), y=game_log["score"],
+            mode="lines", name="score", line=dict(width=2, color="#4CAF50"),
+        ))
+        fig.add_trace(go.Scatter(
+            x=[frame_idx], y=[frame.get("score", 0)],
+            mode="markers", showlegend=False,
+            marker=dict(size=12, color="red", symbol="circle"),
+        ))
         events = game_log[game_log["event"].astype(str).str.len() > 0]
         if not events.empty:
             fig.add_trace(go.Scatter(
                 x=events.index.tolist(), y=events["score"],
                 mode="markers", name="events",
-                marker=dict(size=10, symbol="star", color="red"),
-                text=events["event"],
-                hovertemplate="%{text}<br>score=%{y}",
+                marker=dict(size=8, symbol="star", color="orange"),
+                text=events["event"], hovertemplate="%{text}",
             ))
         fig.update_layout(
-            xaxis_title="macro round", yaxis_title="score",
-            height=250, margin=dict(l=40, r=40, t=20, b=40),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02),
+            xaxis_title="frame", yaxis_title="score",
+            height=180, margin=dict(l=40, r=20, t=10, b=30),
         )
         st.plotly_chart(fig, use_container_width=True)
 
-    # Auto-play: schedule next frame
-    if playing and frame_idx < len(game_log) - 1:
-        import time as _time
-        _time.sleep(max(0.1, 1.0 / speed))
-        st.rerun()
+
+def _run_experiment_realtime(trace):
+    """Run Overcooked smoke and show real-time kitchen updates."""
+    import subprocess
+    import time as _time
+
+    workspace = Path(st.session_state.get("_workspace", "workspace/overcooked"))
+    game_log_path = workspace / "game_log.jsonl"
+
+    if workspace.exists():
+        import shutil
+        shutil.rmtree(workspace, ignore_errors=True)
+    workspace.mkdir(parents=True, exist_ok=True)
+
+    st.info("🔬 Starting experiment...")
+    progress = st.progress(0)
+    frame_ph = st.empty()
+
+    proc = subprocess.Popen(
+        ["uv", "run", "--group", "overcooked", "python", "scripts/oc_smoke.py"],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        cwd=str(Path.cwd()),
+    )
+
+    last_count = 0
+    max_steps = 100
+
+    while proc.poll() is None:
+        _time.sleep(0.8)
+        if game_log_path.exists():
+            try:
+                lines = game_log_path.read_text(encoding="utf-8").strip().splitlines()
+                if lines and len(lines) > last_count:
+                    last_count = len(lines)
+                    frame = json.loads(lines[-1])
+                    progress.progress(min(1.0, frame.get("step", 0) / max_steps))
+                    with frame_ph.container():
+                        gcol, pcol = st.columns([3, 2])
+                        with gcol:
+                            html = _render_oc_grid_html(frame)
+                            if html:
+                                st.markdown(html, unsafe_allow_html=True)
+                            st.markdown(_render_oc_status(frame))
+                        with pcol:
+                            st.metric("Frames", last_count)
+                            st.metric("Step", frame.get("step", "?"))
+                            if frame.get("event"):
+                                st.warning(frame["event"])
+            except (json.JSONDecodeError, IndexError):
+                pass
+
+    progress.progress(1.0)
+    stdout, stderr = proc.communicate()
+    if proc.returncode == 0:
+        st.success(f"Experiment complete! {last_count} frames.")
+    else:
+        st.error(f"Failed (exit {proc.returncode})")
+        if stderr:
+            st.code(stderr.decode("utf-8", errors="replace")[:500])
 
 
 def section_oc_orchestrator(trace: pd.DataFrame):
