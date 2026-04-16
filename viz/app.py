@@ -328,7 +328,7 @@ def _render_oc_grid_html(frame: dict) -> str:
                 d = a.get("dir", "")
                 hold = a.get("holding", "")
                 he = _HOLD_EMOJI.get(hold, "")
-                content = f"{ae}{d}"
+                content = f"{ae}{d}" + (f"<br><span style='font-size:14px'>{he}</span>" if he else "")
                 title = f'Agent {a["id"]}: holding={hold or "empty"}'
                 bg = "#2a4a7f" if a["id"] == 0 else "#7f2a4a"
 
@@ -527,6 +527,37 @@ def section_oc_worker_actions(trace: pd.DataFrame):
 # ── Main ─────────────────────────────────────────────────────────────────
 
 
+def _sidebar_orch_plan(trace: pd.DataFrame):
+    """Show orchestrator's latest role assignments in the sidebar."""
+    st.sidebar.markdown("---")
+    st.sidebar.subheader("Orchestrator Plan")
+    if trace.empty:
+        st.sidebar.caption("No trace data yet.")
+        return
+    orch_calls = trace[trace["tag"] == "orchestrator"].reset_index(drop=True)
+    if orch_calls.empty:
+        st.sidebar.caption("No orchestrator calls yet.")
+        return
+
+    # Show each replan as an expander
+    for i, row in orch_calls.iterrows():
+        resp = row.get("response", "")
+        parsed = _try_extract_json(resp)
+        label = f"Plan #{i+1}"
+        if parsed and "assignments" in parsed:
+            roles = ", ".join(a.get("role", "?") for a in parsed["assignments"])
+            label = f"Plan #{i+1}: {roles}"
+        with st.sidebar.expander(label, expanded=(i == len(orch_calls) - 1)):
+            if parsed and "assignments" in parsed:
+                for a in parsed["assignments"]:
+                    emoji = _AGENT_EMOJI.get(a.get("agent_id", 0), "👤")
+                    st.markdown(f"{emoji} **{a.get('role', '?')}**: {a.get('detail', '')}")
+                if parsed.get("reasoning"):
+                    st.caption(f"💭 {parsed['reasoning']}")
+            else:
+                st.code(resp[:300], language=None)
+
+
 def _detect_scenario(workspace: Path) -> str:
     """Auto-detect whether workspace is GS or Overcooked."""
     if (workspace / "game_log.jsonl").exists():
@@ -563,6 +594,10 @@ def main() -> None:
         st.caption(f"Reading from `{workspace}`")
 
         game_log = load_game_log(workspace / "game_log.jsonl")
+
+        # Sidebar: orchestrator plan summary
+        _sidebar_orch_plan(trace)
+
         section_overcooked_replay(game_log)
         section_oc_orchestrator(trace)
         section_oc_worker_actions(trace)

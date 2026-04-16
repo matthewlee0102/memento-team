@@ -83,29 +83,63 @@ def run_episode_with_llms(
         # Log initial state for this planning window
         log_game_state(game_log_path, state, event=f"replan: {replan_reason}")
 
-        # Workers execute macro actions in a loop until next replan event
+        # ── Multi-round planning (K rounds of observe + workboard negotiation) ──
+        # Workers see the kitchen and each other's intentions via workboard BEFORE
+        # executing any actions. Only observe/get_status/workboard/scratch tools are
+        # available (no do_plan). This is the "cheap talk" phase.
+        if config.n_planning_rounds > 1:
+            for planning_round in range(config.n_planning_rounds - 1):
+                for agent_id in range(config.n_agents):
+                    worker_llm = make_worker_llm()
+                    # Planning-only tools: observe + get_status (no do_plan)
+                    plan_tools = [t for t in make_overcooked_tools(adapter, agent_id, planner)
+                                  if t.name != "do_plan"]
+
+                    planning_brief = (
+                        f"[Planning round {planning_round + 1}/{config.n_planning_rounds}]\n"
+                        f"You are NOT executing yet — just observing and coordinating.\n"
+                        f"Read the workboard to see your teammates' intentions. "
+                        f"Update the workboard with YOUR plan for this window.\n"
+                        f"Respond final='planned' when done.\n\n"
+                        + (subtasks[agent_id].description if agent_id < len(subtasks) else "flexible")
+                    )
+
+                    worker = Worker(
+                        agent=ReactAgent(
+                            llm=worker_llm, max_steps=4,
+                            pre_step_hook=inject_workboard_on_start(workboard),
+                        ),
+                        role=COOK_WORKER,
+                        tools=lambda _env, _t=plan_tools: list(_t),
+                        env=None,
+                        workboard=workboard,
+                        agent_memory=scratches[agent_id],
+                    )
+                    worker.run(planning_brief)
+
+                log_game_state(game_log_path, state,
+                               event=f"planning round {planning_round + 1}/{config.n_planning_rounds}")
+
+        # ── Execution loop: workers take macro actions until next replan event ──
         replan_reason = ""
         macro_rounds = 0
-        max_macro_rounds = 50  # safety cap per planning window
+        max_macro_rounds = 50
 
         while not state.done and not replan_reason and macro_rounds < max_macro_rounds:
-            # Each worker does one macro action via a short ReAct call
             for agent_id in range(config.n_agents):
                 if state.done:
                     break
                 worker_llm = make_worker_llm()
                 oc_tools = make_overcooked_tools(adapter, agent_id, planner)
 
-                # Build a mini-worker for one macro action (max_steps=5 — observe + do_plan + final)
                 worker = Worker(
                     agent=ReactAgent(
-                        llm=worker_llm,
-                        max_steps=5,
+                        llm=worker_llm, max_steps=5,
                         pre_step_hook=inject_workboard_on_start(workboard),
                     ),
                     role=COOK_WORKER,
                     tools=lambda _env, _t=oc_tools: list(_t),
-                    env=None,  # not used; tools handle env interaction directly
+                    env=None,
                     workboard=workboard,
                     agent_memory=scratches[agent_id],
                 )

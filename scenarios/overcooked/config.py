@@ -12,3 +12,4 @@ class OvercookedConfig:
     stuck_threshold: int = 10
     delivery_reward: float = 20.0
     macros_per_call: int = 1
+    n_planning_rounds: int = 1  # K rounds of workboard negotiation before executing
