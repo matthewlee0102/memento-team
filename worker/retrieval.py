@@ -65,3 +65,52 @@ class CosineRetriever:
         top_k = min(k, len(corpus))
         indices = np.argsort(-scores)[:top_k]
         return [(int(idx), float(scores[idx])) for idx in indices]
+
+
+class SentenceTransformerEncoder:
+    """Production encoder wrapping sentence-transformers. Lazy-loads the model
+    on first encode() call. Caches embeddings by content hash (SHA-256) so
+    identical texts are never re-encoded within the same instance lifetime.
+
+    Default model: BAAI/bge-m3 (2.3 GB, strong on Chinese + English, consistent
+    with legacy Memento-S semantic router).
+    """
+
+    def __init__(self, model_name: str = "BAAI/bge-m3"):
+        self._model_name = model_name
+        self._model = None
+        self._cache: dict[bytes, np.ndarray] = {}
+        self._dim: int | None = None
+
+    def _load_model(self):
+        from sentence_transformers import SentenceTransformer
+        self._model = SentenceTransformer(self._model_name)
+        probe = self._model.encode(["probe"], normalize_embeddings=True)
+        self._dim = probe.shape[1]
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        if self._model is None:
+            self._load_model()
+
+        out = np.zeros((len(texts), self._dim), dtype=np.float32)
+        uncached_indices: list[int] = []
+        uncached_texts: list[str] = []
+
+        for i, t in enumerate(texts):
+            key = hashlib.sha256(t.encode("utf-8")).digest()
+            if key in self._cache:
+                out[i] = self._cache[key]
+            else:
+                uncached_indices.append(i)
+                uncached_texts.append(t)
+
+        if uncached_texts:
+            vecs = self._model.encode(uncached_texts, normalize_embeddings=True)
+            if not isinstance(vecs, np.ndarray):
+                vecs = np.array(vecs, dtype=np.float32)
+            for j, idx in enumerate(uncached_indices):
+                key = hashlib.sha256(uncached_texts[j].encode("utf-8")).digest()
+                self._cache[key] = vecs[j]
+                out[idx] = vecs[j]
+
+        return out
