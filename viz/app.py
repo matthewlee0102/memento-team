@@ -459,35 +459,29 @@ def section_overcooked_replay(game_log: pd.DataFrame, trace: pd.DataFrame = None
     with ctrl_cols[3]:
         st.caption(f"{max_frame + 1} frames")
 
-    # Slider always present — user can drag anytime
-    if "_oc_pos" not in st.session_state:
-        st.session_state["_oc_pos"] = 0
+    # Auto-advance: bump slider value BEFORE rendering it
+    if st.session_state["_oc_playing"]:
+        cur = st.session_state.get("oc_slider", 0)
+        if cur < max_frame:
+            st.session_state["oc_slider"] = cur + 1
+        else:
+            st.session_state["_oc_playing"] = False
 
+    # Slider always visible
     if max_frame == 0:
         frame_idx = 0
         st.caption("Only 1 frame available.")
     else:
-        frame_idx = st.slider(
-            "Frame", 0, max_frame,
-            value=st.session_state["_oc_pos"],
-            key="oc_slider",
-        )
-        # If user dragged slider, update pos and stop playing
-        if frame_idx != st.session_state["_oc_pos"]:
-            st.session_state["_oc_pos"] = frame_idx
-            st.session_state["_oc_playing"] = False
+        frame_idx = st.slider("Frame", 0, max_frame, 0, key="oc_slider")
 
     frame = game_log.iloc[frame_idx].to_dict()
     _render_frame_block(frame, trace, game_log, frame_idx)
 
-    # Auto-advance when playing
+    # Schedule next advance
     if st.session_state["_oc_playing"] and frame_idx < max_frame:
         import time as _time
         _time.sleep(max(0.1, 1.0 / speed))
-        st.session_state["_oc_pos"] = frame_idx + 1
         st.rerun()
-    elif st.session_state["_oc_playing"] and frame_idx >= max_frame:
-        st.session_state["_oc_playing"] = False
 
 
 def _render_frame_block(frame: dict, trace, game_log, frame_idx: int):
