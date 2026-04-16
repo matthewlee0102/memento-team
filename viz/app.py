@@ -390,7 +390,8 @@ def section_overcooked_replay(game_log: pd.DataFrame):
         st.info("No game_log.jsonl found. Run `uv run python scripts/oc_smoke.py` to generate it.")
         return
 
-    frame_idx = st.slider("Frame", 0, len(game_log) - 1, 0, key="oc_frame")
+    default_frame = len(game_log) - 1 if st.session_state.get("_live_mode") else 0
+    frame_idx = st.slider("Frame", 0, len(game_log) - 1, default_frame, key="oc_frame")
     frame = game_log.iloc[frame_idx].to_dict()
 
     c1, c2 = st.columns([2, 1])
@@ -523,10 +524,13 @@ def main() -> None:
     st.sidebar.header("Workspace")
     workspace = Path(st.sidebar.text_input("path", str(workspace_default)))
     st.sidebar.caption("Change and press Enter to re-point.")
+    live_mode = st.sidebar.toggle("Live mode (auto-refresh)", value=False)
+    refresh_interval = st.sidebar.slider("Refresh interval (s)", 1, 10, 3) if live_mode else 3
     if st.sidebar.button("Clear cache & reload"):
         st.cache_data.clear()
         st.rerun()
 
+    st.session_state["_live_mode"] = live_mode
     scenario = _detect_scenario(workspace)
     trace = load_trace(workspace / "llm_trace.jsonl")
 
@@ -556,6 +560,14 @@ def main() -> None:
         section_orchestrator_decisions(trace)
         section_agent_scratches(workspace)
         section_llm_trace(trace)
+
+
+    # Live mode: auto-refresh by clearing cache and re-running after interval
+    if live_mode:
+        import time as _time
+        _time.sleep(refresh_interval)
+        st.cache_data.clear()
+        st.rerun()
 
 
 if __name__ == "__main__":
