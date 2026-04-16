@@ -1,64 +1,141 @@
-"""Real Overcooked adapter wrapping JaxMARL's OvercookedV2.
+"""Real Overcooked adapter wrapping JaxMARL's Overcooked (v1).
 
 Requires: uv sync --group overcooked (installs jax + jaxmarl).
+
+The installed jaxmarl package ships v1 (jaxmarl.environments.overcooked), not v2.
+This adapter converts between v1's JAX state and our GameState/Action types.
 """
 from __future__ import annotations
 
 import jax
 import jax.numpy as jnp
-from jaxmarl.environments.overcooked_v2 import OvercookedV2
-from jaxmarl.environments.overcooked_v2.common import StaticObject, DynamicObject
+import numpy as np
+from jaxmarl.environments.overcooked import Overcooked, overcooked_layouts
+from jaxmarl.environments.overcooked.common import OBJECT_TO_INDEX
 
 from scenarios.overcooked.common import (
     Action, AgentState, CellType, GameState, Position, PotState, StepEvents,
 )
 from scenarios.overcooked.config import OvercookedConfig
-from scenarios.overcooked.planner import Planner
 
 
-_STATIC_TO_CELL = {
-    int(StaticObject.EMPTY): CellType.EMPTY,
-    int(StaticObject.WALL): CellType.WALL,
-    int(StaticObject.GOAL): CellType.GOAL,
-    int(StaticObject.POT): CellType.POT,
-    int(StaticObject.PLATE_PILE): CellType.PLATE_PILE,
+# ── Action mapping ───────────────────────────────────────────────────────
+# Our Action enum:  RIGHT=0, DOWN=1, LEFT=2, UP=3, STAY=4, INTERACT=5
+# v1 encoding:      UP=0,    DOWN=1, RIGHT=2, LEFT=3, STAY=4, INTERACT=5
+
+_OUR_TO_V1 = {
+    Action.RIGHT: 2,
+    Action.DOWN: 1,
+    Action.LEFT: 3,
+    Action.UP: 0,
+    Action.STAY: 4,
+    Action.INTERACT: 5,
 }
+
+_V1_DIR_TO_OUR = {
+    0: Action.UP,
+    1: Action.DOWN,
+    2: Action.RIGHT,
+    3: Action.LEFT,
+}
+
+# Inventory decoding (OBJECT_TO_INDEX values)
+_INV_EMPTY = OBJECT_TO_INDEX["empty"]
+_INV_ONION = OBJECT_TO_INDEX["onion"]
+_INV_PLATE = OBJECT_TO_INDEX["plate"]
+_INV_DISH = OBJECT_TO_INDEX["dish"]
+
+
+def _inv_to_str(val: int) -> str:
+    if val == _INV_ONION:
+        return "ingredient_0"
+    if val == _INV_PLATE:
+        return "plate"
+    if val == _INV_DISH:
+        return "dish"
+    return ""
+
+
+# ── Layout parsing ───────────────────────────────────────────────────────
+
+
+def _flat_to_pos(flat_idx: int, width: int) -> Position:
+    return Position(x=int(flat_idx) % width, y=int(flat_idx) // width)
 
 
 class OvercookedAdapter:
-    """Wraps JaxMARL OvercookedV2 into the GameState interface used by renderer/planner/tools."""
+    """Wraps JaxMARL v1 Overcooked into the GameState interface."""
 
     def __init__(self, config: OvercookedConfig):
         self.config = config
-        self._env = OvercookedV2(layout=config.layout, max_steps=config.max_steps)
-        self._key = jax.random.PRNGKey(0)
+        layout_name = config.layout
+        if layout_name not in overcooked_layouts:
+            raise ValueError(f"Unknown layout: {layout_name}. Available: {list(overcooked_layouts)}")
+        self._layout = overcooked_layouts[layout_name]
+        self._env = Overcooked(layout=self._layout, max_steps=config.max_steps)
+        self._key = jax.random.PRNGKey(42)
         self._state = None
-        self._prev_score = 0
+        self._cumulative_score: float = 0.0
         self._position_history: dict[int, list[Position]] = {}
+
+        # Parse fixed positions from layout
+        w = int(self._layout["width"])
+        self._width = w
+        self._height = int(self._layout["height"])
+        self._pot_positions = [_flat_to_pos(int(i), w) for i in self._layout["pot_idx"]]
+        self._ingredient_positions = [_flat_to_pos(int(i), w) for i in self._layout.get("onion_pile_idx", [])]
+        self._plate_positions = [_flat_to_pos(int(i), w) for i in self._layout.get("plate_pile_idx", [])]
+        self._goal_positions = [_flat_to_pos(int(i), w) for i in self._layout["goal_idx"]]
+
+        # Build a walkability grid from wall_idx
+        wall_set = set(int(i) for i in self._layout["wall_idx"])
+        self._grid: list[list[CellType]] = []
+        for y in range(self._height):
+            row = []
+            for x in range(self._width):
+                flat = y * w + x
+                if flat in wall_set:
+                    # Check if it's a known object type
+                    pos = Position(x, y)
+                    if pos in self._pot_positions:
+                        row.append(CellType.POT)
+                    elif pos in self._ingredient_positions:
+                        row.append(CellType.INGREDIENT_PILE)
+                    elif pos in self._plate_positions:
+                        row.append(CellType.PLATE_PILE)
+                    elif pos in self._goal_positions:
+                        row.append(CellType.GOAL)
+                    else:
+                        row.append(CellType.WALL)
+                else:
+                    row.append(CellType.EMPTY)
+            self._grid.append(row)
 
     def reset(self) -> GameState:
         self._key, subkey = jax.random.split(self._key)
-        obs, self._state = self._env.reset(subkey)
-        self._prev_score = 0
+        _, self._state = self._env.reset(subkey)
+        self._cumulative_score = 0.0
         self._position_history = {i: [] for i in range(self.config.n_agents)}
-        return self._to_game_state()
+        return self.get_state()
 
     def step(self, actions: dict[int, int]) -> tuple[GameState, StepEvents]:
         self._key, subkey = jax.random.split(self._key)
-        jax_actions = {
-            f"agent_{i}": jnp.int32(a) for i, a in actions.items()
+        v1_actions = {
+            f"agent_{i}": jnp.int32(_OUR_TO_V1.get(Action(a), 4))
+            for i, a in actions.items()
         }
-        obs, self._state, rewards, dones, info = self._env.step_env(
-            subkey, self._state, jax_actions,
+        _, self._state, rewards, dones, info = self._env.step_env(
+            subkey, self._state, v1_actions,
         )
 
         events = StepEvents()
         total_reward = sum(float(r) for r in rewards.values())
         if total_reward > 0:
             events.delivery = True
-            events.score_delta = total_reward
+            events.score_delta = total_reward / self.config.n_agents  # shared reward per agent
+            self._cumulative_score += events.score_delta
 
-        # Track positions for stuck detection
+        # Track positions
         for i in range(self.config.n_agents):
             pos = self._get_agent_pos(i)
             self._position_history[i].append(pos)
@@ -71,99 +148,49 @@ class OvercookedAdapter:
                 if len(set((p.x, p.y) for p in recent)) == 1:
                     events.stuck_agents.append(i)
 
-        return self._to_game_state(), events
-
-    def get_state(self) -> GameState:
-        return self._to_game_state()
+        return self.get_state(), events
 
     def _get_agent_pos(self, agent_id: int) -> Position:
-        pos = self._state.agents.pos
-        x = int(pos.x[agent_id]) if hasattr(pos.x, '__getitem__') else int(pos.x)
-        y = int(pos.y[agent_id]) if hasattr(pos.y, '__getitem__') else int(pos.y)
-        return Position(x, y)
+        pos = np.array(self._state.agent_pos)
+        return Position(x=int(pos[agent_id, 0]), y=int(pos[agent_id, 1]))
 
-    def _to_game_state(self) -> GameState:
-        """Convert JAX state to our adapter-agnostic GameState."""
-        grid_jax = self._state.grid
-        w = grid_jax.shape[0]
-        h = grid_jax.shape[1]
-
-        # Static grid
-        static = grid_jax[:, :, 0]
-        grid = []
-        for y in range(h):
-            row = []
-            for x in range(w):
-                val = int(static[x, y])
-                cell = _STATIC_TO_CELL.get(val, CellType.EMPTY)
-                if val >= int(StaticObject.INGREDIENT_PILE_BASE):
-                    cell = CellType.INGREDIENT_PILE
-                row.append(cell)
-            grid.append(row)
-
-        # Agents
+    def get_state(self) -> GameState:
         agents = []
         for i in range(self.config.n_agents):
             pos = self._get_agent_pos(i)
-            dir_val = int(self._state.agents.dir[i]) if hasattr(self._state.agents.dir, '__getitem__') else 0
-            inv = self._state.agents.inventory
-            inv_val = int(inv[i]) if hasattr(inv, '__getitem__') else int(inv)
-            holding = ""
-            if inv_val & int(DynamicObject.PLATE):
-                holding = "plate"
-            if inv_val & int(DynamicObject.COOKED):
-                holding = "dish"
-            if inv_val >= int(DynamicObject.BASE_INGREDIENT):
-                holding = "ingredient_0"
-            agents.append(AgentState(agent_id=i, pos=pos, direction=Action.DOWN, holding=holding))
+            dir_idx = int(np.array(self._state.agent_dir_idx)[i])
+            direction = _V1_DIR_TO_OUR.get(dir_idx, Action.DOWN)
+            inv_val = int(np.array(self._state.agent_inv)[i])
+            holding = _inv_to_str(inv_val)
+            agents.append(AgentState(agent_id=i, pos=pos, direction=direction, holding=holding))
 
-        # Pots
-        pots = []
-        ingredient_positions = []
-        plate_positions = []
-        goal_positions = []
-        for y in range(h):
-            for x in range(w):
-                val = int(static[x, y])
-                if val == int(StaticObject.POT):
-                    dynamic = int(grid_jax[x, y, 1])
-                    extra = int(grid_jax[x, y, 2])
-                    n_ing = bin(dynamic >> 2).count('1') if dynamic > 0 else 0
-                    cooked = bool(dynamic & int(DynamicObject.COOKED))
-                    timer = extra if extra > 0 and not cooked else (-1 if not cooked else 0)
-                    pots.append(PotState(Position(x, y), n_ing, timer, cooked))
-                elif val >= int(StaticObject.INGREDIENT_PILE_BASE):
-                    ingredient_positions.append(Position(x, y))
-                elif val == int(StaticObject.PLATE_PILE):
-                    plate_positions.append(Position(x, y))
-                elif val == int(StaticObject.GOAL):
-                    goal_positions.append(Position(x, y))
-
-        score = int(self._state.time) * 0  # compute from reward accumulation
-        # Actually track score via events in step(); use a running total
-        # For now, approximate from state — jaxmarl doesn't store cumulative score in state
-        # We'll track it externally in the driver. Set to 0 here.
+        # Pot state — approximate from maze_map at pot-adjacent cells
+        # (v1 stores ingredients on counter cells around the pot, not on the pot itself)
+        # For now, report pots as "unknown" — LLM observes via agent view
+        pots = [PotState(pos=p) for p in self._pot_positions]
 
         return GameState(
-            width=w, height=h, grid=grid, agents=agents, pots=pots,
+            width=self._width,
+            height=self._height,
+            grid=[row[:] for row in self._grid],
+            agents=agents,
+            pots=pots,
             recipe=[0] * self.config.recipe_size,
-            score=0,  # tracked externally by driver
-            step=int(self._state.time),
+            score=int(self._cumulative_score),
+            step=int(np.array(self._state.time)),
             max_steps=self.config.max_steps,
-            done=bool(self._state.terminal),
-            ingredient_positions=ingredient_positions,
-            plate_pile_positions=plate_positions,
-            goal_positions=goal_positions,
+            done=bool(np.array(self._state.terminal)),
+            ingredient_positions=list(self._ingredient_positions),
+            plate_pile_positions=list(self._plate_positions),
+            goal_positions=list(self._goal_positions),
         )
 
 
 class JaxPlanner:
-    """Planner that uses the same BFS approach as MockPlanner but reads from
-    the real adapter's GameState. Delegates to MockPlanner's logic."""
+    """Delegates to MockPlanner's BFS — reads from OvercookedAdapter's GameState."""
 
     def __init__(self, adapter: OvercookedAdapter):
         self._adapter = adapter
-        # Reuse MockPlanner logic — it only needs get_state()
         from scenarios.overcooked.planner import MockPlanner
         self._inner = MockPlanner(adapter)
 
