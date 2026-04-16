@@ -149,6 +149,61 @@ def render_global(state: GameState) -> str:
     return "\n".join(lines)
 
 
+def _check_blocking(state: GameState, agent_id: int) -> list[str]:
+    """Check if this agent is blocking access to a key object (pot, goal, plates).
+    Returns warning strings the agent can see in its observation."""
+    warnings = []
+    a = state.agents[agent_id]
+    my_pos = (a.pos.x, a.pos.y)
+
+    # Key objects to check: pots, goal, plate pile
+    key_objects = []
+    for i, p in enumerate(state.pots):
+        key_objects.append((f"pot_{i}", p.pos))
+    for p in state.goal_positions:
+        key_objects.append(("goal", p))
+    for p in state.plate_pile_positions:
+        key_objects.append(("plate_pile", p))
+
+    for obj_name, obj_pos in key_objects:
+        # Find all walkable cells adjacent to this object
+        adj_walkable = []
+        for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nx, ny = obj_pos.x + dx, obj_pos.y + dy
+            if 0 <= ny < state.height and 0 <= nx < state.width:
+                if state.grid[ny][nx] in (CellType.EMPTY, CellType.GOAL):
+                    adj_walkable.append((nx, ny))
+
+        # If this agent is on the ONLY walkable cell adjacent to the object
+        if len(adj_walkable) == 1 and adj_walkable[0] == my_pos:
+            # Check if the agent actually has a reason to be there
+            is_pot = obj_name.startswith("pot_")
+            if is_pot:
+                pot_idx = int(obj_name.split("_")[1])
+                pot = state.pots[pot_idx]
+                if pot.is_cooking and a.holding != "plate":
+                    warnings.append(
+                        f"You are BLOCKING {obj_name}! The pot is cooking and you have no plate. "
+                        f"MOVE AWAY so your teammate can access it when it's ready."
+                    )
+                elif pot.is_ready and a.holding != "plate":
+                    warnings.append(
+                        f"You are BLOCKING {obj_name}! The pot is READY but you have no plate. "
+                        f"MOVE AWAY so the deliverer can plate the dish."
+                    )
+                elif pot.ingredients > 0 and pot.ingredients < 3 and a.holding != "ingredient_0":
+                    warnings.append(
+                        f"You are BLOCKING {obj_name}! Pot has {pot.ingredients}/3 onions but you "
+                        f"have no onion to add. MOVE AWAY, go get an onion first."
+                    )
+            else:
+                warnings.append(
+                    f"You are BLOCKING access to {obj_name}! Move away."
+                )
+
+    return warnings
+
+
 def render_agent_view(state: GameState, agent_id: int) -> str:
     """Per-agent view for worker LLM (~80 tokens)."""
     a = state.agents[agent_id]
@@ -182,4 +237,13 @@ def render_agent_view(state: GameState, agent_id: int) -> str:
             nearby.append(f"Agent_{oa.agent_id}({oa.pos.x},{oa.pos.y}){oa_arrow} {oa_hold}")
     lines.append("Nearby: " + ", ".join(nearby))
     lines.append(f"Step {state.step}/{state.max_steps}, score {state.score}.")
+
+    # Blocking warning: check if this agent is adjacent to a pot/goal/pile AND
+    # a teammate needs to reach it but this agent is in the only access cell.
+    warnings = _check_blocking(state, agent_id)
+    if warnings:
+        lines.append("")
+        for w in warnings:
+            lines.append(f"⚠️ {w}")
+
     return "\n".join(lines)
