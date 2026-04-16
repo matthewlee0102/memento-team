@@ -66,6 +66,10 @@ viz = [
     "pandas>=2",
     "plotly>=5",
 ]
+overcooked = [
+    "jaxmarl",
+    "jax",
+]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
