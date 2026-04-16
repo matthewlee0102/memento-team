@@ -120,3 +120,79 @@ def _default_query_fn(messages: list[dict], info: "StepInfo") -> str:
     if messages:
         return messages[-1].get("content", "")
     return ""
+
+
+# ── Retrieval hook factories ─────────────────────────────────────────────
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from worker.retrieval import Retriever
+
+
+def inject_workboard_top_k(
+    workboard: MemoryPort,
+    retriever: "Retriever",
+    k: int = 5,
+    query_fn: Callable[[list[dict], StepInfo], str] | None = None,
+) -> PreStepHook:
+    """Pre-hook: read workboard, split by H2 section, retrieve top-k most
+    relevant to the query, inject as a 'Relevant peer commits:' block into the
+    system message. Default query_fn = last user message content."""
+    _qfn = query_fn or _default_query_fn
+
+    def hook(messages: list[dict], info: StepInfo) -> list[dict]:
+        text = workboard.read().strip()
+        if not text:
+            return messages
+        sections = _split_md_sections(text)
+        if not sections:
+            return messages
+        query = _qfn(messages, info)
+        results = retriever.retrieve(query=query, corpus=sections, k=k)
+        if not results:
+            return messages
+        top_sections = [sections[idx] for idx, _ in results]
+        block = "Relevant peer commits:\n" + "\n".join(top_sections)
+        out = [dict(m) for m in messages]
+        if out and out[0]["role"] == "system":
+            out[0]["content"] = out[0]["content"] + f"\n\n{block}"
+        else:
+            out.insert(0, {"role": "system", "content": block})
+        return out
+
+    return hook
+
+
+def inject_scratch_top_k(
+    scratch: MemoryPort,
+    retriever: "Retriever",
+    k: int = 3,
+    query_fn: Callable[[list[dict], StepInfo], str] | None = None,
+) -> PreStepHook:
+    """Pre-hook: read agent scratch, split by H2 section, retrieve top-k most
+    relevant to the query, inject as a 'Relevant notes:' block into the system
+    message. Same shape as inject_workboard_top_k but targets per-agent memory."""
+    _qfn = query_fn or _default_query_fn
+
+    def hook(messages: list[dict], info: StepInfo) -> list[dict]:
+        text = scratch.read().strip()
+        if not text:
+            return messages
+        sections = _split_md_sections(text)
+        if not sections:
+            return messages
+        query = _qfn(messages, info)
+        results = retriever.retrieve(query=query, corpus=sections, k=k)
+        if not results:
+            return messages
+        top_sections = [sections[idx] for idx, _ in results]
+        block = "Relevant notes:\n" + "\n".join(top_sections)
+        out = [dict(m) for m in messages]
+        if out and out[0]["role"] == "system":
+            out[0]["content"] = out[0]["content"] + f"\n\n{block}"
+        else:
+            out.insert(0, {"role": "system", "content": block})
+        return out
+
+    return hook
