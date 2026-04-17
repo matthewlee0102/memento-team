@@ -225,32 +225,31 @@ class OriginalAdapter:
         return int(Action.STAY)
 
     def min_steps_to_delivery(self) -> int:
-        """Estimate minimum steps to next delivery using motion planner costs."""
+        """Compute exact minimum steps to next delivery by simulating the oracle
+        (GreedyHumanModel) from the current state until it scores."""
+        import copy
         self._ensure_planner()
-        mp = self._mlam.joint_motion_planner.motion_planner
-        state = self._env.state
-        pot_states = self._mdp.get_pot_states(state)
+        if self._oracle_agents is None:
+            self._oracle_agents = [GreedyHumanModel(self._mlam) for _ in range(self.config.n_agents)]
+            for i, ag in enumerate(self._oracle_agents):
+                ag.set_agent_index(i)
+                ag.set_mdp(self._mdp)
 
-        # If a pot is ready, cost = plate_pickup + plate_to_pot + pot_to_serve
-        if pot_states.get("ready"):
-            return 10  # rough estimate
-
-        # If cooking, cost = remaining_cook_time + plate_serve
-        if pot_states.get("cooking"):
-            soup = state.get_object(pot_states["cooking"][0])
-            remaining = 0
-            if soup and hasattr(soup, '_cooking_tick'):
-                remaining = max(0, soup.cook_time - soup._cooking_tick)
-            return remaining + 10
-
-        # Need to fill pot
-        if pot_states.get("onion"):
-            soup = state.get_object(pot_states["onion"][0])
-            n = len(soup.ingredients) if soup and hasattr(soup, 'ingredients') else 0
-        else:
-            n = 0
-        missing = 3 - n
-        return missing * 8 + 20 + 10  # gather + cook + plate+deliver
+        # Deep copy the env to simulate without affecting the real state
+        sim_env = copy.deepcopy(self._env)
+        for step in range(self.config.max_steps):
+            for ag in self._oracle_agents:
+                ag.set_mdp(self._mdp)
+            a0 = self._oracle_agents[0].action(sim_env.state)
+            a1 = self._oracle_agents[1].action(sim_env.state)
+            a0 = a0[0] if isinstance(a0, tuple) and isinstance(a0[1], dict) else a0
+            a1 = a1[0] if isinstance(a1, tuple) and isinstance(a1[1], dict) else a1
+            _, reward, done, _ = sim_env.step((a0, a1))
+            if reward > 0:
+                return step + 1
+            if done:
+                break
+        return -1  # can't deliver within remaining steps
 
     def render_state_image(self) -> bytes:
         """Render the current state as a PNG image using overcooked_ai's visualizer.
