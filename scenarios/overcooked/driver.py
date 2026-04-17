@@ -206,17 +206,26 @@ def run_episode(
     if trace_path.exists():
         trace_path.unlink()
 
-    # Import adapter based on whether jaxmarl is available
+    # Prefer original overcooked_ai (best planner + pot readability),
+    # fall back to jaxmarl, then MockAdapter.
     try:
-        from scenarios.overcooked.adapter import OvercookedAdapter, JaxPlanner
-        adapter = OvercookedAdapter(config)
-        planner = JaxPlanner(adapter)
-    except ImportError:
-        from scenarios.overcooked.mock_adapter import MockAdapter
+        from scenarios.overcooked.original_adapter import OriginalAdapter
         from scenarios.overcooked.planner import MockPlanner
-        print("warning: jaxmarl not available, using MockAdapter", file=sys.stderr)
-        adapter = MockAdapter(config)
+        adapter = OriginalAdapter(config)
         planner = MockPlanner(adapter)
+        print("Using original overcooked_ai environment", file=sys.stderr)
+    except ImportError:
+        try:
+            from scenarios.overcooked.adapter import OvercookedAdapter, JaxPlanner
+            adapter = OvercookedAdapter(config)
+            planner = JaxPlanner(adapter)
+            print("Using JaxMARL environment", file=sys.stderr)
+        except ImportError:
+            from scenarios.overcooked.mock_adapter import MockAdapter
+            from scenarios.overcooked.planner import MockPlanner
+            print("warning: no real env available, using MockAdapter", file=sys.stderr)
+            adapter = MockAdapter(config)
+            planner = MockPlanner(adapter)
 
     worker_llms: dict[int, LiteLLM] = {}
 
