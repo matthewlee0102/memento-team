@@ -42,8 +42,17 @@ def make_overcooked_tools(
                 ev = ""
                 if last_events and last_events.delivery:
                     ev = "delivery!"
+                # Save rendered frame image if adapter supports it
+                img_path = None
+                if hasattr(adapter, "render_state_image"):
+                    frames_dir = game_log_path.parent / "frames"
+                    frames_dir.mkdir(exist_ok=True)
+                    img_file = frames_dir / f"step_{_st.step:04d}.png"
+                    img_file.write_bytes(adapter.render_state_image())
+                    img_path = str(img_file.relative_to(game_log_path.parent))
                 log_game_state(game_log_path, _st, event=ev,
-                               worker_actions={str(agent_id): cmd})
+                               worker_actions={str(agent_id): cmd},
+                               frame_image=img_path)
             if adapter.get_state().done:
                 break
         state = adapter.get_state()

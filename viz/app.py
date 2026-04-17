@@ -522,11 +522,17 @@ def _render_frame_block(frame: dict, trace, game_log, frame_idx: int):
 
     # ── Center: Kitchen grid + score chart ──
     with center:
-        grid_html = _render_oc_grid_html(frame)
-        if grid_html:
-            st.markdown(grid_html, unsafe_allow_html=True)
+        # Prefer rendered image from original overcooked_ai visualizer
+        frame_img = frame.get("frame_image")
+        workspace_path = Path(st.session_state.get("_workspace", "workspace/overcooked"))
+        if frame_img and (workspace_path / str(frame_img)).exists():
+            st.image(str(workspace_path / str(frame_img)), use_container_width=True)
         else:
-            st.caption("(no grid data)")
+            grid_html = _render_oc_grid_html(frame)
+            if grid_html:
+                st.markdown(grid_html, unsafe_allow_html=True)
+            else:
+                st.caption("(no grid data)")
         st.caption("🧅 onion · 🍲 pot · 🍽 plates · 🎯 goal")
         if game_log is not None and "score" in game_log.columns:
             fig = go.Figure()

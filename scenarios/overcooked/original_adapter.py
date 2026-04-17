@@ -252,6 +252,27 @@ class OriginalAdapter:
         missing = 3 - n
         return missing * 8 + 20 + 10  # gather + cook + plate+deliver
 
+    def render_state_image(self) -> bytes:
+        """Render the current state as a PNG image using overcooked_ai's visualizer.
+        Returns PNG bytes suitable for st.image() or saving to file."""
+        import io
+        import pygame
+        from PIL import Image
+        from overcooked_ai_py.visualization.state_visualizer import StateVisualizer
+
+        if not hasattr(self, "_visualizer"):
+            self._visualizer = StateVisualizer()
+
+        surface = self._visualizer.render_state(
+            self._env.state, grid=self._mdp.terrain_mtx
+        )
+        raw = pygame.image.tostring(surface, "RGBA")
+        w, h = surface.get_size()
+        img = Image.frombytes("RGBA", (w, h), raw)
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        return buf.getvalue()
+
     def run_oracle_episode(self) -> dict:
         """Run a full episode with GreedyHumanModel agents. Returns {score, deliveries, steps}."""
         self.reset()

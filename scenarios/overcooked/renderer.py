@@ -76,7 +76,7 @@ def render_grid_visual(state: GameState) -> str:
 # ── Game log (JSONL for Streamlit replay) ────────────────────────────────
 
 
-def log_game_state(path: Path, state: GameState, event: str = "", worker_actions: dict | None = None):
+def log_game_state(path: Path, state: GameState, event: str = "", worker_actions: dict | None = None, frame_image: str | None = None):
     """Append one JSON line per macro round for Streamlit replay.
     Includes full grid layout so the viz can draw the kitchen."""
     record = {
@@ -101,6 +101,7 @@ def log_game_state(path: Path, state: GameState, event: str = "", worker_actions
         "plate_positions": [{"x": p.x, "y": p.y} for p in state.plate_pile_positions],
         "goal_positions": [{"x": p.x, "y": p.y} for p in state.goal_positions],
         "worker_actions": worker_actions or {},
+        "frame_image": frame_image,
     }
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
