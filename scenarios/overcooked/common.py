@@ -50,14 +50,15 @@ class PotState:
     ingredients: int = 0
     cooking_timer: int = -1
     cooked: bool = False
+    cooking: bool = False  # explicit flag from env (don't derive from timer)
 
     @property
     def is_idle(self) -> bool:
-        return self.ingredients == 0 and not self.cooked and self.cooking_timer < 0
+        return self.ingredients == 0 and not self.cooked and not self.cooking
 
     @property
     def is_cooking(self) -> bool:
-        return self.cooking_timer > 0
+        return self.cooking
 
     @property
     def is_ready(self) -> bool:

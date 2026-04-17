@@ -128,9 +128,11 @@ def render_global(state: GameState) -> str:
             status = "READY"
         elif p.is_cooking:
             status = f"COOKING ({p.cooking_timer} steps left)"
+        elif p.ingredients >= 3:
+            status = "FULL 3/3 — INTERACT with pot to START COOKING!"
         elif p.ingredients > 0:
             need = 3 - p.ingredients
-            status = f"{p.ingredients}/3 onions (NEED {need} MORE to start cooking!)"
+            status = f"{p.ingredients}/3 onions (NEED {need} MORE)"
         else:
             status = "EMPTY (needs 3 onions)"
         pot_parts.append(f"P{i}({p.pos.x},{p.pos.y}) {status}")
@@ -221,6 +223,8 @@ def render_agent_view(state: GameState, agent_id: int) -> str:
             nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) ✅READY — pick up with plate!")
         elif p.is_cooking:
             nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) COOKING ({p.cooking_timer} steps left)")
+        elif p.ingredients >= 3:
+            nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) FULL 3/3 — INTERACT to START COOKING!")
         elif p.ingredients > 0:
             need = 3 - p.ingredients
             nearby.append(f"pot_{i}({p.pos.x},{p.pos.y}) {p.ingredients}/3 onions — NEED {need} MORE!")

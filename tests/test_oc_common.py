@@ -18,7 +18,9 @@ def test_pot_state_lifecycle():
     assert p.is_idle
     p.ingredients = 3
     p.cooking_timer = 5
+    p.cooking = True
     assert p.is_cooking
     p.cooking_timer = 0
+    p.cooking = False
     p.cooked = True
     assert p.is_ready

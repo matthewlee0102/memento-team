@@ -162,6 +162,7 @@ class OriginalAdapter:
             cooking_timer = -1
             cooked = False
 
+            cooking = False
             soup = state.get_object(loc) if state.has_object(loc) else None
             if soup and hasattr(soup, "ingredients"):
                 ingredients = len(soup.ingredients)
@@ -169,11 +170,12 @@ class OriginalAdapter:
                     cooked = True
                     cooking_timer = 0
                 elif soup.is_cooking:
-                    cooking_timer = soup.cook_time_remaining if hasattr(soup, "cook_time_remaining") else 0
-            # No soup object → empty (defaults are fine)
+                    cooking = True
+                    cooking_timer = getattr(soup, "cook_time_remaining", 0)
 
             pots.append(PotState(pos=pp, ingredients=ingredients,
-                                 cooking_timer=cooking_timer, cooked=cooked))
+                                 cooking_timer=cooking_timer, cooked=cooked,
+                                 cooking=cooking))
 
         return GameState(
             width=self._width,

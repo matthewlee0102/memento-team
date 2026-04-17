@@ -42,6 +42,11 @@ class MockPlanner:
         target_name = parts[1] if len(parts) > 1 else ""
 
         if "ingredient" in target_name and state.ingredient_positions:
+            # Pick the NEAREST ingredient pile to this agent
+            agent_pos = state.agents[self._current_agent_id].pos if hasattr(self, '_current_agent_id') else None
+            if agent_pos and len(state.ingredient_positions) > 1:
+                return min(state.ingredient_positions,
+                           key=lambda p: abs(p.x - agent_pos.x) + abs(p.y - agent_pos.y))
             return state.ingredient_positions[0]
         if "pot" in target_name and state.pots:
             idx = 0

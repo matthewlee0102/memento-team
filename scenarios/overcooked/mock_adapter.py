@@ -93,6 +93,7 @@ class MockAdapter:
                 pot.cooking_timer -= 1
                 if pot.cooking_timer <= 0:
                     pot.cooked = True
+                    pot.cooking = False
                     pot.cooking_timer = 0
 
         self._step += 1
@@ -132,6 +133,7 @@ class MockAdapter:
                     a.holding = ""
                     if pot.ingredients >= self.config.recipe_size:
                         pot.cooking_timer = self.config.cook_time
+                        pot.cooking = True
                 return
 
         # Pickup cooked dish from pot with plate
@@ -140,6 +142,7 @@ class MockAdapter:
                 a.holding = "dish"
                 pot.ingredients = 0
                 pot.cooked = False
+                pot.cooking = False
                 pot.cooking_timer = -1
                 return
 
@@ -157,7 +160,7 @@ class MockAdapter:
             grid=[row[:] for row in _MOCK_GRID],
             agents=[AgentState(a.agent_id, Position(a.pos.x, a.pos.y), a.direction, a.holding)
                     for a in self._agents],
-            pots=[PotState(Position(p.pos.x, p.pos.y), p.ingredients, p.cooking_timer, p.cooked)
+            pots=[PotState(Position(p.pos.x, p.pos.y), p.ingredients, p.cooking_timer, p.cooked, p.cooking)
                   for p in self._pots],
             recipe=[0] * self.config.recipe_size,
             score=self._score,
