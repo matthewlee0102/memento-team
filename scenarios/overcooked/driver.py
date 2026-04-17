@@ -88,7 +88,8 @@ def run_episode_with_llms(
             img_file = frames_dir / f"step_{state.step:04d}.png"
             img_file.write_bytes(adapter.render_state_image())
             _replan_img = str(img_file.relative_to(game_log_path.parent))
-        log_game_state(game_log_path, state, event=f"replan: {replan_reason}", frame_image=_replan_img)
+        _opt = adapter.min_steps_to_delivery() if hasattr(adapter, "min_steps_to_delivery") else None
+        log_game_state(game_log_path, state, event=f"replan: {replan_reason}", frame_image=_replan_img, optimal_remaining=_opt)
 
         # ── Multi-round planning (K rounds of observe + workboard negotiation) ──
         # Workers see the kitchen and each other's intentions via workboard BEFORE

@@ -286,76 +286,8 @@ def load_game_log(path: Path) -> pd.DataFrame:
     return pd.DataFrame(records)
 
 
-_CELL_VISUAL = {
-    0: ("  ", "#1a1a2e"),    # EMPTY - dark floor
-    1: ("", "#4a4a5a"),       # WALL - grey
-    2: ("🎯", "#2d5a27"),    # GOAL - green
-    3: ("🍲", "#8b4513"),    # POT - brown
-    4: ("🍽", "#6a5acd"),    # PLATE_PILE - purple
-    5: ("🧅", "#daa520"),    # INGREDIENT_PILE - gold
-}
-
 _AGENT_EMOJI = {0: "🧑", 1: "👩", 2: "🧔", 3: "👧"}
 _HOLD_EMOJI = {"ingredient_0": "🧅", "plate": "🍽", "dish": "🍛", "": ""}
-_DIR_SYMBOL = {"→": "→", "←": "←", "↑": "↑", "↓": "↓"}
-
-
-def _render_oc_grid_html(frame: dict) -> str:
-    """Render the kitchen as an HTML table with colored cells and emoji."""
-    grid = frame.get("grid", [])
-    width = frame.get("width", 0)
-    height = frame.get("height", 0)
-    if not grid or not width:
-        return ""
-
-    agent_map = {(a["x"], a["y"]): a for a in frame.get("agents", [])}
-    pot_map = {(p["x"], p["y"]): p for p in frame.get("pots", [])}
-
-    cell_size = 56
-    html = f'<table style="border-collapse:collapse;margin:auto;font-size:20px;">\n'
-    for y in range(height):
-        html += "<tr>"
-        for x in range(width):
-            cell_type = grid[y][x] if y < len(grid) and x < len(grid[y]) else 1
-            emoji, bg = _CELL_VISUAL.get(cell_type, ("?", "#333"))
-            content = emoji
-            title = ""
-
-            # Agent overlay
-            if (x, y) in agent_map:
-                a = agent_map[(x, y)]
-                ae = _AGENT_EMOJI.get(a["id"], "👤")
-                d = a.get("dir", "")
-                hold = a.get("holding", "")
-                he = _HOLD_EMOJI.get(hold, "")
-                content = f"{ae}{d}" + (f"<br><span style='font-size:14px'>{he}</span>" if he else "")
-                title = f'Agent {a["id"]}: holding={hold or "empty"}'
-                bg = "#2a4a7f" if a["id"] == 0 else "#7f2a4a"
-
-            # Pot state overlay
-            if (x, y) in pot_map:
-                p = pot_map[(x, y)]
-                if p.get("cooked"):
-                    content = "🍲✅"
-                    title = "Pot: READY"
-                elif p.get("cooking_timer", -1) > 0:
-                    content = f"🍲{p['cooking_timer']}"
-                    title = f"Pot: cooking {p['cooking_timer']}"
-                elif p.get("ingredients", 0) > 0:
-                    content = f"🍲{p['ingredients']}"
-                    title = f"Pot: {p['ingredients']}/3"
-                else:
-                    content = "🍲"
-                    title = "Pot: empty"
-
-            html += (
-                f'<td style="width:{cell_size}px;height:{cell_size}px;'
-                f'background:{bg};text-align:center;border:1px solid #555;'
-                f'color:white;font-size:18px;" title="{title}">{content}</td>'
-            )
-        html += "</tr>\n"
-    html += "</table>"
-    return html
 
 
 def _render_oc_status(frame: dict) -> str:
@@ -492,8 +424,11 @@ def _render_frame_block(frame: dict, trace, game_log, frame_idx: int):
     with left:
         score = frame.get("score", 0)
         step = frame.get("step", "?")
+        opt = frame.get("optimal_remaining")
         st.markdown(f"### 🏆 {score}")
         st.markdown(f"**⏱ Step {step}**")
+        if opt is not None:
+            st.markdown(f"**🎯 Optimal: {opt} steps to next dish**")
         st.markdown("---")
         for a in frame.get("agents", []):
             hold = a.get("holding") or "empty"
@@ -520,20 +455,14 @@ def _render_frame_block(frame: dict, trace, game_log, frame_idx: int):
         if event:
             st.warning(f"⚡ {event}")
 
-    # ── Center: Kitchen grid + score chart ──
+    # ── Center: Kitchen image + score chart ──
     with center:
-        # Prefer rendered image from original overcooked_ai visualizer
         frame_img = frame.get("frame_image")
         workspace_path = Path(st.session_state.get("_workspace", "workspace/overcooked"))
         if frame_img and (workspace_path / str(frame_img)).exists():
             st.image(str(workspace_path / str(frame_img)), use_container_width=True)
         else:
-            grid_html = _render_oc_grid_html(frame)
-            if grid_html:
-                st.markdown(grid_html, unsafe_allow_html=True)
-            else:
-                st.caption("(no grid data)")
-        st.caption("🧅 onion · 🍲 pot · 🍽 plates · 🎯 goal")
+            st.info("No rendered frame — re-run experiment with original overcooked_ai.")
         if game_log is not None and "score" in game_log.columns:
             fig = go.Figure()
             fig.add_trace(go.Scatter(

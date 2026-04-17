@@ -50,9 +50,11 @@ def make_overcooked_tools(
                     img_file = frames_dir / f"step_{_st.step:04d}.png"
                     img_file.write_bytes(adapter.render_state_image())
                     img_path = str(img_file.relative_to(game_log_path.parent))
+                opt = adapter.min_steps_to_delivery() if hasattr(adapter, "min_steps_to_delivery") else None
                 log_game_state(game_log_path, _st, event=ev,
                                worker_actions={str(agent_id): cmd},
-                               frame_image=img_path)
+                               frame_image=img_path,
+                               optimal_remaining=opt)
             if adapter.get_state().done:
                 break
         state = adapter.get_state()
