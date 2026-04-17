@@ -80,8 +80,15 @@ def run_episode_with_llms(
             f"state: {state_text}\nassignments: {json.dumps([s.description[:100] for s in subtasks])}",
         )
 
-        # Log initial state for this planning window
-        log_game_state(game_log_path, state, event=f"replan: {replan_reason}")
+        # Log initial state for this planning window (with frame image if available)
+        _replan_img = None
+        if hasattr(adapter, "render_state_image"):
+            frames_dir = game_log_path.parent / "frames"
+            frames_dir.mkdir(exist_ok=True)
+            img_file = frames_dir / f"step_{state.step:04d}.png"
+            img_file.write_bytes(adapter.render_state_image())
+            _replan_img = str(img_file.relative_to(game_log_path.parent))
+        log_game_state(game_log_path, state, event=f"replan: {replan_reason}", frame_image=_replan_img)
 
         # ── Multi-round planning (K rounds of observe + workboard negotiation) ──
         # Workers see the kitchen and each other's intentions via workboard BEFORE
