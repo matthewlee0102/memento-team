@@ -154,8 +154,7 @@ class OriginalAdapter:
             holding = _held_to_str(p.held_object)
             agents.append(AgentState(agent_id=i, pos=pos, direction=direction, holding=holding))
 
-        # Pots — directly readable!
-        pot_states_dict = self._mdp.get_pot_states(state)
+        # Pots — read directly from SoupState object at pot location
         pots = []
         for pp in self._pot_positions:
             loc = (pp.x, pp.y)
@@ -163,21 +162,15 @@ class OriginalAdapter:
             cooking_timer = -1
             cooked = False
 
-            if loc in pot_states_dict.get("onion", []):
-                # Count onions in pot
-                soup = state.get_object(loc)
-                if soup:
-                    ingredients = len(soup.ingredients) if hasattr(soup, 'ingredients') else 0
-            elif loc in pot_states_dict.get("cooking", []):
-                soup = state.get_object(loc)
-                if soup:
-                    ingredients = len(soup.ingredients) if hasattr(soup, 'ingredients') else 3
-                    cooking_timer = soup.cook_time - soup._cooking_tick if hasattr(soup, '_cooking_tick') else 0
-            elif loc in pot_states_dict.get("ready", []):
-                ingredients = 3
-                cooked = True
-                cooking_timer = 0
-            # "empty" → default values are fine
+            soup = state.get_object(loc) if state.has_object(loc) else None
+            if soup and hasattr(soup, "ingredients"):
+                ingredients = len(soup.ingredients)
+                if soup.is_ready:
+                    cooked = True
+                    cooking_timer = 0
+                elif soup.is_cooking:
+                    cooking_timer = soup.cook_time_remaining if hasattr(soup, "cook_time_remaining") else 0
+            # No soup object → empty (defaults are fine)
 
             pots.append(PotState(pos=pp, ingredients=ingredients,
                                  cooking_timer=cooking_timer, cooked=cooked))
