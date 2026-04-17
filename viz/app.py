@@ -541,13 +541,17 @@ def _run_experiment_realtime(trace):
                     with frame_ph.container():
                         gcol, pcol = st.columns([3, 2])
                         with gcol:
-                            html = _render_oc_grid_html(frame)
-                            if html:
-                                st.markdown(html, unsafe_allow_html=True)
+                            frame_img = frame.get("frame_image")
+                            ws = Path(st.session_state.get("_workspace", "workspace/overcooked"))
+                            if frame_img and (ws / str(frame_img)).exists():
+                                st.image(str(ws / str(frame_img)), use_container_width=True)
                             st.markdown(_render_oc_status(frame))
                         with pcol:
                             st.metric("Frames", last_count)
                             st.metric("Step", frame.get("step", "?"))
+                            opt = frame.get("optimal_remaining")
+                            if opt is not None:
+                                st.metric("Optimal remaining", f"{opt} steps")
                             if frame.get("event"):
                                 st.warning(frame["event"])
             except (json.JSONDecodeError, IndexError):
