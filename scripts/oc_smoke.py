@@ -19,14 +19,17 @@ def main() -> None:
     load_dotenv()
     config = OvercookedConfig(
         layout="cramped_room",
-        max_steps=100,  # shorter for smoke
+        max_steps=400,  # 长一点：希望看到 ≥2 次 delivery + workboard 门控双路径
         n_agents=2,
         cook_time=20,
         recipe_size=3,
         stuck_threshold=10,
     )
     workspace = Path("workspace/overcooked").resolve()
-    result = run_episode(config=config, workspace=workspace)
+    result = run_episode(
+        config=config, workspace=workspace,
+        reset_orch_log=True, reset_scratches=True,  # clean per-run output for smoke
+    )
     print("=" * 60)
     print(f"Score: {result['score']}")
     print(f"Steps: {result['steps']}")

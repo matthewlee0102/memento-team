@@ -48,6 +48,15 @@ COOK_WORKER = Role(
         "  read/edit_workboard  team plan coordination\n"
         "  read/write_scratch   your private notes across rounds\n\n"
 
+        "=== WORKBOARD PROTOCOL (IMPORTANT) ===\n"
+        "Before your FIRST do_plan in a turn, call edit_workboard to update your\n"
+        "section (`agent_<your_id>`) with: (a) what you intend to do this turn,\n"
+        "(b) what you expect the kitchen state to look like after. This helps\n"
+        "your teammate avoid colliding with you. Keep it ≤ 2 short lines.\n"
+        "After finishing your turn, edit_workboard once more to summarize what\n"
+        "actually happened. Use a stable section header `agent_<your_id>` so\n"
+        "you overwrite your own notes (don't accumulate).\n\n"
+
         "IMPORTANT: After EVERY do_plan, call observe to check the result.\n"
         "When done or stuck, respond final='done'.\n"
     ),

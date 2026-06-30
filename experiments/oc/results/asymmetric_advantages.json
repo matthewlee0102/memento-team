@@ -1,0 +1,62 @@
+{
+  "config": {
+    "name": "asymmetric_advantages",
+    "description": "Each agent has natural specialty \u2014 role assignment matters.",
+    "random_seeds": [
+      0,
+      1,
+      2
+    ],
+    "llm_seeds": [
+      42
+    ],
+    "config": {
+      "layout": "asymmetric_advantages",
+      "max_steps": 200,
+      "n_agents": 2,
+      "cook_time": 20,
+      "recipe_size": 3,
+      "delivery_reward": 20.0
+    }
+  },
+  "results": {
+    "oracle": [
+      {
+        "score": 120,
+        "deliveries": 6,
+        "steps": 200,
+        "max_steps": 200
+      }
+    ],
+    "random": [
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      },
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      },
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      }
+    ],
+    "bilevel_llm": [
+      {
+        "score": 40,
+        "steps": 200,
+        "deliveries": 2,
+        "replans": 10,
+        "elapsed_sec": 434.9130952358246
+      }
+    ]
+  },
+  "elapsed_sec": 435.0100359916687
+}

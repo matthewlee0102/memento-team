@@ -1,0 +1,687 @@
+{
+  "model": "MiniMax-M2.7",
+  "variant": "algorithm_complete",
+  "ablation": {
+    "name": "algorithm_complete",
+    "write_gate": "no_gate",
+    "last_k": 10,
+    "best_window": null,
+    "clear_workboard_per_round": false,
+    "enable_workboard_hook": true,
+    "reset_scratches_at_start": false,
+    "reset_orch_log_at_start": false,
+    "worker_blind": false,
+    "gate_workboard_writes": true,
+    "strategy_reads_workboard": true
+  },
+  "config": {
+    "name": "many",
+    "T": 20,
+    "description": "N=6 agents, widest cap=9. More choices, larger exploration cost.",
+    "n_agents": 6,
+    "max_actions": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      9
+    ],
+    "budget": 1.0,
+    "x_max": 10,
+    "cap_schedule": null
+  },
+  "seed": 42,
+  "summary": {
+    "total_reward": 176.1,
+    "optimal_total": 180.0,
+    "final_regret": 3.9000000000000057,
+    "n_rounds_recorded": 20,
+    "n_rounds_gated_in": 20
+  },
+  "rows": [
+    {
+      "t": 0,
+      "tau": [
+        0.16666666666666669,
+        0.16666666666666669,
+        0.16666666666666669,
+        0.16666666666666669,
+        0.16666666666666669,
+        0.16666666666666669
+      ],
+      "x_input": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 5.5,
+      "regret": 3.5,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 1
+    },
+    {
+      "t": 1,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.9
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 8.799999999999999,
+      "regret": 0.20000000000000107,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 2
+    },
+    {
+      "t": 2,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.9
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 8.799999999999999,
+      "regret": 0.20000000000000107,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 2
+    },
+    {
+      "t": 3,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 2
+    },
+    {
+      "t": 4,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 2
+    },
+    {
+      "t": 5,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 4
+    },
+    {
+      "t": 6,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 5
+    },
+    {
+      "t": 7,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 5
+    },
+    {
+      "t": 8,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 5
+    },
+    {
+      "t": 9,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 5
+    },
+    {
+      "t": 10,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 5
+    },
+    {
+      "t": 11,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 5
+    },
+    {
+      "t": 12,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 6
+    },
+    {
+      "t": 13,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 6
+    },
+    {
+      "t": 14,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 6
+    },
+    {
+      "t": 15,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 6
+    },
+    {
+      "t": 16,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 6
+    },
+    {
+      "t": 17,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 6
+    },
+    {
+      "t": 18,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 6
+    },
+    {
+      "t": 19,
+      "tau": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "x_effective": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "reward": 9.0,
+      "regret": 0.0,
+      "optimal": 9.0,
+      "gated_in_orch_log": true,
+      "j_workboard": 6
+    }
+  ],
+  "elapsed_sec": 531.5757577419281,
+  "error": null,
+  "workspace": "/Users/leo/\u9879\u76ee/memento-team/workspace/rc_ablation/MiniMax-M2.7/algorithm_complete/many/seed_42"
+}

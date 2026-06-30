@@ -21,6 +21,30 @@ from scenarios.overcooked.strategy import OvercookedStrategy
 from scenarios.overcooked.tools import make_overcooked_tools
 
 
+def _steps_to_delivery(adapter):
+    """Resolve min-steps-to-delivery in preference order:
+
+    1. Ground-truth lookup table (deterministic, exact) — `gt_steps_to_delivery()`,
+       requires `adapter.load_ground_truth_table(...)` to have been called.
+    2. GreedyHumanModel rollout — `min_steps_to_delivery()`,  fallback when no
+       GT table is loaded.  KNOWN ISSUE: stochastic + stateful, ±20 step noise.
+
+    Returns int (≥1) when a delivery is reachable, else None.
+    Treats the legacy `-1` sentinel as None to spare downstream code that
+    historically negated it into J=+1.
+    """
+    if hasattr(adapter, "gt_steps_to_delivery"):
+        v = adapter.gt_steps_to_delivery()
+        if v is not None:
+            return v
+    if hasattr(adapter, "min_steps_to_delivery"):
+        v = adapter.min_steps_to_delivery()
+        if v is None or v < 0:
+            return None
+        return v
+    return None
+
+
 def run_episode_with_llms(
     adapter,
     planner,
@@ -31,6 +55,8 @@ def run_episode_with_llms(
     log_filename: str = ".orchestrator-log.md",
     workboard_filename: str = ".workboard.md",
     scratch_prefix: str = ".agent-",
+    reset_orch_log: bool = False,
+    reset_scratches: bool = False,
 ) -> dict:
     """Run one full Overcooked episode. Returns {score, steps, deliveries, replans}.
 
@@ -50,6 +76,16 @@ def run_episode_with_llms(
         for i in range(config.n_agents)
     ]
 
+    # Optional fresh-start: persistent memories normally accumulate across runs
+    # (algorithm's slow-timescale strategy evolution). For test/debug runs that
+    # want clean output, callers can reset these explicitly. `overwrite` bypasses
+    # the persistent guard since the caller is asking for a clean slate.
+    if reset_orch_log:
+        orch_log.overwrite("")
+    if reset_scratches:
+        for s in scratches:
+            s.overwrite("")
+
     game_log_path = workspace / "game_log.jsonl"
     if game_log_path.exists():
         game_log_path.unlink()
@@ -62,6 +98,13 @@ def run_episode_with_llms(
     replan_reason = "episode start"
     n_replans = 0
     n_deliveries = 0
+
+    # Gated-ascent (Algorithm: Bilevel Coordinated Reflection):
+    # J(m_e) proxy = -gap_to_optimal_steps. We only commit a reflection to
+    # orch_log (m_o) when actual delivery steps shrink the gap vs history best.
+    best_delivery_gap: int | None = None
+    optimal_at_replan: int | None = None
+    step_at_replan: int = 0
 
     while not state.done:
         # Orchestrator plans (or replans)
@@ -88,8 +131,11 @@ def run_episode_with_llms(
             img_file = frames_dir / f"step_{state.step:04d}.png"
             img_file.write_bytes(adapter.render_state_image())
             _replan_img = str(img_file.relative_to(game_log_path.parent))
-        _opt = adapter.min_steps_to_delivery() if hasattr(adapter, "min_steps_to_delivery") else None
+        _opt = _steps_to_delivery(adapter)
         log_game_state(game_log_path, state, event=f"replan: {replan_reason}", frame_image=_replan_img, optimal_remaining=_opt)
+        # Snapshot for gated-ascent comparison at next delivery
+        optimal_at_replan = _opt if (_opt is not None and _opt > 0) else None
+        step_at_replan = state.step
 
         # ── Multi-round planning (K rounds of observe + workboard negotiation) ──
         # Workers see the kitchen and each other's intentions via workboard BEFORE
@@ -157,6 +203,16 @@ def run_episode_with_llms(
                 )
 
                 sub = subtasks[agent_id] if agent_id < len(subtasks) else subtasks[-1]
+
+                # ── Per-turn gated-ascent for workboard (Algorithm Phase II) ──
+                # Snapshot workboard text + J = -min_steps_to_delivery() before
+                # the worker acts. After the turn, accept the worker's workboard
+                # writes only if J strictly ascended (gap to optimal shrunk).
+                # The env action itself is irrevocable; only the markdown notes
+                # get rolled back when the action didn't help.
+                wb_snapshot = workboard.read()
+                j_before = _steps_to_delivery(adapter)
+
                 result = worker.run(sub.description)
 
                 # Extract the last do_plan cmd from worker's steps
@@ -168,11 +224,62 @@ def run_episode_with_llms(
 
                 state = adapter.get_state()
 
+                # Evaluate J after the turn. Lower min_steps = higher J.
+                # If the worker modified the workboard but the gap didn't shrink,
+                # discard the writes (rollback to snapshot). Skip the gate when
+                # we can't compute J (mock adapters) or the env can't reach a
+                # delivery (j == -1).
+                if j_before is not None and j_before > 0:
+                    j_after = _steps_to_delivery(adapter)
+                    wb_after = workboard.read()
+                    if wb_after != wb_snapshot:
+                        if j_after is not None and j_after > 0 and j_after < j_before:
+                            print(
+                                f"workboard gated-write OK: agent={agent_id} "
+                                f"j_before={j_before} j_after={j_after}",
+                                file=sys.stderr,
+                            )
+                        else:
+                            workboard.overwrite(wb_snapshot)
+                            print(
+                                f"workboard gated-write discarded: agent={agent_id} "
+                                f"j_before={j_before} j_after={j_after} (no ascent)",
+                                file=sys.stderr,
+                            )
+
             # After all workers acted, check events
             state = adapter.get_state()
             if state.score > n_deliveries * config.delivery_reward:
                 new_deliveries = int(state.score / config.delivery_reward) - n_deliveries
                 n_deliveries += new_deliveries
+
+                # ── Gated-ascent reflection write (Algorithm Phase III) ──
+                # Compare actual delivery steps vs oracle-optimal at replan.
+                # Only commit the reflection to orch_log when the gap shrinks
+                # (J strictly ascends); otherwise discard to filter noisy plans.
+                if optimal_at_replan is not None:
+                    actual_steps = max(1, state.step - step_at_replan)
+                    gap = actual_steps - optimal_at_replan
+                    prev_best_str = (
+                        str(best_delivery_gap) if best_delivery_gap is not None else "inf"
+                    )
+                    if best_delivery_gap is None or gap < best_delivery_gap:
+                        orch_log.append(
+                            f"OC reflection step={state.step} delivery#{n_deliveries} [gated-write OK]",
+                            (
+                                f"actual_steps={actual_steps}, optimal={optimal_at_replan}, "
+                                f"gap={gap} (prev_best={prev_best_str}). "
+                                f"Successful assignments: "
+                                f"{json.dumps([s.description[:120] for s in subtasks])}"
+                            ),
+                        )
+                        best_delivery_gap = gap
+                    else:
+                        print(
+                            f"gated-write discarded: gap={gap} >= best_gap={prev_best_str}",
+                            file=sys.stderr,
+                        )
+
                 replan_reason = f"delivery completed (total: {n_deliveries})"
 
             # Smart stuck detection:
@@ -205,6 +312,8 @@ def run_episode(
     config: OvercookedConfig,
     workspace: Path | str = "workspace/overcooked",
     trace_path: Path | str | None = None,
+    reset_orch_log: bool = False,
+    reset_scratches: bool = False,
 ) -> dict:
     """Convenience wrapper with LiteLLM + real or mock adapter."""
     workspace = Path(workspace)
@@ -221,6 +330,11 @@ def run_episode(
         from scenarios.overcooked.planner import MockPlanner
         adapter = OriginalAdapter(config)
         planner = MockPlanner(adapter)
+        # Auto-load ground-truth V table if one exists for this layout.
+        gt_path = Path("experiments/oc/ground_truth") / f"{config.layout}.pkl"
+        if gt_path.exists():
+            n = adapter.load_ground_truth_table(gt_path)
+            print(f"Loaded GT V table from {gt_path} ({n:,} entries)", file=sys.stderr)
         print("Using original overcooked_ai environment", file=sys.stderr)
     except ImportError:
         try:
@@ -254,4 +368,6 @@ def run_episode(
         orch_llm=LiteLLM(trace_path=trace_path, tag="orchestrator"),
         make_worker_llm=_make_worker_llm,
         workspace=workspace,
+        reset_orch_log=reset_orch_log,
+        reset_scratches=reset_scratches,
     )

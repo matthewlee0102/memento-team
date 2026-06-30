@@ -11,3 +11,13 @@ eval/reports/
 
 # Smoke-test artifacts (milestone 1 + 2)
 workspace/
+
+# Large derived artifacts — never commit (2GB+ V-tables, run dirs, OS junk)
+experiments/*/ground_truth/
+*.pkl
+*.pkl.partial*
+.DS_Store
+swe_pilot/
+logs/
+gold.*.json
+experiments/swe/results/

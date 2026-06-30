@@ -1,0 +1,62 @@
+{
+  "config": {
+    "name": "centre_pots",
+    "description": "Central pots, shared-resource contention.",
+    "random_seeds": [
+      0,
+      1,
+      2
+    ],
+    "llm_seeds": [
+      42
+    ],
+    "config": {
+      "layout": "centre_pots",
+      "max_steps": 200,
+      "n_agents": 2,
+      "cook_time": 20,
+      "recipe_size": 3,
+      "delivery_reward": 20.0
+    }
+  },
+  "results": {
+    "oracle": [
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      }
+    ],
+    "random": [
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      },
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      },
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      }
+    ],
+    "bilevel_llm": [
+      {
+        "score": 20,
+        "steps": 200,
+        "deliveries": 1,
+        "replans": 3,
+        "elapsed_sec": 458.90005326271057
+      }
+    ]
+  },
+  "elapsed_sec": 459.1131899356842
+}

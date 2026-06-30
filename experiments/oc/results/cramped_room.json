@@ -1,0 +1,62 @@
+{
+  "config": {
+    "name": "cramped_room",
+    "description": "Tiny kitchen, collisions matter most.",
+    "random_seeds": [
+      0,
+      1,
+      2
+    ],
+    "llm_seeds": [
+      42
+    ],
+    "config": {
+      "layout": "cramped_room",
+      "max_steps": 200,
+      "n_agents": 2,
+      "cook_time": 20,
+      "recipe_size": 3,
+      "delivery_reward": 20.0
+    }
+  },
+  "results": {
+    "oracle": [
+      {
+        "score": 100,
+        "deliveries": 5,
+        "steps": 200,
+        "max_steps": 200
+      }
+    ],
+    "random": [
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      },
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      },
+      {
+        "score": 0,
+        "deliveries": 0,
+        "steps": 200,
+        "max_steps": 200
+      }
+    ],
+    "bilevel_llm": [
+      {
+        "score": 20,
+        "steps": 200,
+        "deliveries": 1,
+        "replans": 7,
+        "elapsed_sec": 7782.936811923981
+      }
+    ]
+  },
+  "elapsed_sec": 7783.778066158295
+}

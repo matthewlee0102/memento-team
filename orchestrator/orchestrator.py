@@ -88,6 +88,7 @@ class Orchestrator:
         scratch_memory: MemoryPort | None = None,
         role_registry: dict[str, Role] | None = None,
         max_parallel: int = 10,
+        clear_workboard_per_round: bool = True,
     ):
         self.llm = llm
         self.worker_factory = worker_factory
@@ -97,6 +98,7 @@ class Orchestrator:
         self.scratch_memory = scratch_memory
         self.role_registry = role_registry or {"default": DEFAULT_ROLE}
         self.max_parallel = max_parallel
+        self.clear_workboard_per_round = clear_workboard_per_round
 
     def _decompose(self, task: str) -> list[Subtask]:
         if self.decompose_strategy is not None:
@@ -121,7 +123,8 @@ class Orchestrator:
         if n_rounds < 1:
             raise ValueError(f"n_rounds must be >= 1, got {n_rounds}")
 
-        self.workboard.clear()
+        if self.clear_workboard_per_round:
+            self.workboard.clear()
         if self.scratch_memory is not None:
             self.scratch_memory.clear()
 

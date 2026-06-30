@@ -1,0 +1,8904 @@
+{
+  "config": {
+    "name": "hard",
+    "T": 20,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "llm_seeds": [
+      42
+    ],
+    "description": "Caps close together [6,7,8]. Optimal R*=8 but uniform also yields 7. Tests precision.",
+    "params": {
+      "n_agents": 3,
+      "max_actions": [
+        6,
+        7,
+        8
+      ],
+      "budget": 1.0,
+      "x_max": 10,
+      "cap_schedule": null
+    },
+    "R_star_t0": 8.0
+  },
+  "results": {
+    "oracle": [
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ]
+    ],
+    "uniform": [
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        }
+      ]
+    ],
+    "random": [
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.48643966542559314,
+            0.3708883441488609,
+            0.142671990425546
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.656232324999953,
+          "regret": 1.3437676750000467,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.19524738952534362,
+            0.466517211396229,
+            0.33823539907842737
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.1429880095530836,
+          "regret": 0.8570119904469164,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.6028833122998029,
+            0.14227025030617244,
+            0.2548464373940248
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.651963125094222,
+          "regret": 1.3480368749057776,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.22080943592622365,
+            0.6020142868852574,
+            0.17717627718851903
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.956366841262296,
+          "regret": 1.0436331587377037,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.12242678518747485,
+            0.5213420332561464,
+            0.3562311815563788
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.233804396368904,
+          "regret": 0.766195603631096,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.04268490450516701,
+            0.3560260457202256,
+            0.6012890497746074
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.55860414526944,
+          "regret": 0.4413958547305601,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.3813708720604393,
+            0.5334275129055372,
+            0.08520161503402342
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.703830742973584,
+          "regret": 1.296169257026416,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.27541896390111265,
+            0.48214982255617816,
+            0.24243121354270916
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.967012249641597,
+          "regret": 1.0329877503584033,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.4860500172593235,
+            0.08074338938922294,
+            0.43320659335145356
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.94715657609213,
+          "regret": 1.05284342390787,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.13910842849004884,
+            0.3598945255911266,
+            0.5009970459188245
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.361888617428775,
+          "regret": 0.6381113825712248,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.2193736395839392,
+            0.6784954137249023,
+            0.10213094669115856
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.8827573071072194,
+          "regret": 1.1172426928927806,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.6687628180374612,
+            0.3254526510747252,
+            0.005784530887813618
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.337021712850353,
+          "regret": 1.662978287149647,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.36104493383358904,
+            0.14444697396267628,
+            0.4945080922037347
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.133463158370146,
+          "regret": 0.8665368416298538,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.6181080690442933,
+            0.0006407410047529725,
+            0.3812511899509538
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.763143120906661,
+          "regret": 1.236856879093339,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.750289840381588,
+            0.10375043900019724,
+            0.14595972061821483
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.395669880236627,
+          "regret": 1.6043301197633726,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.6605666607362651,
+            0.06853043725736205,
+            0.27090290200637285
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.610336241270108,
+          "regret": 1.389663758729892,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.051187723183133395,
+            0.6436088579622896,
+            0.3052034188545771
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.254015695671445,
+          "regret": 0.7459843043285552,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.5585389899627149,
+            0.07883941549546516,
+            0.36262159454182
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.804082604579106,
+          "regret": 1.195917395420894,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.20116659064188044,
+            0.7660763422902841,
+            0.032757067067835564
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.831590476425956,
+          "regret": 1.1684095235740442,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.28413343305209965,
+            0.43474379777675615,
+            0.28112276917114426
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.996989336119045,
+          "regret": 1.0030106638809553,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.041613424378042,
+            0.5422355227112559,
+            0.41615105291070215
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.374537628532661,
+          "regret": 0.6254623714673393,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.18690951630637503,
+            0.4342032253746781,
+            0.37888725831894693
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.191977742012572,
+          "regret": 0.8080222579874281,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.38942622484644385,
+            0.5741712458628137,
+            0.036402529290742516
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.646976304444299,
+          "regret": 1.3530236955557013,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.01197112078147832,
+            0.7520013712761385,
+            0.23602750794238314
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.224056387160904,
+          "regret": 0.7759436128390957,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.7083240519584536,
+            0.0010394520104228496,
+            0.2906364960311236
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.58231244407267,
+          "regret": 1.4176875559273299,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.28771317531327145,
+            0.05845683965450006,
+            0.6538299850322286
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.3661168097189575,
+          "regret": 0.6338831902810425,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.9760541326009611,
+            0.013087687388355309,
+            0.01085818001068363
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.034804047409723,
+          "regret": 1.9651959525902774,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.1920721015118219,
+            0.6896745848395289,
+            0.11825331364864919
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.926181212136828,
+          "regret": 1.0738187878631722,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.2969847634167248,
+            0.6671611351882112,
+            0.035854101395064036
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.73886933797834,
+          "regret": 1.2611306620216602,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.16581790363019988,
+            0.38111564451773217,
+            0.453066451852068
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.287248548221869,
+          "regret": 0.7127514517781313,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.3425260040606146,
+            0.33879868507448324,
+            0.3186753108649022
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.976149306804288,
+          "regret": 1.0238506931957119,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.6284234830086287,
+            0.3493946867650537,
+            0.02218183022631759
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.393758347217688,
+          "regret": 1.6062416527823116,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.49679626103990404,
+            0.22220634452816715,
+            0.2809973944319288
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.784201133392024,
+          "regret": 1.215798866607976,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.029091624509338675,
+            0.6928727247185154,
+            0.2780356507721459
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.248944026262807,
+          "regret": 0.7510559737371931,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.07112095808414681,
+            0.2232836047467262,
+            0.705595437169127
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.634474479084981,
+          "regret": 0.36552552091501944,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.2731971787294274,
+            0.6061803463807804,
+            0.12062247488979226
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.847425296160366,
+          "regret": 1.1525747038396341,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.5464161984321612,
+            0.3421220855619991,
+            0.11146171600583993
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.5650455175736795,
+          "regret": 1.4349544824263205,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.1807972397392011,
+            0.4370616988966381,
+            0.38214106136416076
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.20134382162496,
+          "regret": 0.7986561783750403,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.43227200992439957,
+            0.5461467113071837,
+            0.021581278768416763
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.589309268844018,
+          "regret": 1.4106907311559818,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.11539379634701681,
+            0.66258605619336,
+            0.22202014745962315
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.106626351112606,
+          "regret": 0.893373648887394,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.5092027754545573,
+            0.48130966616808574,
+            0.009487558377357016
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.500284782922801,
+          "regret": 1.499715217077199,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.02749929622335665,
+            0.5596011825182335,
+            0.4128995212584098
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.385400225035053,
+          "regret": 0.6145997749649474,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.46016922383355896,
+            0.15300948327219227,
+            0.3868212928942487
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.926652069060689,
+          "regret": 1.0733479309393106,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.4723312902116225,
+            0.4404172417065124,
+            0.08725146808186512
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.614920177870243,
+          "regret": 1.3850798221297573,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.2399878573596541,
+            0.21306558009483095,
+            0.546946562545515
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.3069587051858615,
+          "regret": 0.6930412948141385,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.5826761860304943,
+            0.33034078450031934,
+            0.08698302946918632
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.504306843438692,
+          "regret": 1.495693156561308,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.627817255374101,
+            0.3331546269573236,
+            0.03902811766857542
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.411210862294475,
+          "regret": 1.5887891377055254,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.026847844403656562,
+            0.6032553415451934,
+            0.36989681405114994
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.3430489696474925,
+          "regret": 0.6569510303525075,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.1386579900661523,
+            0.6449621314969766,
+            0.21637987843687106
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.077721888370718,
+          "regret": 0.9222781116292822,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.7369250015862895,
+            0.24143060828034518,
+            0.02164439013336534
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.284719388547076,
+          "regret": 1.7152806114529238,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.3135871667125167,
+            0.11721212508577597,
+            0.5692007082017074
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.255613541489192,
+          "regret": 0.7443864585108084,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.8337034999588138,
+            0.1410696138937696,
+            0.025226886147416583
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.191523386188603,
+          "regret": 1.808476613811397,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.4342120452804775,
+            0.3088268462125859,
+            0.2569611085069365
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.822749063226459,
+          "regret": 1.1772509367735413,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.4415338346093792,
+            0.2680369105603838,
+            0.290429254830237
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.848895420220858,
+          "regret": 1.1511045797791422,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.05695413106437596,
+            0.5168199255876386,
+            0.4262259433479854
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.369271812283609,
+          "regret": 0.6307281877163913,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.06201998645555029,
+            0.4948623696397559,
+            0.44311764390469394
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.3810976574491445,
+          "regret": 0.6189023425508555,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.30215372093903886,
+            0.3690427760520196,
+            0.3288035030089415
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.026649782069903,
+          "regret": 0.973350217930097,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.5110820378247931,
+            0.13721456669492318,
+            0.3517033954802837
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.84062135765549,
+          "regret": 1.1593786423445103,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.08950247002892456,
+            0.4393405789685971,
+            0.47115695100247845
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.3816544809735545,
+          "regret": 0.6183455190264455,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.1550358238226841,
+            0.21036773602476885,
+            0.6345964401525471
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.479560616329864,
+          "regret": 0.5204393836701362,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.17885077642340527,
+            0.5171237116508167,
+            0.304025511925778
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.125174735502372,
+          "regret": 0.8748252644976278,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.46853608430392585,
+            0.49717661176542793,
+            0.03428730393064622
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.565751219626719,
+          "regret": 1.4342487803732809,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.006222124360955616,
+            0.8528484530559403,
+            0.14092942258310415
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.134707298222149,
+          "regret": 0.8652927017778511,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.042122542520662096,
+            0.8576411017496258,
+            0.10023635572971208
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.058113813209051,
+          "regret": 0.9418861867909492,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.5208102696077989,
+            0.1860775811551278,
+            0.29311214923707346
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.772301879629275,
+          "regret": 1.2276981203707251,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.05107744501159497,
+            0.3152286577707951,
+            0.6336938972176099
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.582616452206015,
+          "regret": 0.41738354779398534,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.2310485671699521,
+            0.42174814006275735,
+            0.34720329276729067
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.116154725597339,
+          "regret": 0.8838452744026606,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.027801300444268748,
+            0.5964850240046913,
+            0.37571367555104
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.347912375106771,
+          "regret": 0.6520876248932286,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.14959519783518535,
+            0.013145971399959152,
+            0.8372588307648555
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.68766363292967,
+          "regret": 0.31233636707032986,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.15925241437577906,
+            0.31567265867932703,
+            0.525074926944894
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.365822512569116,
+          "regret": 0.6341774874308843,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.29160372186337846,
+            0.5913868990626733,
+            0.11700937907394829
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.8254056572105695,
+          "regret": 1.1745943427894305,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.32641957822821877,
+            0.11894039518264697,
+            0.5546400265891344
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.228220448360917,
+          "regret": 0.7717795516390833,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.8946058034146591,
+            0.04345580579240561,
+            0.06193839079293524
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.167332587378276,
+          "regret": 1.8326674126217242,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.05846480780798953,
+            0.8045816826987775,
+            0.13695350949323298
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.078488701685243,
+          "regret": 0.9215112983147566,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.480340763826116,
+            0.17460841095803145,
+            0.3450508252158526
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.8647100613897365,
+          "regret": 1.1352899386102635,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.270949918114858,
+            0.24018497321223534,
+            0.48886510867290667
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.217915190558049,
+          "regret": 0.782084809441951,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.20089465931687264,
+            0.5368734382487292,
+            0.2622319024343982
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.061337243117526,
+          "regret": 0.9386627568824739,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.28450512454979926,
+            0.20880571465916695,
+            0.5066891607910339
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.222184036241235,
+          "regret": 0.7778159637587647,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.3411351640093963,
+            0.05459559287344313,
+            0.6042692431171606
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.263134079107765,
+          "regret": 0.7368659208922352,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.5114311253469574,
+            0.35973122603918245,
+            0.12883764861386016
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.6174065232669035,
+          "regret": 1.3825934767330965,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3051299039850082,
+            0.12339414448822746,
+            0.5714759515267643
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.266346047541756,
+          "regret": 0.7336539524582442,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.22430594580315746,
+            0.0916887539065225,
+            0.68400530029032
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.459699354487162,
+          "regret": 0.5403006455128381,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.44964296093547285,
+            0.28981966108951257,
+            0.2605373779750146
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.810894417039542,
+          "regret": 1.1891055829604582,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.18668352149166076,
+            0.5723465402680991,
+            0.24096993824024013
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.054286416748579,
+          "regret": 0.945713583251421,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.34900083178114283,
+            0.20668932171258972,
+            0.44430984650626754
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0953090147251245,
+          "regret": 0.9046909852748755,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.4349334363521967,
+            0.292674547731261,
+            0.27239201591654216
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.837458579564345,
+          "regret": 1.1625414204356552,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.7334159297199562,
+            0.09782562356655802,
+            0.16875844671348594
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.435342516993531,
+          "regret": 1.564657483006469,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.23306342180760317,
+            0.31111998270962615,
+            0.4558165954827707
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.222753173675168,
+          "regret": 0.7772468263248324,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.6748564996901412,
+            0.02886650419076879,
+            0.29627699611909014
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.62142049642895,
+          "regret": 1.37857950357105,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.5528476118680639,
+            0.34998758427189025,
+            0.09716480386004595
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.544317191991983,
+          "regret": 1.4556828080080173,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.18532982787087734,
+            0.027031737322221302,
+            0.7876384348069014
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.602308606936025,
+          "regret": 0.39769139306397516,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.6355626579268966,
+            0.25132461461001154,
+            0.11311272746309188
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.4775500695361945,
+          "regret": 1.5224499304638055,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.44486431807558036,
+            0.157759158282179,
+            0.3973765236422406
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.952512205566659,
+          "regret": 1.0474877944333407,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.6022501426640544,
+            0.22695355019244118,
+            0.1707963071435044
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.56854616447945,
+          "regret": 1.43145383552055,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.5525259551685083,
+            0.34107441146004136,
+            0.10639963337145036
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.553873678202942,
+          "regret": 1.446126321797058,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.17477723815565663,
+            0.8039995162898459,
+            0.021223245554497443
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.846446007398841,
+          "regret": 1.153553992601159,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.03484947489333408,
+            0.7233338515643091,
+            0.24181667354235684
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.206967198649022,
+          "regret": 0.7930328013509778,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.4198256476174284,
+            0.3497449797862512,
+            0.23042937259632046
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.810603724978892,
+          "regret": 1.1893962750211076,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.8873308733500643,
+            0.03269264791047802,
+            0.07997647873945762
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 6.192645605389393,
+          "regret": 1.8073543946106074,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.1459934298460803,
+            0.6455530902069174,
+            0.20845347994700233
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.062460050100923,
+          "regret": 0.9375399498990769,
+          "optimal": 8.0
+        }
+      ]
+    ],
+    "eps_greedy_0.1": [
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ]
+    ],
+    "bilevel_llm": [
+      [
+        {
+          "t": 0,
+          "tau": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "x_input": [
+            6,
+            10,
+            10
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.0,
+          "regret": 1.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 1,
+          "tau": [
+            0.0,
+            0.1,
+            0.9
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.9,
+          "regret": 0.09999999999999964,
+          "optimal": 8.0
+        },
+        {
+          "t": 2,
+          "tau": [
+            0.0,
+            0.1,
+            0.9
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 7.9,
+          "regret": 0.09999999999999964,
+          "optimal": 8.0
+        },
+        {
+          "t": 3,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 4,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 5,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 6,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 7,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 8,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 9,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 10,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 11,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 12,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 13,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 14,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 15,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 16,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 17,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 18,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        },
+        {
+          "t": 19,
+          "tau": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_input": [
+            6,
+            7,
+            8
+          ],
+          "x_effective": [
+            6,
+            7,
+            8
+          ],
+          "reward": 8.0,
+          "regret": 0.0,
+          "optimal": 8.0
+        }
+      ]
+    ]
+  },
+  "elapsed_sec": 280.56690216064453
+}

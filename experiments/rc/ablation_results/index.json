@@ -1,0 +1,43 @@
+{
+  "models": [
+    "MiniMax-M2.7"
+  ],
+  "n_jobs": 4,
+  "n_ok": 4,
+  "n_fail": 0,
+  "elapsed_sec": 663.0058441162109,
+  "jobs": [
+    {
+      "model": "MiniMax-M2.7",
+      "variant": "algorithm_complete",
+      "config": "easy",
+      "total_reward": 116.73333333333333,
+      "final_regret": 3.2666666666666657,
+      "error": null
+    },
+    {
+      "model": "MiniMax-M2.7",
+      "variant": "algorithm_complete",
+      "config": "hard",
+      "total_reward": 158.8,
+      "final_regret": 1.1999999999999886,
+      "error": null
+    },
+    {
+      "model": "MiniMax-M2.7",
+      "variant": "algorithm_complete",
+      "config": "many",
+      "total_reward": 176.1,
+      "final_regret": 3.9000000000000057,
+      "error": null
+    },
+    {
+      "model": "MiniMax-M2.7",
+      "variant": "algorithm_complete",
+      "config": "drift",
+      "total_reward": 116.73333333333333,
+      "final_regret": 53.266666666666666,
+      "error": null
+    }
+  ]
+}

@@ -99,27 +99,54 @@ class LiteLLM:
         if self.extra_headers is not None:
             kwargs["extra_headers"] = self.extra_headers
 
-        t0 = time.perf_counter()
-        error = None
-        content = ""
-        try:
-            resp = self._litellm.completion(**kwargs)
-            content = resp["choices"][0]["message"]["content"] or ""
-        except Exception as e:  # noqa: BLE001
-            error = f"{type(e).__name__}: {e}"
-            raise
-        finally:
-            if self.trace_path is not None:
-                _trace_append(self.trace_path, {
-                    "ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
-                    "tag": self.tag,
-                    "model": self.model,
-                    "latency_ms": int((time.perf_counter() - t0) * 1000),
-                    "messages": messages,
-                    "response": content,
-                    "error": error,
-                })
-        return LLMResponse(content=content)
+        # Retry on transient errors (504, timeout, empty-response).
+        # Up to 3 attempts total with exponential backoff (2s, 4s).
+        # Tunable via LLM_MAX_RETRIES env var (default 2 extra retries).
+        max_retries = int(os.getenv("LLM_MAX_RETRIES", "2"))
+        attempts = 0
+        last_error: Exception | None = None
+        while True:
+            t0 = time.perf_counter()
+            error: str | None = None
+            content = ""
+            try:
+                resp = self._litellm.completion(**kwargs)
+                content = resp["choices"][0]["message"]["content"] or ""
+            except Exception as e:  # noqa: BLE001
+                error = f"{type(e).__name__}: {e}"
+                last_error = e
+            finally:
+                if self.trace_path is not None:
+                    _trace_append(self.trace_path, {
+                        "ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+                        "tag": self.tag,
+                        "model": self.model,
+                        "latency_ms": int((time.perf_counter() - t0) * 1000),
+                        "messages": messages,
+                        "response": content,
+                        "error": error,
+                        "attempt": attempts,
+                    })
+
+            # Success path: returned non-empty content.
+            if error is None and content.strip():
+                return LLMResponse(content=content)
+
+            # Decide whether to retry.
+            attempts += 1
+            if attempts > max_retries:
+                if last_error is not None:
+                    raise last_error
+                # Exhausted retries on empty content → return the empty string;
+                # caller (strategy) already has uniform fallback.
+                return LLMResponse(content=content)
+
+            backoff = 2.0 * (2 ** (attempts - 1))  # 2s, 4s, 8s...
+            print(
+                f"LLM retry {attempts}/{max_retries} after {error or 'empty response'} (sleep {backoff}s)",
+                file=__import__("sys").stderr,
+            )
+            time.sleep(backoff)
 
 
 _TRACE_LOCK = threading.Lock()

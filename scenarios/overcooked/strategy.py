@@ -25,7 +25,9 @@ The workers know the detailed rules. Your job is to assign WHO does WHAT so the 
 === CURRENT KITCHEN STATE ===
 {state_text}
 
-=== PREVIOUS PLANS & RESULTS ===
+=== PREVIOUS PLANS & GATED REFLECTIONS ===
+(Entries tagged "[gated-write OK]" are reflections from deliveries that
+strictly improved the actual-vs-optimal step gap — prefer their assignments.)
 {history_block}
 
 === REPLAN REASON ===

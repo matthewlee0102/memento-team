@@ -86,6 +86,15 @@ def _safe_json_loads(text: str) -> tuple[Any, str | None]:
                         break
             if end_idx != -1:
                 text = text[start:end_idx + 1]
+            else:
+                # depth never returned to 0 → the object is unclosed, almost always
+                # because the response hit the token limit mid-emit. Give the model
+                # an actionable error instead of a confusing "char 0".
+                return None, (
+                    "JSON object not closed (response likely truncated at the token "
+                    "limit). Emit ONE small, complete action; for large file content "
+                    "make several small edit_file calls instead of one big one."
+                )
 
     try:
         return json.loads(text), None
@@ -175,8 +184,29 @@ class ReactAgent:
                 return AgentResult(final_answer=str(parsed["final"]), steps=steps, stopped_reason="final")
 
             action = parsed.get("action") or {}
+            if not isinstance(action, dict):
+                observation = ("error: 'action' must be an object like "
+                               '{"tool": "<name>", "args": {...}}, got '
+                               f"{type(action).__name__}. Re-emit valid JSON.")
+                steps.append({"thought": thought, "action": None, "observation": observation, "raw": raw})
+                messages.append({"role": "assistant", "content": raw})
+                messages.append({"role": "user", "content": observation})
+                post_info = StepInfo(step_idx=step, raw_response=raw, parsed_action=None, observation=observation)
+                for hook in self._post_hooks:
+                    safe_call_post_hook(hook, post_info)
+                continue
             tool_name = action.get("tool")
             args = action.get("args") or {}
+            if not isinstance(args, dict):
+                observation = (f"error: 'args' must be an object, got {type(args).__name__}. "
+                               "Re-emit with args as a JSON object.")
+                steps.append({"thought": thought, "action": action, "observation": observation, "raw": raw})
+                messages.append({"role": "assistant", "content": raw})
+                messages.append({"role": "user", "content": observation})
+                post_info = StepInfo(step_idx=step, raw_response=raw, parsed_action=action, observation=observation)
+                for hook in self._post_hooks:
+                    safe_call_post_hook(hook, post_info)
+                continue
 
             if tool_name not in tool_map:
                 observation = f"error: unknown tool '{tool_name}'. Available: {list(tool_map)}"

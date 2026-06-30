@@ -36,6 +36,7 @@ dependencies = [
     "jieba>=0.42.1",
     "crawl4ai",
     "watchdog",
+    "datasets>=4.8.5",
 ]
 
 [tool.uv]

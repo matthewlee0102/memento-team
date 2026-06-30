@@ -1,0 +1,371 @@
+{
+  "model": "Kimi-K2.6",
+  "variant": "workboard_off",
+  "ablation": {
+    "name": "workboard_off",
+    "write_gate": "no_gate",
+    "last_k": 10,
+    "best_window": null,
+    "clear_workboard_per_round": true,
+    "enable_workboard_hook": false,
+    "reset_scratches_at_start": false,
+    "reset_orch_log_at_start": false
+  },
+  "config": {
+    "name": "easy",
+    "T": 15,
+    "description": "Wide cap gap [3,5,8]. Optimal R*=8. Should converge in ~2 rounds.",
+    "n_agents": 3,
+    "max_actions": [
+      3,
+      5,
+      8
+    ],
+    "budget": 1.0,
+    "x_max": 10,
+    "cap_schedule": null
+  },
+  "seed": 42,
+  "summary": {
+    "total_reward": 116.7336,
+    "optimal_total": 120.0,
+    "final_regret": 3.2664000000000044,
+    "n_rounds_recorded": 15,
+    "n_rounds_gated_in": 15
+  },
+  "rows": [
+    {
+      "t": 0,
+      "tau": [
+        0.3333,
+        0.3333,
+        0.3334
+      ],
+      "x_input": [
+        10,
+        10,
+        10
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 5.3336,
+      "regret": 2.6664000000000003,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 1,
+      "tau": [
+        0.0,
+        0.1,
+        0.9
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 7.7,
+      "regret": 0.2999999999999998,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 2,
+      "tau": [
+        0.0,
+        0.1,
+        0.9
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 7.7,
+      "regret": 0.2999999999999998,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 3,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 4,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 5,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 6,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 7,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 8,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 9,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 10,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 11,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 12,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 13,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    },
+    {
+      "t": 14,
+      "tau": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "x_input": [
+        3,
+        5,
+        8
+      ],
+      "x_effective": [
+        3,
+        5,
+        8
+      ],
+      "reward": 8.0,
+      "regret": 0.0,
+      "optimal": 8.0,
+      "gated_in_orch_log": true
+    }
+  ],
+  "elapsed_sec": 699.4994387626648,
+  "error": null,
+  "workspace": "/Users/leo/\u9879\u76ee/memento-team/workspace/rc_ablation/Kimi-K2.6/workboard_off/easy/seed_42"
+}

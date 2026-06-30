@@ -44,3 +44,10 @@ class MarkdownMemory:
             return
         with self._lock:
             self.path.write_text("", encoding="utf-8")
+
+    def overwrite(self, text: str) -> None:
+        """Replace the entire file contents with `text`. Used for snapshot/restore
+        rollback (e.g. gated-ascent write rejection). Bypasses `persistent` since
+        callers explicitly provide the text to restore."""
+        with self._lock:
+            self.path.write_text(text, encoding="utf-8")

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import warnings
 from pathlib import Path
+from typing import Optional
 
 from scenarios.overcooked.common import (
     Action, AgentState, CellType, DIRECTION_DELTAS,
@@ -218,6 +219,59 @@ class OriginalAdapter:
             if orig == orig_action:
                 return int(our)
         return int(Action.STAY)
+
+    def load_ground_truth_table(self, path: str | Path) -> int:
+        """Load a precomputed `state_key → min_steps_to_delivery` lookup table
+        (produced by `scenarios/overcooked/ground_truth.py`).  Returns the
+        number of entries loaded.  Idempotent: calling again replaces the
+        previously loaded table.
+        """
+        import pickle
+        with open(path, "rb") as f:
+            data = pickle.load(f)
+        self._gt_table = data["V"]
+        return len(self._gt_table)
+
+    def gt_steps_to_delivery(self) -> Optional[int]:
+        """O(1) ground-truth lookup, requires `load_ground_truth_table()` first.
+
+        Returns None if either (a) no table is loaded, or (b) the current
+        state is outside the precomputed reachable set (e.g. arrived via a
+        path the BFS did not enumerate).
+        """
+        if not hasattr(self, "_gt_table"):
+            return None
+        from scenarios.overcooked.ground_truth import state_key
+        return self._gt_table.get(state_key(self._env.state))
+
+    def astar_steps_to_delivery(self, max_expansions: int = 1_000_000,
+                                max_depth: int | None = None) -> dict:
+        """Ground-truth steps to next delivery via joint-state A* search.
+
+        Deterministic and exact (modulo budget).  Returns a dict:
+          {"steps": int | None, "reason": str, "expansions": int,
+           "elapsed_sec": float}
+
+        Unlike `min_steps_to_delivery()` (which calls a stochastic
+        GreedyHumanModel rollout), this is reproducible across calls.
+        """
+        import time
+        from scenarios.overcooked.joint_astar import astar_steps_to_delivery
+        t0 = time.time()
+        r = astar_steps_to_delivery(
+            self._env.state, self._mdp,
+            n_agents=self.config.n_agents,
+            recipe_size=self.config.recipe_size,
+            cook_time=self.config.cook_time,
+            max_expansions=max_expansions,
+            max_depth=max_depth,
+        )
+        return {
+            "steps": r.steps, "reason": r.reason,
+            "expansions": r.expansions, "closed_size": r.closed_size,
+            "open_peak": r.open_peak,
+            "elapsed_sec": time.time() - t0,
+        }
 
     def min_steps_to_delivery(self) -> int:
         """Compute exact minimum steps to next delivery by simulating the oracle
